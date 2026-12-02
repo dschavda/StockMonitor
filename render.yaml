@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: stockmonitor
+    runtime: python
+    buildCommand: cd frontend && npm ci && npm run build && cd .. && pip install -r requirements.txt
+    startCommand: uvicorn backend.api.main:app --host 0.0.0.0 --port $PORT
+    buildFilter:
+      ignoredPaths:
+        - day-trader-skill/trader/watchlist.json
+        - day-trader-skill/trader/daystocks.json
+        - day-trader-skill/trader/dayshorts.json
+        - day-trader-skill/trader/swingshorts.json
+        - day-trader-skill/trader/longstocks-day.json
+        - day-trader-skill/trader/longstocks-swing.json
+    envVars:
+      - key: RESULTS_BASE_URL
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: SCANNER_CACHE_SECONDS
+        value: "60"

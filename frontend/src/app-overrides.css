@@ -1,0 +1,16 @@
+.workspace-switcher:focus-visible,
+.side-link:focus-visible {
+  outline: 2px solid #8e6ae2;
+  outline-offset: 2px;
+}
+
+.scan-command {
+  display: block;
+  margin-top: 5px;
+  color: #585168;
+  font: 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.fetch-note { margin-top: 12px; }
+.scan-table { min-width: 900px; }
