@@ -1,0 +1,684 @@
+#!/usr/bin/env python3
+"""Independent NSE short-side research scanner.
+
+Run from the StockMonitor root:
+    python day-trader-skill/trader-scanner/shorts.py day
+    python day-trader-skill/trader-scanner/shorts.py swing
+
+The scanner uses completed candles only. It reports research setups, not orders.
+"""
+
+import argparse
+import datetime
+import http.client
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from http.cookiejar import CookieJar
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from trader_market import (  # noqa: E402
+    IST, MARKET_CLOSE, MARKET_OPEN, MarketDataError, completed_bars, ema, epoch_to_ist,
+    fetch_history, load_holidays, SYMBOL_RE, trading_day,
+)
+
+NSE_FO_PAGE_URL = "https://www.nseindia.com/products-services/equity-derivatives-list-underlyings-information"
+NSE_FO_API_URL = "https://www.nseindia.com/api/underlying-information"
+MIN_FO_STOCKS = 50
+DEFAULT_CALENDAR = os.path.join(ROOT, "trader", "nse_calendar.json")
+DEFAULT_DAY_OUTPUT = os.path.join(ROOT, "trader", "dayshorts.json")
+DEFAULT_SWING_OUTPUT = os.path.join(ROOT, "trader", "swingshorts.json")
+YAHOO_HOSTS = ("query2.finance.yahoo.com", "query1.finance.yahoo.com")
+USER_AGENT = "Mozilla/5.0 (compatible; StockMonitor/1.0)"
+INTRADAY_INTERVAL_MINUTES = 5
+DEFAULT_PAUSE = 0.25
+SWING_LOOKBACK = 20
+
+
+class ShortsError(Exception):
+    pass
+
+
+def now_ist(value=None):
+    value = value or datetime.datetime.now(IST)
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=IST)
+    return value.astimezone(IST)
+
+
+def parse_nse_fo_universe(text):
+    try:
+        document = json.loads(text)
+        raw_rows = document["data"]["UnderlyingList"]
+    except (ValueError, KeyError, TypeError):
+        raise ShortsError("NSE response is not a valid F&O underlying list")
+    if not isinstance(raw_rows, list):
+        raise ShortsError("NSE F&O underlying list is not an array")
+
+    rows, seen = [], set()
+    for raw in raw_rows:
+        if not isinstance(raw, dict):
+            raise ShortsError("NSE F&O underlying list contains an invalid row")
+        symbol = str(raw.get("symbol") or "").strip().upper()
+        company_name = str(raw.get("underlying") or "").strip()
+        if not SYMBOL_RE.fullmatch(symbol) or not company_name or symbol in seen:
+            raise ShortsError("NSE F&O underlying list contains an invalid or duplicate stock")
+        seen.add(symbol)
+        rows.append({
+            "symbol": symbol,
+            "company_name": company_name,
+            "yahoo_symbol": symbol + ".NS",
+        })
+    if len(rows) < MIN_FO_STOCKS:
+        raise ShortsError(
+            "NSE returned only %d F&O stock underlyings; refusing an incomplete universe"
+            % len(rows)
+        )
+    return sorted(rows, key=lambda row: row["symbol"])
+
+
+def fetch_nse_fo_universe(timeout=30):
+    """Fetch NSE's current stock-underlying list, excluding its separate index list."""
+    cookies = CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
+    page_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,*/*",
+        "Referer": "https://www.nseindia.com/",
+    }
+    try:
+        page_request = urllib.request.Request(NSE_FO_PAGE_URL, headers=page_headers)
+        with opener.open(page_request, timeout=timeout) as response:
+            page_url = response.geturl()
+            response.read()
+        api_url = urllib.parse.urljoin(page_url, "/api/underlying-information")
+        api_request = urllib.request.Request(
+            api_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json, text/plain, */*",
+                "Referer": page_url,
+                "X-Requested-With": "XMLHttpRequest",
+            },
+        )
+        with opener.open(api_request, timeout=timeout) as response:
+            text = response.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
+        raise ShortsError("could not download NSE F&O stock universe: %s" % exc)
+    return parse_nse_fo_universe(text)
+
+
+def select_rows(rows, symbols=None, limit=None):
+    by_symbol = {row["symbol"]: row for row in rows}
+    selected, seen = [], set()
+    if symbols:
+        requested = [part.strip().upper() for part in symbols.replace(",", " ").split() if part.strip()]
+        for symbol in requested:
+            if symbol.endswith(".NS"):
+                symbol = symbol[:-3]
+            if symbol not in by_symbol:
+                raise ShortsError("%s is not in the NSE F&O stock universe" % symbol)
+            if symbol not in seen:
+                selected.append(by_symbol[symbol])
+                seen.add(symbol)
+    else:
+        selected = list(rows)
+    if limit is not None:
+        if limit < 1:
+            raise ShortsError("--limit must be a positive integer")
+        selected = selected[:limit]
+    if not selected:
+        raise ShortsError("no NSE symbols selected")
+    return selected
+
+
+def intraday_chart_url(host, yahoo_symbol):
+    ticker = urllib.parse.quote(yahoo_symbol, safe=".-")
+    query = urllib.parse.urlencode({"range": "5d", "interval": "5m"})
+    return "https://%s/v8/finance/chart/%s?%s" % (host, ticker, query)
+
+
+def fetch_intraday_history(row, timeout=20):
+    """Fetch full 5-minute OHLCV so VWAP and price-action patterns are measurable."""
+    last_error = "no response"
+    for host in YAHOO_HOSTS:
+        request = urllib.request.Request(
+            intraday_chart_url(host, row["yahoo_symbol"]),
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                document = json.loads(response.read().decode("utf-8", "replace"))
+            chart = document.get("chart") if isinstance(document, dict) else None
+            results = chart.get("result") if isinstance(chart, dict) else None
+            if not results:
+                error = (chart or {}).get("error") or {}
+                raise ShortsError(
+                    "Yahoo has no intraday data: %s"
+                    % (error.get("description") or error.get("code") or "unknown ticker")
+                )
+            result = results[0]
+            actual = str((result.get("meta") or {}).get("symbol") or "").upper()
+            if actual and actual != row["yahoo_symbol"].upper():
+                raise ShortsError(
+                    "Yahoo returned %s while %s was requested"
+                    % (actual, row["yahoo_symbol"])
+                )
+            quote = ((result.get("indicators") or {}).get("quote") or [{}])[0] or {}
+            timestamps = result.get("timestamp") or []
+            bars = []
+            for index, stamp in enumerate(timestamps):
+                values = {}
+                for key in ("open", "high", "low", "close", "volume"):
+                    series = quote.get(key) or []
+                    values[key] = series[index] if index < len(series) else None
+                if stamp is None or any(values[key] is None for key in ("open", "high", "low", "close")):
+                    continue
+                local = epoch_to_ist(stamp)
+                bars.append({
+                    "timestamp": int(stamp),
+                    "start": local,
+                    "date": local.date(),
+                    "open": float(values["open"]),
+                    "high": float(values["high"]),
+                    "low": float(values["low"]),
+                    "close": float(values["close"]),
+                    "volume": float(values["volume"]) if values["volume"] is not None else 0.0,
+                })
+            if not bars:
+                raise ShortsError("Yahoo returned no complete intraday OHLC bars")
+            return bars
+        except urllib.error.HTTPError as exc:
+            last_error = "Yahoo HTTP %d" % exc.code
+            if exc.code < 500 and exc.code != 429:
+                break
+        except urllib.error.URLError as exc:
+            last_error = "Yahoo network error: %s" % getattr(exc, "reason", exc)
+        except (ValueError, ShortsError) as exc:
+            last_error = str(exc)
+    raise ShortsError(last_error)
+
+
+def completed_intraday_bars(raw_bars, day, interval_minutes, now=None):
+    """Filter to completed regular-session candles aligned to the NSE session open."""
+    if interval_minutes not in (5, 15):
+        raise ShortsError("intraday interval must be 5 or 15 minutes")
+    current = now_ist(now).replace(tzinfo=None)
+    step = datetime.timedelta(minutes=interval_minutes)
+    out = []
+    for bar in raw_bars:
+        start = bar["start"]
+        if start.date() != day or start.second or start.microsecond:
+            continue
+        offset = (start.hour * 60 + start.minute) - (MARKET_OPEN.hour * 60 + MARKET_OPEN.minute)
+        if offset < 0 or offset % interval_minutes:
+            continue
+        if start.time() < MARKET_OPEN or start + step > datetime.datetime.combine(day, MARKET_CLOSE):
+            continue
+        if start + step > current:
+            continue
+        out.append(dict(bar, end=start + step))
+    return sorted(out, key=lambda item: item["start"])
+
+
+def aggregate_15m(bars):
+    """Aggregate complete, contiguous groups of three 5-minute candles."""
+    groups = {}
+    for bar in bars:
+        day = bar["start"].date()
+        offset = (bar["start"].hour * 60 + bar["start"].minute) - (
+            MARKET_OPEN.hour * 60 + MARKET_OPEN.minute
+        )
+        if offset < 0:
+            continue
+        start = datetime.datetime.combine(day, MARKET_OPEN) + datetime.timedelta(
+            minutes=(offset // 15) * 15
+        )
+        groups.setdefault(start, []).append(bar)
+
+    out = []
+    five = datetime.timedelta(minutes=5)
+    for start in sorted(groups):
+        group = sorted(groups[start], key=lambda item: item["start"])
+        if len(group) != 3 or any(
+            group[index]["start"] + five != group[index + 1]["start"]
+            for index in range(2)
+        ):
+            continue
+        out.append({
+            "start": start,
+            "end": start + datetime.timedelta(minutes=15),
+            "date": start.date(),
+            "open": group[0]["open"],
+            "high": max(item["high"] for item in group),
+            "low": min(item["low"] for item in group),
+            "close": group[-1]["close"],
+            "volume": sum(item["volume"] for item in group),
+        })
+    return out
+
+
+def _relative_volume(bars, lookback=20):
+    if len(bars) < 2:
+        return None
+    sample = bars[max(0, len(bars) - lookback - 1):-1]
+    if not sample:
+        return None
+    average = sum(bar.get("volume") or 0 for bar in sample) / len(sample)
+    latest = bars[-1].get("volume") or 0
+    return round(latest / average, 2) if average else None
+
+
+def _session_vwap(bars):
+    cumulative_pv = 0.0
+    cumulative_volume = 0.0
+    values = []
+    for bar in bars:
+        volume = bar.get("volume") or 0
+        typical = (bar["high"] + bar["low"] + bar["close"]) / 3.0
+        cumulative_pv += typical * volume
+        cumulative_volume += volume
+        values.append(cumulative_pv / cumulative_volume if cumulative_volume else None)
+    return values
+
+
+def _bear_flag_breakdown(bars, minimum_drop=0.01, interval_minutes=5):
+    """A sharp decline, shallow 3-8 bar pause, then a completed close below the flag."""
+    if len(bars) < 9:
+        return None
+    latest = bars[-1]
+    for flag_length in range(3, min(8, len(bars) - 5) + 1):
+        flag = bars[-flag_length - 1:-1]
+        pole_end = len(bars) - flag_length - 1
+        pole = bars[pole_end - 5:pole_end]
+        if len(flag) != flag_length or len(pole) != 5:
+            continue
+        pattern = bars[pole_end - 5:]
+        step = datetime.timedelta(minutes=interval_minutes)
+        if any(pattern[index]["start"] + step != pattern[index + 1]["start"]
+               for index in range(len(pattern) - 1)):
+            continue
+        pole_start = pole[0]["close"]
+        pole_low = min(bar["low"] for bar in pole)
+        decline = (pole_start - pole_low) / pole_start if pole_start else 0
+        depth = pole_start - pole_low
+        if decline < minimum_drop or depth <= 0:
+            continue
+        retracement = (max(bar["high"] for bar in flag) - pole_low) / depth
+        flag_floor = min(bar["low"] for bar in flag)
+        if 0 <= retracement <= 0.5 and latest["close"] < flag_floor:
+            return round(flag_floor, 2)
+    return None
+
+
+def intraday_setups(bars, interval_minutes, lookback=3):
+    """Return bearish patterns from the latest completed intraday candle."""
+    if len(bars) < lookback + 1:
+        return [], {}
+    latest = bars[-1]
+    previous = bars[-lookback - 1:-1]
+    step = datetime.timedelta(minutes=interval_minutes)
+    if any(previous[index]["start"] + step != previous[index + 1]["start"]
+           for index in range(len(previous) - 1)):
+        return [], {}
+    if previous[-1]["start"] + step != latest["start"]:
+        return [], {}
+
+    setups, levels = [], {}
+    support = min(bar["low"] for bar in previous)
+    resistance = max(bar["high"] for bar in previous)
+    if latest["close"] < support:
+        setups.append("support_breakdown")
+        levels["support_breakdown"] = round(support, 2)
+    if latest["high"] > resistance and latest["close"] < resistance:
+        setups.append("failed_breakout")
+        levels["failed_breakout"] = round(resistance, 2)
+
+    vwap = _session_vwap(bars)[-1]
+    if vwap is not None and latest["high"] >= vwap and latest["close"] < vwap:
+        setups.append("vwap_rejection")
+        levels["vwap"] = round(vwap, 2)
+
+    flag_floor = _bear_flag_breakdown(bars, interval_minutes=interval_minutes)
+    if flag_floor is not None:
+        setups.append("bear_flag")
+        levels["bear_flag"] = flag_floor
+    return setups, levels
+
+
+def _swing_bear_flag(bars):
+    """Detect a completed daily close breaking a shallow flag after a five-day selloff."""
+    if len(bars) < 9:
+        return None
+    latest = bars[-1]
+    for flag_length in range(3, 9):
+        flag = bars[-flag_length - 1:-1]
+        pole_end = len(bars) - flag_length - 1
+        pole = bars[pole_end - 5:pole_end]
+        if len(flag) != flag_length or len(pole) != 5:
+            continue
+        pole_start = pole[0]["close"]
+        pole_low = min(bar["low"] for bar in pole)
+        depth = pole_start - pole_low
+        if pole_start <= 0 or depth / pole_start < 0.05:
+            continue
+        retracement = (max(bar["high"] for bar in flag) - pole_low) / depth
+        flag_floor = min(bar["low"] for bar in flag)
+        if 0 <= retracement <= 0.5 and latest["close"] < flag_floor:
+            return round(flag_floor, 2)
+    return None
+
+
+def swing_setups(daily_bars, weekly_bars):
+    """Return bearish daily setups plus weekly/daily trend context."""
+    if len(daily_bars) < SWING_LOOKBACK + 1:
+        return [], {}, "insufficient history"
+    latest = daily_bars[-1]
+    previous = daily_bars[-SWING_LOOKBACK - 1:-1]
+    support = min(bar["low"] for bar in previous)
+    resistance = max(bar["high"] for bar in previous)
+    setups, levels = [], {}
+
+    if latest["close"] < support:
+        setups.append("support_breakdown")
+        levels["support_breakdown"] = round(support, 2)
+    if latest["high"] > resistance and latest["close"] < resistance:
+        setups.append("failed_breakout")
+        levels["failed_breakout"] = round(resistance, 2)
+    flag_floor = _swing_bear_flag(daily_bars)
+    if flag_floor is not None:
+        setups.append("bear_flag")
+        levels["bear_flag"] = flag_floor
+    levels["support"] = round(support, 2)
+    levels["resistance"] = round(resistance, 2)
+
+    daily_closes = [bar["close"] for bar in daily_bars]
+    weekly_closes = [bar["close"] for bar in weekly_bars]
+    daily_ema20 = ema(daily_closes, 20)[-1] if len(daily_closes) >= 20 else None
+    daily_ema50 = ema(daily_closes, 50)[-1] if len(daily_closes) >= 50 else None
+    weekly_ema20 = ema(weekly_closes, 20)[-1] if len(weekly_closes) >= 20 else None
+    weekly_ema50 = ema(weekly_closes, 50)[-1] if len(weekly_closes) >= 50 else None
+    daily_bearish = daily_ema20 is not None and daily_ema50 is not None and (
+        latest["close"] < daily_ema20 < daily_ema50
+    )
+    weekly_bearish = weekly_ema20 is not None and weekly_ema50 is not None and (
+        weekly_closes[-1] < weekly_ema20 < weekly_ema50
+    )
+    trend = "bearish" if weekly_bearish else "mixed"
+    metrics = {
+        "support": round(support, 2),
+        "resistance": round(resistance, 2),
+        "daily_ema20": round(daily_ema20, 2) if daily_ema20 is not None else None,
+        "daily_ema50": round(daily_ema50, 2) if daily_ema50 is not None else None,
+        "weekly_ema20": round(weekly_ema20, 2) if weekly_ema20 is not None else None,
+        "weekly_ema50": round(weekly_ema50, 2) if weekly_ema50 is not None else None,
+        "daily_bearish": daily_bearish,
+        "weekly_bearish": weekly_bearish,
+        "relative_volume": _relative_volume(daily_bars),
+        "setup_levels": levels,
+    }
+    return setups, metrics, trend
+
+
+def _intraday_hit(row, interval, bars, previous_close=None):
+    setups, levels = intraday_setups(bars, interval)
+    if not setups:
+        return None
+    latest = bars[-1]
+    daily_change_pct = (
+        round((latest["close"] / previous_close - 1) * 100, 2)
+        if previous_close is not None and previous_close > 0 else None
+    )
+    return {
+        "symbol": row["symbol"],
+        "company_name": row["company_name"],
+        "yahoo_symbol": row["yahoo_symbol"],
+        "timeframe": "%dm" % interval,
+        "setups": setups,
+        "score": min(100, 25 * len(setups)),
+        "latest_price": round(latest["close"], 2),
+        "daily_change_pct": daily_change_pct,
+        "signal_bias": "bearish",
+        "reference_level": next(iter(levels.values()), None),
+        "levels": levels,
+        "relative_volume": _relative_volume(bars),
+        "bar_closed_at": latest["end"].strftime("%Y-%m-%d %H:%M"),
+        "signal_explanation": (
+            "Completed %dm candle: %s. Score is 25 points per confirmed pattern."
+            % (interval, ", ".join(setups))
+        ),
+    }
+
+
+def scan_intraday(raw_by_symbol, rows, now=None, holidays=None):
+    local_now = now_ist(now)
+    calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
+    is_session, reason = trading_day(local_now.date(), calendar)
+    counts = {"requested": len(rows), "scanned": 0, "failed": 0, "5m": 0, "15m": 0}
+    if not is_session:
+        return [], counts, reason
+
+    hits = []
+    for row in rows:
+        raw_bars = raw_by_symbol.get(row["symbol"])
+        if not raw_bars:
+            continue
+        bars_5m = completed_intraday_bars(raw_bars, local_now.date(), 5, local_now)
+        bars_15m = aggregate_15m(bars_5m)
+        prior_dates = sorted({bar["start"].date() for bar in raw_bars
+                              if bar["start"].date() < local_now.date()}, reverse=True)
+        previous_close = None
+        for prior_day in prior_dates:
+            prior_bars = completed_intraday_bars(raw_bars, prior_day, 5, local_now)
+            if prior_bars:
+                previous_close = prior_bars[-1]["close"]
+                break
+        if bars_5m:
+            counts["scanned"] += 1
+        for interval, bars in ((5, bars_5m), (15, bars_15m)):
+            hit = _intraday_hit(row, interval, bars, previous_close)
+            if hit:
+                hits.append(hit)
+                counts["%dm" % interval] += 1
+    hits.sort(key=lambda hit: (-hit["score"], hit["symbol"], hit["timeframe"]))
+    return hits, counts, "NSE session closed" if local_now.time() >= MARKET_CLOSE else "NSE session"
+
+
+def scan_swing(history_by_symbol, rows, now_utc=None, holidays=None):
+    now_utc = now_utc or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
+    hits, counts, dates = [], {"requested": len(rows), "scanned": 0}, []
+    for row in rows:
+        history = history_by_symbol.get(row["symbol"])
+        if not history:
+            continue
+        daily = completed_bars(history.get("bars", []), now_utc, "1d", calendar)
+        weekly = completed_bars(history.get("bars", []), now_utc, "1wk", calendar)
+        if len(daily) < SWING_LOOKBACK + 1:
+            continue
+        counts["scanned"] += 1
+        latest = daily[-1]
+        dates.append(latest["date"])
+        setups, metrics, trend = swing_setups(daily, weekly)
+        if not setups:
+            continue
+        daily_bearish = metrics["daily_bearish"]
+        weekly_bearish = metrics["weekly_bearish"]
+        score = min(100, 20 * len(setups) + (15 if weekly_bearish else 0) +
+                    (10 if daily_bearish else 0))
+        hits.append({
+            "symbol": row["symbol"],
+            "company_name": row["company_name"],
+            "yahoo_symbol": row["yahoo_symbol"],
+            "setups": setups,
+            "score": score,
+            "latest_price": round(latest["close"], 2),
+            "daily_change_pct": round(
+                (latest["close"] / daily[-2]["close"] - 1) * 100, 2
+            ) if daily[-2]["close"] else None,
+            "reference_level": next(
+                (metrics["setup_levels"][key] for key in setups
+                 if key in metrics["setup_levels"]),
+                None,
+            ),
+            "levels": metrics["setup_levels"],
+            "relative_volume": metrics["relative_volume"],
+            "daily_trend": "bearish" if daily_bearish else "mixed",
+            "weekly_trend": trend,
+            "daily_ema20": metrics["daily_ema20"],
+            "daily_ema50": metrics["daily_ema50"],
+            "weekly_ema20": metrics["weekly_ema20"],
+            "weekly_ema50": metrics["weekly_ema50"],
+            "signal_date": latest["date"],
+            "signal_explanation": (
+                "%s; daily trend %s, weekly trend %s. Score = 20 per setup, "
+                "+15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+                % (", ".join(setups), "bearish" if daily_bearish else "mixed", trend)
+            ),
+        })
+    hits.sort(key=lambda hit: (-hit["score"], hit["symbol"]))
+    return hits, counts, max(dates) if dates else None
+
+
+def fetch_day_rows(rows, pause=DEFAULT_PAUSE, request_history=None):
+    fetcher = request_history or fetch_intraday_history
+    data, failures = {}, {}
+    for index, row in enumerate(rows):
+        if index and pause:
+            time.sleep(pause)
+        try:
+            data[row["symbol"]] = fetcher(row)
+        except (ShortsError, OSError) as exc:
+            failures[row["symbol"]] = str(exc)
+    return data, failures
+
+
+def fetch_swing_rows(rows, pause=DEFAULT_PAUSE, request_history=None):
+    fetcher = request_history or fetch_history
+    symbols = {row["symbol"] for row in rows}
+    data, failures = {}, {}
+    for index, row in enumerate(rows):
+        if index and pause:
+            time.sleep(pause)
+        try:
+            history = fetcher(row["symbol"], "1d", "2y", symbols, pause=0)
+            history["company_name"] = row["company_name"]
+            data[row["symbol"]] = history
+        except MarketDataError as exc:
+            failures[row["symbol"]] = str(exc)
+    return data, failures
+
+
+def write_json(path, document):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(document, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
+        pause=DEFAULT_PAUSE, now=None,
+        request_history=None):
+    all_rows = fetch_nse_fo_universe()
+    rows = select_rows(all_rows, symbols, limit)
+    local_now = now_ist(now)
+    try:
+        holidays = load_holidays(calendar_path)
+    except MarketDataError as exc:
+        raise ShortsError(str(exc))
+
+    if mode == "day":
+        is_session, reason = trading_day(local_now.date(), holidays)
+        if is_session:
+            histories, failures = fetch_day_rows(rows, pause, request_history)
+            hits, counts, status = scan_intraday(histories, rows, local_now, holidays)
+        else:
+            histories, failures, hits = {}, {}, []
+            counts = {"requested": len(rows), "scanned": 0, "failed": 0, "5m": 0, "15m": 0}
+            status = reason
+        output = DEFAULT_DAY_OUTPUT
+        as_of = local_now.isoformat(timespec="minutes")
+        counts["failed"] = len(failures)
+        setup_type = "intraday short setups"
+    elif mode == "swing":
+        now_utc = local_now.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+        histories, failures = fetch_swing_rows(rows, pause, request_history)
+        hits, counts, signal_date = scan_swing(histories, rows, now_utc, holidays)
+        output = DEFAULT_SWING_OUTPUT
+        as_of = "%s close IST" % signal_date if signal_date else None
+        status = "NSE swing research"
+        counts["failed"] = len(failures)
+        setup_type = "daily/weekly short setups"
+    else:
+        raise ShortsError("mode must be day or swing")
+
+    return {
+        "scanner": "NSE F&O short-side research",
+        "mode": mode,
+        "source": "Yahoo Finance (unofficial)",
+        "exchange": "NSE India",
+        "universe_name": "NSE F&O stock underlyings",
+        "universe_source": NSE_FO_API_URL,
+        "fo_universe_size": len(all_rows),
+        "timezone": "Asia/Kolkata",
+        "currency": "INR",
+        "created_at": datetime.datetime.now(datetime.timezone.utc).replace(
+            microsecond=0
+        ).isoformat().replace("+00:00", "Z"),
+        "as_of": as_of,
+        "market_status": status,
+        "universe": len(rows),
+        "scanned": counts.get("scanned", 0),
+        "failed": counts["failed"],
+        "failed_symbols": failures,
+        "setup_type": setup_type,
+        "note": (
+            "Research only, not financial advice. Short-sale availability and overnight "
+            "eligibility depend on the instrument, exchange segment, and broker."
+        ),
+        "hits": hits,
+        "counts": counts,
+        "default_output": output,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Independent NSE F&O short-side setup scanner.")
+    parser.add_argument("mode", choices=("day", "swing"), help="intraday or daily/weekly setups")
+    parser.add_argument("--symbols", help="comma- or space-separated NSE F&O stock symbols")
+    parser.add_argument("--limit", type=int, help="scan only the first N symbols")
+    parser.add_argument("--calendar", default=DEFAULT_CALENDAR, help="NSE holidays JSON")
+    parser.add_argument("--out", help="JSON output path (mode-specific default)")
+    parser.add_argument("--pause", type=float, default=DEFAULT_PAUSE,
+                        help="seconds between Yahoo requests")
+    args = parser.parse_args(argv)
+    if args.pause < 0:
+        parser.error("--pause cannot be negative")
+    try:
+        document = run(
+            args.mode, args.calendar, args.symbols, args.limit, args.pause
+        )
+        output = args.out or document["default_output"]
+        write_json(output, document)
+    except (ShortsError, MarketDataError, OSError) as exc:
+        print("shorts.py: %s" % exc, file=sys.stderr)
+        return 1
+    print("Scanned %s of %s requested symbols; found %s %s."
+          % (document["scanned"], document["universe"], len(document["hits"]),
+             document["setup_type"]))
+    print("As of %s. Wrote %s." % (document["as_of"] or "no completed data", output))
+    print(document["note"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

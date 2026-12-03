@@ -1,0 +1,730 @@
+{
+  "scanner": "NSE F&O short-side research",
+  "mode": "swing",
+  "source": "Yahoo Finance (unofficial)",
+  "exchange": "NSE India",
+  "universe_name": "NSE F&O stock underlyings",
+  "universe_source": "https://www.nseindia.com/api/underlying-information",
+  "fo_universe_size": 218,
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "created_at": "2026-12-02T22:44:53Z",
+  "as_of": "2026-12-01 close IST",
+  "market_status": "NSE swing research",
+  "universe": 218,
+  "scanned": 218,
+  "failed": 0,
+  "failed_symbols": {},
+  "setup_type": "daily/weekly short setups",
+  "note": "Research only, not financial advice. Short-sale availability and overnight eligibility depend on the instrument, exchange segment, and broker.",
+  "hits": [
+    {
+      "symbol": "COLPAL",
+      "company_name": "Colgate Palmolive (India) Limited",
+      "yahoo_symbol": "COLPAL.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 35,
+      "latest_price": 1802.0,
+      "daily_change_pct": -0.95,
+      "reference_level": 1828.2,
+      "levels": {
+        "failed_breakout": 1828.2,
+        "support": 1563.9,
+        "resistance": 1828.2
+      },
+      "relative_volume": 0.73,
+      "daily_trend": "mixed",
+      "weekly_trend": "bearish",
+      "daily_ema20": 1749.39,
+      "daily_ema50": 1763.93,
+      "weekly_ema20": 1817.96,
+      "weekly_ema50": 1974.04,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend bearish. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "DMART",
+      "company_name": "Avenue Supermarts Limited",
+      "yahoo_symbol": "DMART.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 35,
+      "latest_price": 3583.0,
+      "daily_change_pct": -0.88,
+      "reference_level": 3614.8,
+      "levels": {
+        "failed_breakout": 3614.8,
+        "support": 3146.2,
+        "resistance": 3614.8
+      },
+      "relative_volume": 0.83,
+      "daily_trend": "mixed",
+      "weekly_trend": "bearish",
+      "daily_ema20": 3482.38,
+      "daily_ema50": 3521.37,
+      "weekly_ema20": 3642.34,
+      "weekly_ema50": 3833.39,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend bearish. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "ICICILIFE",
+      "company_name": "ICICI Life Insurance Limited",
+      "yahoo_symbol": "ICICILIFE.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 35,
+      "latest_price": 492.2,
+      "daily_change_pct": -0.04,
+      "reference_level": 492.4,
+      "levels": {
+        "failed_breakout": 492.4,
+        "support": 402.8,
+        "resistance": 492.4
+      },
+      "relative_volume": 1.32,
+      "daily_trend": "mixed",
+      "weekly_trend": "bearish",
+      "daily_ema20": 459.89,
+      "daily_ema50": 457.89,
+      "weekly_ema20": 471.13,
+      "weekly_ema50": 514.36,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend bearish. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "MAZDOCK",
+      "company_name": "Mazagon Dock Shipbuilders Limited",
+      "yahoo_symbol": "MAZDOCK.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 35,
+      "latest_price": 1939.7,
+      "daily_change_pct": 0.5,
+      "reference_level": 1959.9,
+      "levels": {
+        "failed_breakout": 1959.9,
+        "support": 1703.0,
+        "resistance": 1959.9
+      },
+      "relative_volume": 1.18,
+      "daily_trend": "mixed",
+      "weekly_trend": "bearish",
+      "daily_ema20": 1874.11,
+      "daily_ema50": 1980.07,
+      "weekly_ema20": 2110.32,
+      "weekly_ema50": 2311.87,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend bearish. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "NAM-INDIA",
+      "company_name": "Nippon Life India Asset Management Limited",
+      "yahoo_symbol": "NAM-INDIA.NS",
+      "setups": [
+        "bear_flag"
+      ],
+      "score": 30,
+      "latest_price": 984.7,
+      "daily_change_pct": -0.55,
+      "reference_level": 985.65,
+      "levels": {
+        "bear_flag": 985.65,
+        "support": 892.9,
+        "resistance": 1131.4
+      },
+      "relative_volume": 0.59,
+      "daily_trend": "bearish",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1034.53,
+      "daily_ema50": 1055.13,
+      "weekly_ema20": 1072.71,
+      "weekly_ema50": 1022.12,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "bear_flag; daily trend bearish, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "company_name": "Adani Green Energy Limited",
+      "yahoo_symbol": "ADANIGREEN.NS",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 1215.0,
+      "daily_change_pct": -4.69,
+      "reference_level": 1274.8,
+      "levels": {
+        "support_breakdown": 1274.8,
+        "support": 1274.8,
+        "resistance": 1479.0
+      },
+      "relative_volume": 2.82,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1348.44,
+      "daily_ema50": 1339.4,
+      "weekly_ema20": 1332.51,
+      "weekly_ema50": 1251.21,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "support_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "company_name": "Anand Rathi Wealth Limited",
+      "yahoo_symbol": "ANANDRATHI.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 2442.0,
+      "daily_change_pct": 0.08,
+      "reference_level": 2454.0,
+      "levels": {
+        "failed_breakout": 2454.0,
+        "support": 2247.2,
+        "resistance": 2454.0
+      },
+      "relative_volume": 1.6,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 2364.2,
+      "daily_ema50": 2281.48,
+      "weekly_ema20": 2188.46,
+      "weekly_ema50": 1925.58,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "company_name": "Data Patterns (India) Limited",
+      "yahoo_symbol": "DATAPATTNS.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 4420.0,
+      "daily_change_pct": 2.91,
+      "reference_level": 4422.0,
+      "levels": {
+        "failed_breakout": 4422.0,
+        "support": 3630.5,
+        "resistance": 4422.0
+      },
+      "relative_volume": 1.72,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 4177.52,
+      "daily_ema50": 4189.16,
+      "weekly_ema20": 4184.33,
+      "weekly_ema50": 3848.4,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "DIVISLAB",
+      "company_name": "Divi's Laboratories Limited",
+      "yahoo_symbol": "DIVISLAB.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 12134.0,
+      "daily_change_pct": -0.2,
+      "reference_level": 12158.5,
+      "levels": {
+        "failed_breakout": 12158.5,
+        "support": 9621.5,
+        "resistance": 12158.5
+      },
+      "relative_volume": 0.65,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 11131.67,
+      "daily_ema50": 10269.66,
+      "weekly_ema20": 9419.06,
+      "weekly_ema50": 8108.43,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "ETERNAL",
+      "company_name": "ETERNAL LIMITED",
+      "yahoo_symbol": "ETERNAL.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 373.6,
+      "daily_change_pct": -2.15,
+      "reference_level": 381.8,
+      "levels": {
+        "failed_breakout": 381.8,
+        "support": 335.2,
+        "resistance": 381.8
+      },
+      "relative_volume": 0.9,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 361.66,
+      "daily_ema50": 345.19,
+      "weekly_ema20": 327.69,
+      "weekly_ema50": 300.42,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "company_name": "The Federal Bank  Limited",
+      "yahoo_symbol": "FEDERALBNK.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 363.0,
+      "daily_change_pct": -3.87,
+      "reference_level": 377.6,
+      "levels": {
+        "failed_breakout": 377.6,
+        "support": 329.5,
+        "resistance": 377.6
+      },
+      "relative_volume": 1.94,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 357.44,
+      "daily_ema50": 348.65,
+      "weekly_ema20": 340.45,
+      "weekly_ema50": 311.01,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "FORCEMOT",
+      "company_name": "FORCE MOTORS LTD",
+      "yahoo_symbol": "FORCEMOT.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 21600.0,
+      "daily_change_pct": 2.19,
+      "reference_level": 21642.0,
+      "levels": {
+        "failed_breakout": 21642.0,
+        "support": 16730.0,
+        "resistance": 21642.0
+      },
+      "relative_volume": 1.15,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 19743.56,
+      "daily_ema50": 18739.97,
+      "weekly_ema20": 18474.61,
+      "weekly_ema50": 18044.35,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "GVT&D",
+      "company_name": "GE Vernova T&D India Limited",
+      "yahoo_symbol": "GVT&D.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 4455.0,
+      "daily_change_pct": 0.54,
+      "reference_level": 4464.8,
+      "levels": {
+        "failed_breakout": 4464.8,
+        "support": 3882.8,
+        "resistance": 4464.8
+      },
+      "relative_volume": 0.71,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 4238.49,
+      "daily_ema50": 4219.17,
+      "weekly_ema20": 4229.18,
+      "weekly_ema50": 3962.02,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "HDFCBANK",
+      "company_name": "HDFC Bank Limited",
+      "yahoo_symbol": "HDFCBANK.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 868.05,
+      "daily_change_pct": -0.71,
+      "reference_level": 874.3,
+      "levels": {
+        "failed_breakout": 874.3,
+        "support": 680.85,
+        "resistance": 874.3
+      },
+      "relative_volume": 0.81,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 813.18,
+      "daily_ema50": 771.65,
+      "weekly_ema20": 767.11,
+      "weekly_ema50": 799.48,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "company_name": "Kotak Mahindra Bank Limited",
+      "yahoo_symbol": "KOTAKBANK.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 519.7,
+      "daily_change_pct": 1.59,
+      "reference_level": 521.5,
+      "levels": {
+        "failed_breakout": 521.5,
+        "support": 455.4,
+        "resistance": 521.5
+      },
+      "relative_volume": 1.12,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 492.15,
+      "daily_ema50": 463.94,
+      "weekly_ema20": 443.5,
+      "weekly_ema50": 420.66,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "company_name": "Laurus Labs Limited",
+      "yahoo_symbol": "LAURUSLABS.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 2519.3,
+      "daily_change_pct": -2.11,
+      "reference_level": 2573.7,
+      "levels": {
+        "failed_breakout": 2573.7,
+        "support": 2190.0,
+        "resistance": 2573.7
+      },
+      "relative_volume": 1.03,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 2377.81,
+      "daily_ema50": 2212.26,
+      "weekly_ema20": 2025.39,
+      "weekly_ema50": 1621.18,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "LICI",
+      "company_name": "Life Insurance Corporation Of India",
+      "yahoo_symbol": "LICI.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 411.0,
+      "daily_change_pct": 0.24,
+      "reference_level": 417.35,
+      "levels": {
+        "failed_breakout": 417.35,
+        "support": 383.25,
+        "resistance": 417.35
+      },
+      "relative_volume": 0.74,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 403.48,
+      "daily_ema50": 401.55,
+      "weekly_ema20": 403.97,
+      "weekly_ema50": 410.97,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "LODHA",
+      "company_name": "Lodha Developers Limited",
+      "yahoo_symbol": "LODHA.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 1270.9,
+      "daily_change_pct": -1.62,
+      "reference_level": 1308.0,
+      "levels": {
+        "failed_breakout": 1308.0,
+        "support": 987.2,
+        "resistance": 1308.0
+      },
+      "relative_volume": 1.28,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1198.17,
+      "daily_ema50": 1155.62,
+      "weekly_ema20": 1131.18,
+      "weekly_ema50": 1102.81,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "MAHABANK",
+      "company_name": "Bank of Maharashtra",
+      "yahoo_symbol": "MAHABANK.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 99.72,
+      "daily_change_pct": 0.83,
+      "reference_level": 100.7,
+      "levels": {
+        "failed_breakout": 100.7,
+        "support": 78.75,
+        "resistance": 100.7
+      },
+      "relative_volume": 1.32,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 92.97,
+      "daily_ema50": 87.83,
+      "weekly_ema20": 85.03,
+      "weekly_ema50": 77.62,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "company_name": "Navin Fluorine International Limited",
+      "yahoo_symbol": "NAVINFLUOR.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 10609.0,
+      "daily_change_pct": 2.1,
+      "reference_level": 10614.0,
+      "levels": {
+        "failed_breakout": 10614.0,
+        "support": 8242.0,
+        "resistance": 10614.0
+      },
+      "relative_volume": 0.5,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 9791.71,
+      "daily_ema50": 9129.01,
+      "weekly_ema20": 8633.16,
+      "weekly_ema50": 7527.35,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "company_name": "Oberoi Realty Limited",
+      "yahoo_symbol": "OBEROIRLTY.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 1957.0,
+      "daily_change_pct": -1.46,
+      "reference_level": 1985.9,
+      "levels": {
+        "failed_breakout": 1985.9,
+        "support": 1622.7,
+        "resistance": 1985.9
+      },
+      "relative_volume": 0.85,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1828.97,
+      "daily_ema50": 1784.37,
+      "weekly_ema20": 1769.35,
+      "weekly_ema50": 1737.52,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "company_name": "The Phoenix Mills Limited",
+      "yahoo_symbol": "PHOENIXLTD.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 2247.3,
+      "daily_change_pct": -3.62,
+      "reference_level": 2331.6,
+      "levels": {
+        "failed_breakout": 2331.6,
+        "support": 1899.7,
+        "resistance": 2331.6
+      },
+      "relative_volume": 3.1,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 2195.19,
+      "daily_ema50": 2080.17,
+      "weekly_ema20": 2006.55,
+      "weekly_ema50": 1881.96,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "POWERGRID",
+      "company_name": "Power Grid Corporation of India Limited",
+      "yahoo_symbol": "POWERGRID.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 271.55,
+      "daily_change_pct": -2.93,
+      "reference_level": 279.75,
+      "levels": {
+        "failed_breakout": 279.75,
+        "support": 253.3,
+        "resistance": 279.75
+      },
+      "relative_volume": 2.17,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 264.66,
+      "daily_ema50": 262.9,
+      "weekly_ema20": 267.19,
+      "weekly_ema50": 276.36,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "SBILIFE",
+      "company_name": "SBI Life Insurance Company Limited",
+      "yahoo_symbol": "SBILIFE.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 1885.0,
+      "daily_change_pct": -0.11,
+      "reference_level": 1887.0,
+      "levels": {
+        "failed_breakout": 1887.0,
+        "support": 1642.0,
+        "resistance": 1887.0
+      },
+      "relative_volume": 1.22,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1801.15,
+      "daily_ema50": 1762.85,
+      "weekly_ema20": 1770.97,
+      "weekly_ema50": 1794.68,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "SHREECEM",
+      "company_name": "SHREE CEMENT LIMITED",
+      "yahoo_symbol": "SHREECEM.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 25460.0,
+      "daily_change_pct": -2.77,
+      "reference_level": 26185.0,
+      "levels": {
+        "failed_breakout": 26185.0,
+        "support": 22670.0,
+        "resistance": 26185.0
+      },
+      "relative_volume": 0.4,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 24855.72,
+      "daily_ema50": 24175.48,
+      "weekly_ema20": 24182.42,
+      "weekly_ema50": 25053.75,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "TECHM",
+      "company_name": "Tech Mahindra Limited",
+      "yahoo_symbol": "TECHM.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 924.45,
+      "daily_change_pct": -2.74,
+      "reference_level": 950.5,
+      "levels": {
+        "failed_breakout": 950.5,
+        "support": 849.25,
+        "resistance": 950.5
+      },
+      "relative_volume": 1.39,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 895.72,
+      "daily_ema50": 861.71,
+      "weekly_ema20": 831.74,
+      "weekly_ema50": 794.05,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    },
+    {
+      "symbol": "TRENT",
+      "company_name": "Trent Limited",
+      "yahoo_symbol": "TRENT.NS",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 20,
+      "latest_price": 3325.0,
+      "daily_change_pct": 0.48,
+      "reference_level": 3355.4,
+      "levels": {
+        "failed_breakout": 3355.4,
+        "support": 2980.0,
+        "resistance": 3355.4
+      },
+      "relative_volume": 0.76,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 3180.06,
+      "daily_ema50": 3046.32,
+      "weekly_ema20": 2985.18,
+      "weekly_ema50": 3225.3,
+      "signal_date": "2026-12-01",
+      "signal_explanation": "failed_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bearish weekly EMA20/50, +10 for bearish daily EMA20/50."
+    }
+  ],
+  "counts": {
+    "requested": 218,
+    "scanned": 218,
+    "failed": 0
+  },
+  "default_output": "E:\\Github\\StockMonitor\\day-trader-skill\\trader\\swingshorts.json"
+}
