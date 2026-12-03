@@ -965,9 +965,14 @@ def cmd_daily(a):
         print("No setups.")
     for h in hits[:a.show]:
         change = "%+.2f%%" % h["daily_change_pct"] if h["daily_change_pct"] is not None else "n/a"
-        plan = ("entry %s-%s stop %s target %s R:R %s" %
-                tuple(money(h[key]) for key in ("entry_zone_low", "entry_zone_high", "stop_loss", "target")) +
-                " " + str(h["risk_reward"])) if h["risk_reward"] is not None else "levels unavailable"
+        plan = (
+            "entry %s-%s stop %s target %s R:R %s"
+            % (tuple(money(h[key]) for key in (
+                "entry_zone_low", "entry_zone_high", "stop_loss", "target"
+            )) + ("%.2f" % h["risk_reward"],))
+            if h["risk_reward"] is not None
+            else "levels unavailable"
+        )
         quote = money(h["latest_price"]) if h["latest_price"] is not None else "quote n/a"
         print("  %-14s %-32s %10s %8s  %s/%s  RSI %5.1f  RV %s  score %3d  %s" % (
             h["symbol"] + ".NS", h["company_name"] or "Company name unavailable", quote, change,
