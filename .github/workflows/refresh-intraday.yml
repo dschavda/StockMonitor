@@ -24,6 +24,7 @@ jobs:
           python day-trader-skill/trader-scanner/day_stocks.py
           python day-trader-skill/trader-scanner/shorts.py
           python day-trader-skill/trader-scanner/LongStocks.py
+          python day-trader-skill/trader-scanner/scan.py
 
       - name: Commit updated results
         run: |
