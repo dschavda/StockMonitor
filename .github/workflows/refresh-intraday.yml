@@ -21,10 +21,9 @@ jobs:
 
       - name: Run scanner
         run: |
-          for file in day-trader-skill/trader-scanner/*.py; do
-            echo "Running $file"
-            python "$file"
-          done
+          python day-trader-skill/trader-scanner/day_stocks.py
+          python day-trader-skill/trader-scanner/shorts.py
+          python day-trader-skill/trader-scanner/LongStocks.py
 
       - name: Commit updated results
         run: |
