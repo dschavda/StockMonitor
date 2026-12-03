@@ -21,10 +21,10 @@ jobs:
 
       - name: Run scanner
         run: |
+          python day-trader-skill/trader-scanner/scan.py daily --out day-trader-skill/trader/watchlist.json
           python day-trader-skill/trader-scanner/day_stocks.py
           python day-trader-skill/trader-scanner/shorts.py day
           python day-trader-skill/trader-scanner/LongStocks.py day
-          python day-trader-skill/trader-scanner/scan.py daily --out day-trader-skill/trader/watchlist.json
 
       - name: Commit updated results
         run: |
