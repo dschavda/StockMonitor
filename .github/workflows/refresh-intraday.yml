@@ -24,7 +24,7 @@ jobs:
           python day-trader-skill/trader-scanner/day_stocks.py
           python day-trader-skill/trader-scanner/shorts.py day
           python day-trader-skill/trader-scanner/LongStocks.py day
-          python day-trader-skill/trader-scanner/scan.py daily
+          python day-trader-skill/trader-scanner/scan.py daily --out day-trader-skill/trader/watchlist.json
 
       - name: Commit updated results
         run: |

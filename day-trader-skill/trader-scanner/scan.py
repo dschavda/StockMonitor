@@ -17,6 +17,7 @@ import datetime
 import gzip
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -29,7 +30,8 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from trader_market import (  # noqa: E402
-    MarketDataError, completed_bars, ema, fetch_history, fetch_nifty500, ist_to_utc, load_holidays,
+    MarketDataError, completed_bars, ema, fetch_history, fetch_nifty500, ist_to_utc,
+    latest_completed_session, load_holidays,
     macd, parse_now as market_parse_now, read_nifty500, refresh_calendar, rsi as indicator_rsi,
     session as market_session, to_ist, trading_day as market_trading_day, write_nifty500,
     atr as indicator_atr,
@@ -510,6 +512,67 @@ def planned_levels(setups, metrics):
     }
 
 
+def _previous_trading_session(day):
+    candidate = day - datetime.timedelta(days=1)
+    while True:
+        is_session, reason = market_trading_day(candidate)
+        if is_session:
+            return candidate
+        if "unknown" in reason:
+            raise MarketDataError(reason)
+        candidate -= datetime.timedelta(days=1)
+
+
+def _quote_change_pct(history, bars, now_utc):
+    price = history.get("latest_price")
+    latest_at = history.get("latest_at")
+    if not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 0 or not latest_at:
+        return None
+    try:
+        quote_at = datetime.datetime.fromisoformat(str(latest_at))
+    except ValueError:
+        return None
+    if quote_at.tzinfo is not None:
+        quote_at = to_ist(quote_at)
+
+    now_ist = to_ist(now_utc)
+    if quote_at > now_ist:
+        return None
+    today_is_session, reason = market_trading_day(now_ist.date())
+    if not today_is_session and "unknown" in reason:
+        raise MarketDataError(reason)
+    if today_is_session and now_ist.time() >= OPEN:
+        expected_quote_date = now_ist.date()
+    else:
+        expected_quote_date = latest_completed_session(now_utc, MARKET_HOLIDAYS)
+    quote_date = quote_at.date()
+    if quote_date != expected_quote_date:
+        return None
+    quote_is_session, reason = market_trading_day(quote_date)
+    if not quote_is_session:
+        if "unknown" in reason:
+            raise MarketDataError(reason)
+        return None
+    close_with_grace = (
+        datetime.datetime.combine(quote_date, CLOSE) + datetime.timedelta(minutes=5)
+    ).time()
+    if quote_at.time() < OPEN or quote_at.time() > close_with_grace:
+        return None
+
+    latest_bar_date = datetime.date.fromisoformat(bars[-1]["date"])
+    if quote_date == latest_bar_date:
+        if len(bars) < 2:
+            return None
+        previous_close = bars[-2]["close"]
+    elif _previous_trading_session(quote_date) == latest_bar_date:
+        previous_close = bars[-1]["close"]
+    else:
+        return None
+    if previous_close <= 0:
+        return None
+    return 100.0 * (price / previous_close - 1)
+
+
 def scan_daily(data, symbols, now_utc, min_price=0, min_volume=0, benchmark_data=None):
     """Analyze daily data, derive complete weekly bars and compare with NIFTY 50."""
     hits, dates = [], {}
@@ -539,8 +602,14 @@ def scan_daily(data, symbols, now_utc, min_price=0, min_volume=0, benchmark_data
         if not tags:
             continue
         plan = planned_levels(tags, values)
-        daily_change_pct = (100.0 * (bars[-1]["close"] / bars[-2]["close"] - 1)
-                            if len(bars) > 1 and bars[-2]["close"] else None)
+        completed_candle_change_pct = (
+            100.0 * (bars[-1]["close"] / bars[-2]["close"] - 1)
+            if len(bars) > 1 and bars[-2]["close"] else None
+        )
+        quote_change_pct = _quote_change_pct(history, bars, now_utc)
+        daily_change_pct = (
+            quote_change_pct if quote_change_pct is not None else completed_candle_change_pct
+        )
         strengths = ("NIFTY 50 relative strength %+.2f%% over 20 sessions" % values["relative_strength_pct"]
                      if values["relative_strength_pct"] is not None else "NIFTY 50 relative strength unavailable")
         explanation = (
@@ -554,6 +623,8 @@ def scan_daily(data, symbols, now_utc, min_price=0, min_volume=0, benchmark_data
             "company_name": history.get("company_name"), "setups": tags, "score": values["score"],
             "latest_price": history.get("latest_price"), "latest_at": history.get("latest_at"),
             "daily_change_pct": daily_change_pct,
+            "completed_candle_change_pct": completed_candle_change_pct,
+            "daily_change_source": "quote" if quote_change_pct is not None else "completed_candle",
             "close": round(values["close"], 2), "close_date": values["close_date"],
             "weekly_trend": values["weekly_trend"], "daily_trend": values["daily_trend"],
             "ema20": values["ema20"], "ema50": values["ema50"], "ema200": values["ema200"],
