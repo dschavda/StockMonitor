@@ -4,432 +4,247 @@
   "source": "Yahoo Finance (unofficial)",
   "exchange": "NSE India",
   "universe_name": "NSE F&O stock underlyings",
-  "universe_source": "https://www.nseindia.com/api/underlying-information",
-  "fo_universe_size": 218,
+  "universe_source": "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv",
+  "fo_universe_size": 219,
   "timezone": "Asia/Kolkata",
   "currency": "INR",
-  "created_at": "2026-12-02T22:57:56Z",
-  "as_of": "2026-12-01 close IST",
+  "created_at": "2026-12-03T20:39:47Z",
+  "as_of": "2026-12-02 close IST",
   "market_status": "NSE swing research",
-  "universe": 218,
+  "universe": 219,
   "scanned": 218,
-  "failed": 0,
-  "failed_symbols": {},
+  "failed": 1,
+  "failed_symbols": {
+    "SYMBOL": "Yahoo returned HTTP 404 for SYMBOL"
+  },
   "setup_type": "daily/weekly long setups",
   "note": "Research only, not financial advice. Signals are not recommendations or guarantees.",
   "hits": [
     {
+      "symbol": "DIVISLAB",
+      "company_name": "DIVI S LABORATORIES LTD",
+      "yahoo_symbol": "DIVISLAB.NS",
+      "setups": [
+        "resistance_breakout",
+        "bull_flag"
+      ],
+      "score": 65,
+      "latest_price": 12450.0,
+      "daily_change_pct": 2.6,
+      "signal_bias": "bullish",
+      "reference_level": 12162.0,
+      "levels": {
+        "resistance_breakout": 12162.0,
+        "bull_flag": 12162.0,
+        "support": 9863.0,
+        "resistance": 12162.0
+      },
+      "relative_volume": 0.81,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 11257.23,
+      "daily_ema50": 10355.16,
+      "weekly_ema20": 9419.06,
+      "weekly_ema50": 8108.43,
+      "signal_date": "2026-12-02",
+      "signal_explanation": "resistance_breakout, bull_flag; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
       "symbol": "HAL",
-      "company_name": "Hindustan Aeronautics Limited",
+      "company_name": "HINDUSTAN AERONAUTICS LTD",
       "yahoo_symbol": "HAL.NS",
       "setups": [
         "resistance_breakout",
         "bull_flag"
       ],
       "score": 65,
-      "latest_price": 5410.0,
-      "daily_change_pct": 2.57,
+      "latest_price": 5460.0,
+      "daily_change_pct": 0.92,
       "signal_bias": "bullish",
-      "reference_level": 5306.0,
+      "reference_level": 5430.5,
       "levels": {
-        "resistance_breakout": 5306.0,
-        "bull_flag": 5306.0,
+        "resistance_breakout": 5430.5,
+        "bull_flag": 5430.5,
         "support": 4644.1,
-        "resistance": 5306.0
+        "resistance": 5430.5
       },
-      "relative_volume": 2.33,
+      "relative_volume": 1.48,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 4956.07,
-      "daily_ema50": 4877.23,
+      "daily_ema20": 5004.06,
+      "daily_ema50": 4900.08,
       "weekly_ema20": 4776.41,
       "weekly_ema50": 4597.27,
-      "signal_date": "2026-12-01",
+      "signal_date": "2026-12-02",
       "signal_explanation": "resistance_breakout, bull_flag; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
       "symbol": "ABB",
-      "company_name": "ABB India Limited",
+      "company_name": "ABB INDIA LIMITED",
       "yahoo_symbol": "ABB.NS",
       "setups": [
         "resistance_breakout"
       ],
       "score": 45,
-      "latest_price": 7340.0,
-      "daily_change_pct": 0.37,
+      "latest_price": 7450.0,
+      "daily_change_pct": 1.5,
       "signal_bias": "bullish",
-      "reference_level": 7313.0,
+      "reference_level": 7388.0,
       "levels": {
-        "resistance_breakout": 7313.0,
+        "resistance_breakout": 7388.0,
         "support": 6330.0,
-        "resistance": 7313.0
+        "resistance": 7388.0
       },
-      "relative_volume": 0.73,
+      "relative_volume": 1.38,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 6961.88,
-      "daily_ema50": 6942.67,
+      "daily_ema20": 7008.37,
+      "daily_ema50": 6962.56,
       "weekly_ema20": 6929.69,
       "weekly_ema50": 6677.8,
-      "signal_date": "2026-12-01",
+      "signal_date": "2026-12-02",
       "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "BHEL",
-      "company_name": "Bharat Heavy Electricals Limited",
-      "yahoo_symbol": "BHEL.NS",
+      "symbol": "FORCEMOT",
+      "company_name": "FORCE MOTORS LIMITED",
+      "yahoo_symbol": "FORCEMOT.NS",
       "setups": [
         "resistance_breakout"
       ],
       "score": 45,
-      "latest_price": 446.35,
-      "daily_change_pct": 2.73,
+      "latest_price": 22725.0,
+      "daily_change_pct": 5.21,
       "signal_bias": "bullish",
-      "reference_level": 438.3,
+      "reference_level": 21780.0,
       "levels": {
-        "resistance_breakout": 438.3,
-        "support": 386.05,
-        "resistance": 438.3
+        "resistance_breakout": 21780.0,
+        "support": 17386.0,
+        "resistance": 21780.0
       },
-      "relative_volume": 1.17,
+      "relative_volume": 2.16,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 425.12,
-      "daily_ema50": 421.89,
-      "weekly_ema20": 412.23,
-      "weekly_ema50": 369.32,
-      "signal_date": "2026-12-01",
+      "daily_ema20": 20027.51,
+      "daily_ema50": 18896.25,
+      "weekly_ema20": 18474.61,
+      "weekly_ema50": 18044.35,
+      "signal_date": "2026-12-02",
       "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "BOSCHLTD",
-      "company_name": "Bosch Limited",
-      "yahoo_symbol": "BOSCHLTD.NS",
+      "symbol": "NAVINFLUOR",
+      "company_name": "NAVIN FLUORINE INT. LTD",
+      "yahoo_symbol": "NAVINFLUOR.NS",
       "setups": [
         "resistance_breakout"
       ],
       "score": 45,
-      "latest_price": 53800.0,
-      "daily_change_pct": 1.32,
+      "latest_price": 10910.0,
+      "daily_change_pct": 2.84,
       "signal_bias": "bullish",
-      "reference_level": 53600.0,
+      "reference_level": 10649.0,
       "levels": {
-        "resistance_breakout": 53600.0,
-        "support": 46900.0,
-        "resistance": 53600.0
+        "resistance_breakout": 10649.0,
+        "support": 8260.5,
+        "resistance": 10649.0
       },
-      "relative_volume": 1.7,
+      "relative_volume": 0.59,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 49659.61,
-      "daily_ema50": 48083.03,
-      "weekly_ema20": 45974.89,
-      "weekly_ema50": 41921.76,
-      "signal_date": "2026-12-01",
+      "daily_ema20": 9898.22,
+      "daily_ema50": 9198.85,
+      "weekly_ema20": 8633.16,
+      "weekly_ema50": 7527.35,
+      "signal_date": "2026-12-02",
       "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "BSE",
-      "company_name": "BSE Limited",
-      "yahoo_symbol": "BSE.NS",
+      "symbol": "TRENT",
+      "company_name": "TRENT LTD",
+      "yahoo_symbol": "TRENT.NS",
       "setups": [
         "resistance_breakout"
       ],
-      "score": 45,
-      "latest_price": 4080.0,
-      "daily_change_pct": 0.68,
+      "score": 30,
+      "latest_price": 3450.0,
+      "daily_change_pct": 3.76,
       "signal_bias": "bullish",
-      "reference_level": 4079.9,
+      "reference_level": 3358.0,
       "levels": {
-        "resistance_breakout": 4079.9,
-        "support": 3465.6,
-        "resistance": 4079.9
+        "resistance_breakout": 3358.0,
+        "support": 2990.0,
+        "resistance": 3358.0
       },
-      "relative_volume": 1.15,
+      "relative_volume": 2.77,
       "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 3810.93,
-      "daily_ema50": 3630.67,
-      "weekly_ema20": 3550.64,
-      "weekly_ema50": 3310.4,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+      "weekly_trend": "mixed",
+      "daily_ema20": 3205.77,
+      "daily_ema50": 3062.15,
+      "weekly_ema20": 2985.18,
+      "weekly_ema50": 3225.3,
+      "signal_date": "2026-12-02",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "GLENMARK",
-      "company_name": "Glenmark Pharmaceuticals Limited",
-      "yahoo_symbol": "GLENMARK.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 45,
-      "latest_price": 2915.0,
-      "daily_change_pct": 4.89,
-      "signal_bias": "bullish",
-      "reference_level": 2847.0,
-      "levels": {
-        "resistance_breakout": 2847.0,
-        "support": 2291.3,
-        "resistance": 2847.0
-      },
-      "relative_volume": 1.18,
-      "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 2644.14,
-      "daily_ema50": 2504.55,
-      "weekly_ema20": 2421.17,
-      "weekly_ema50": 2247.25,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "MANKIND",
-      "company_name": "Mankind Pharma Limited",
-      "yahoo_symbol": "MANKIND.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 45,
-      "latest_price": 2748.9,
-      "daily_change_pct": 0.69,
-      "signal_bias": "bullish",
-      "reference_level": 2742.6,
-      "levels": {
-        "resistance_breakout": 2742.6,
-        "support": 2457.9,
-        "resistance": 2742.6
-      },
-      "relative_volume": 0.67,
-      "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 2621.72,
-      "daily_ema50": 2529.36,
-      "weekly_ema20": 2462.96,
-      "weekly_ema50": 2400.42,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "MARICO",
-      "company_name": "Marico Limited",
-      "yahoo_symbol": "MARICO.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 45,
-      "latest_price": 942.7,
-      "daily_change_pct": 2.95,
-      "signal_bias": "bullish",
-      "reference_level": 939.1,
-      "levels": {
-        "resistance_breakout": 939.1,
-        "support": 778.25,
-        "resistance": 939.1
-      },
-      "relative_volume": 0.71,
-      "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 900.05,
-      "daily_ema50": 862.62,
-      "weekly_ema20": 841.24,
-      "weekly_ema50": 806.08,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "POWERINDIA",
-      "company_name": "Hitachi Energy India Limited",
-      "yahoo_symbol": "POWERINDIA.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 45,
-      "latest_price": 33150.0,
-      "daily_change_pct": 3.48,
-      "signal_bias": "bullish",
-      "reference_level": 32250.0,
-      "levels": {
-        "resistance_breakout": 32250.0,
-        "support": 26715.0,
-        "resistance": 32250.0
-      },
-      "relative_volume": 1.11,
-      "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 30342.11,
-      "daily_ema50": 30276.14,
-      "weekly_ema20": 30523.88,
-      "weekly_ema50": 28426.04,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "SONACOMS",
-      "company_name": "Sona BLW Precision Forgings Limited",
-      "yahoo_symbol": "SONACOMS.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 45,
-      "latest_price": 942.5,
-      "daily_change_pct": 2.57,
-      "signal_bias": "bullish",
-      "reference_level": 934.9,
-      "levels": {
-        "resistance_breakout": 934.9,
-        "support": 846.75,
-        "resistance": 934.9
-      },
-      "relative_volume": 1.35,
-      "daily_trend": "bullish",
-      "weekly_trend": "bullish",
-      "daily_ema20": 891.85,
-      "daily_ema50": 855.77,
-      "weekly_ema20": 803.45,
-      "weekly_ema50": 697.55,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "ADANIENSOL",
-      "company_name": "Adani Energy Solutions Limited",
-      "yahoo_symbol": "ADANIENSOL.NS",
+      "symbol": "INDUSTOWER",
+      "company_name": "INDUS TOWERS LIMITED",
+      "yahoo_symbol": "INDUSTOWER.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 1340.5,
-      "daily_change_pct": 0.87,
+      "latest_price": 378.0,
+      "daily_change_pct": -2.19,
       "signal_bias": "bullish",
-      "reference_level": 1328.9,
+      "reference_level": 376.2,
       "levels": {
-        "failed_breakdown": 1328.9,
-        "support": 1328.9,
-        "resistance": 1524.5
+        "failed_breakdown": 376.2,
+        "support": 376.2,
+        "resistance": 402.5
       },
-      "relative_volume": 2.86,
+      "relative_volume": 1.79,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 1399.11,
-      "daily_ema50": 1400.92,
-      "weekly_ema20": 1406.05,
-      "weekly_ema50": 1306.4,
-      "signal_date": "2026-12-01",
+      "daily_ema20": 383.81,
+      "daily_ema50": 383.66,
+      "weekly_ema20": 387.33,
+      "weekly_ema50": 394.1,
+      "signal_date": "2026-12-02",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "BAJAJ-AUTO",
-      "company_name": "Bajaj Auto Limited",
-      "yahoo_symbol": "BAJAJ-AUTO.NS",
+      "symbol": "KAYNES",
+      "company_name": "KAYNES TECHNOLOGY IND LTD",
+      "yahoo_symbol": "KAYNES.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 10234.0,
-      "daily_change_pct": -3.0,
+      "latest_price": 2706.0,
+      "daily_change_pct": -0.55,
       "signal_bias": "bullish",
-      "reference_level": 10227.0,
+      "reference_level": 2675.1,
       "levels": {
-        "failed_breakdown": 10227.0,
-        "support": 10227.0,
-        "resistance": 11173.0
+        "failed_breakdown": 2675.1,
+        "support": 2675.1,
+        "resistance": 3499.0
       },
-      "relative_volume": 1.57,
+      "relative_volume": 0.52,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 10631.72,
-      "daily_ema50": 10702.1,
-      "weekly_ema20": 10681.04,
-      "weekly_ema50": 10254.74,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "BDL",
-      "company_name": "Bharat Dynamics Limited",
-      "yahoo_symbol": "BDL.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 20,
-      "latest_price": 1136.0,
-      "daily_change_pct": 1.47,
-      "signal_bias": "bullish",
-      "reference_level": 1132.65,
-      "levels": {
-        "resistance_breakout": 1132.65,
-        "support": 974.0,
-        "resistance": 1132.65
-      },
-      "relative_volume": 1.45,
-      "daily_trend": "mixed",
-      "weekly_trend": "mixed",
-      "daily_ema20": 1061.19,
-      "daily_ema50": 1092.48,
-      "weekly_ema20": 1142.84,
-      "weekly_ema50": 1248.55,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "LUPIN",
-      "company_name": "Lupin Limited",
-      "yahoo_symbol": "LUPIN.NS",
-      "setups": [
-        "resistance_breakout"
-      ],
-      "score": 20,
-      "latest_price": 2152.3,
-      "daily_change_pct": 1.96,
-      "signal_bias": "bullish",
-      "reference_level": 2126.9,
-      "levels": {
-        "resistance_breakout": 2126.9,
-        "support": 1944.1,
-        "resistance": 2126.9
-      },
-      "relative_volume": 1.76,
-      "daily_trend": "mixed",
-      "weekly_trend": "mixed",
-      "daily_ema20": 2020.21,
-      "daily_ema50": 2038.03,
-      "weekly_ema20": 2089.98,
-      "weekly_ema50": 2147.73,
-      "signal_date": "2026-12-01",
-      "signal_explanation": "resistance_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
-    },
-    {
-      "symbol": "MANAPPURAM",
-      "company_name": "Manappuram Finance Limited",
-      "yahoo_symbol": "MANAPPURAM.NS",
-      "setups": [
-        "failed_breakdown"
-      ],
-      "score": 20,
-      "latest_price": 265.1,
-      "daily_change_pct": 0.04,
-      "signal_bias": "bullish",
-      "reference_level": 265.0,
-      "levels": {
-        "failed_breakdown": 265.0,
-        "support": 265.0,
-        "resistance": 329.8
-      },
-      "relative_volume": 0.43,
-      "daily_trend": "mixed",
-      "weekly_trend": "mixed",
-      "daily_ema20": 287.48,
-      "daily_ema50": 302.79,
-      "weekly_ema20": 311.67,
-      "weekly_ema50": 303.77,
-      "signal_date": "2026-12-01",
+      "daily_ema20": 2938.42,
+      "daily_ema50": 3155.55,
+      "weekly_ema20": 3337.71,
+      "weekly_ema50": 3772.62,
+      "signal_date": "2026-12-02",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     }
   ],
   "counts": {
-    "requested": 218,
+    "requested": 219,
     "scanned": 218,
-    "failed": 0
+    "failed": 1
   },
-  "default_output": "E:\\Github\\StockMonitor\\day-trader-skill\\trader\\longstocks-swing.json"
+  "default_output": "/home/runner/work/StockMonitor/StockMonitor/day-trader-skill/trader/longstocks-swing.json"
 }
