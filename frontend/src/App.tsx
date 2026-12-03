@@ -378,7 +378,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span><strong>Research only, not financial advice.</strong> Results are not recommendations or guarantees.</span>
+        <span><strong>Research only, not financial advice.</strong> Results are not recommendations or guarantees. Developed for learning purposes only. Dhaval Chavda</span>
         <span>Yahoo Finance data may be delayed or incomplete.</span>
       </footer>
       </div>
