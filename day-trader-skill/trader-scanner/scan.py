@@ -988,7 +988,9 @@ def cmd_daily(a):
     if not a.no_write:
         print("Wrote %s (mode daily, %d hit%s)." % (a.out, len(hits), "" if len(hits) == 1 else "s"))
     print(NOTE + " Signals use completed candles only; Yahoo prices may be delayed.")
-    return 0 if hits else 1
+    # A completed scan with no matches is still a successful run. In
+    # particular, scheduled workflows must be allowed to commit the empty result.
+    return 0
 
 
 def cmd_history(a):
