@@ -20,7 +20,11 @@ jobs:
           python-version: "3.13"
 
       - name: Run scanner
-        run: python day-trader-skill/trader-scanner/day_stocks.py
+        run: |
+          for file in day-trader-skill/trader-scanner/*.py; do
+            echo "Running $file"
+            python "$file"
+          done
 
       - name: Commit updated results
         run: |
