@@ -21,7 +21,8 @@ MARKET_OPEN = datetime.time(9, 15)
 MARKET_CLOSE = datetime.time(15, 30)
 NIFTY50_YAHOO = "^NSEI"
 NIFTY500_URL = "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"
-NSE_HOLIDAYS_URL = "https://www.nseindia.com/api/holiday-master?type=trading"
+NSE_HOLIDAYS_URL = "https://www.nseindia.in/api/holiday-master?type=trading"
+NSE_HOLIDAYS_FALLBACK_URL = "https://www.nseindia.com/api/holiday-master?type=trading"
 YAHOO_HOSTS = ("query2.finance.yahoo.com", "query1.finance.yahoo.com")
 USER_AGENT = "Mozilla/5.0 (compatible; StockMonitor/1.0)"
 BACKOFF_SECONDS = 2
@@ -127,17 +128,26 @@ def parse_nse_calendar(text):
 
 
 def refresh_calendar(path="trader/nse_calendar.json", timeout=20):
-    request = urllib.request.Request(
-        NSE_HOLIDAYS_URL,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Referer": "https://www.nseindia.com/"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            text = response.read().decode("utf-8", "replace")
-    except (urllib.error.URLError, OSError) as exc:
-        raise MarketDataError("could not download NSE holiday calendar: %s" % exc)
-    holidays = parse_nse_calendar(text)
-    doc = {"source": NSE_HOLIDAYS_URL, "updated_at": datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    last_error = None
+    source = None
+    holidays = None
+    for url in (NSE_HOLIDAYS_URL, NSE_HOLIDAYS_FALLBACK_URL):
+        referer = url.split("/api/", 1)[0] + "/"
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Referer": referer},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                text = response.read().decode("utf-8", "replace")
+            holidays = parse_nse_calendar(text)
+            source = url
+            break
+        except (urllib.error.URLError, OSError, MarketDataError) as exc:
+            last_error = exc
+    if holidays is None:
+        raise MarketDataError("could not download NSE holiday calendar: %s" % last_error)
+    doc = {"source": source, "updated_at": datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "holidays": holidays}
     parent = os.path.dirname(path)
     if parent:

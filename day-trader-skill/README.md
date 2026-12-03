@@ -83,9 +83,8 @@ than blindly appending `.NS` to arbitrary tickers.
 ## Independent short-side scanner
 
 `trader-scanner\shorts.py` is independent of the existing long scanner. It
-fetches the current stock-underlying list from NSE's official
-[equity-derivatives underlyings page](https://www.nseindia.com/products-services/equity-derivatives-list-underlyings-information)
-each time it runs; index contracts are kept separate and are not scanned.
+downloads NSE's published [F&O permitted lot-size CSV](https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv)
+each time it runs and extracts the stock underlyings; index rows are excluded.
 Run `python trader-scanner\shorts.py day` for intraday 5-minute and 15-minute
 signals, or `python trader-scanner\shorts.py swing` for daily signals with
 weekly trend context. The long scanner remains on the NIFTY 500. Use

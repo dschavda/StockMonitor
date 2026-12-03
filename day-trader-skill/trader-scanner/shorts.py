@@ -9,8 +9,9 @@ The scanner uses completed candles only. It reports research setups, not orders.
 """
 
 import argparse
+import csv
 import datetime
-import http.client
+import io
 import json
 import os
 import sys
@@ -18,7 +19,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from http.cookiejar import CookieJar
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -29,8 +29,17 @@ from trader_market import (  # noqa: E402
     fetch_history, load_holidays, SYMBOL_RE, trading_day,
 )
 
-NSE_FO_PAGE_URL = "https://www.nseindia.com/products-services/equity-derivatives-list-underlyings-information"
-NSE_FO_API_URL = "https://www.nseindia.com/api/underlying-information"
+# NSE publishes this contract reference file directly. It includes both stock
+# and index underlyings, so parse the symbol/name columns and exclude indices.
+NSE_FO_UNIVERSE_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
+NSE_FO_INDEX_SYMBOLS = {
+    "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTY", "NIFTYNXT50",
+    "NIFTY50", "NIFTYIT", "NIFTYCPSE", "NIFTYPSE", "NIFTYINFRA",
+    "NIFTYENERGY", "NIFTYFMCG", "NIFTYAUTO", "NIFTYMETAL", "NIFTYPHARMA",
+    "NIFTYREALTY", "NIFTYMEDIA", "NIFTYCOMMODITIES", "NIFTYCONSUMPTION",
+    "NIFTY100", "NIFTY200", "NIFTY500", "NIFTY100LOWVOL30",
+    "NIFTYALPHA50", "NIFTYALPHA", "NIFTY MID SELECT",
+}
 MIN_FO_STOCKS = 50
 DEFAULT_CALENDAR = os.path.join(ROOT, "trader", "nse_calendar.json")
 DEFAULT_DAY_OUTPUT = os.path.join(ROOT, "trader", "dayshorts.json")
@@ -54,6 +63,47 @@ def now_ist(value=None):
 
 
 def parse_nse_fo_universe(text):
+    # Keep accepting the former API payload for callers/tests that still pass
+    # it, while the live fetch below uses NSE's published lot-size CSV.
+    if str(text).lstrip().startswith("{"):
+        return _parse_nse_fo_api_universe(text)
+    try:
+        reader = csv.DictReader(io.StringIO(text))
+        if not reader.fieldnames:
+            raise ShortsError("NSE F&O lot-size file has no header")
+        fields = {name.strip().upper(): name for name in reader.fieldnames if name}
+        symbol_field = fields.get("SYMBOL")
+        name_field = fields.get("UNDERLYING")
+        if not symbol_field or not name_field:
+            raise ShortsError("NSE F&O lot-size file is missing SYMBOL or UNDERLYING")
+        rows, seen = [], set()
+        for raw in reader:
+            symbol = str(raw.get(symbol_field) or "").strip().upper()
+            company_name = str(raw.get(name_field) or "").strip()
+            if not symbol and not company_name:
+                continue
+            if (symbol in NSE_FO_INDEX_SYMBOLS or " " in symbol
+                    or company_name.upper().startswith("NIFTY ")):
+                continue
+            if not SYMBOL_RE.fullmatch(symbol) or not company_name or symbol in seen:
+                raise ShortsError("NSE F&O lot-size file contains an invalid or duplicate stock")
+            seen.add(symbol)
+            rows.append({
+                "symbol": symbol,
+                "company_name": company_name,
+                "yahoo_symbol": symbol + ".NS",
+            })
+    except csv.Error as exc:
+        raise ShortsError("NSE F&O lot-size file is not valid CSV: %s" % exc)
+    if len(rows) < MIN_FO_STOCKS:
+        raise ShortsError(
+            "NSE returned only %d F&O stock underlyings; refusing an incomplete universe"
+            % len(rows)
+        )
+    return sorted(rows, key=lambda row: row["symbol"])
+
+
+def _parse_nse_fo_api_universe(text):
     try:
         document = json.loads(text)
         raw_rows = document["data"]["UnderlyingList"]
@@ -85,32 +135,19 @@ def parse_nse_fo_universe(text):
 
 
 def fetch_nse_fo_universe(timeout=30):
-    """Fetch NSE's current stock-underlying list, excluding its separate index list."""
-    cookies = CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
-    page_headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,*/*",
-        "Referer": "https://www.nseindia.com/",
-    }
+    """Download NSE's published F&O lot-size file and extract stock underlyings."""
+    request = urllib.request.Request(
+        NSE_FO_UNIVERSE_URL,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/csv,text/plain,*/*",
+            "Referer": "https://www.nseindia.com/",
+        },
+    )
     try:
-        page_request = urllib.request.Request(NSE_FO_PAGE_URL, headers=page_headers)
-        with opener.open(page_request, timeout=timeout) as response:
-            page_url = response.geturl()
-            response.read()
-        api_url = urllib.parse.urljoin(page_url, "/api/underlying-information")
-        api_request = urllib.request.Request(
-            api_url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/json, text/plain, */*",
-                "Referer": page_url,
-                "X-Requested-With": "XMLHttpRequest",
-            },
-        )
-        with opener.open(api_request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             text = response.read().decode("utf-8", "replace")
-    except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
+    except (urllib.error.URLError, OSError) as exc:
         raise ShortsError("could not download NSE F&O stock universe: %s" % exc)
     return parse_nse_fo_universe(text)
 
@@ -627,7 +664,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
         "source": "Yahoo Finance (unofficial)",
         "exchange": "NSE India",
         "universe_name": "NSE F&O stock underlyings",
-        "universe_source": NSE_FO_API_URL,
+        "universe_source": NSE_FO_UNIVERSE_URL,
         "fo_universe_size": len(all_rows),
         "timezone": "Asia/Kolkata",
         "currency": "INR",
