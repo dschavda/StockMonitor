@@ -1,0 +1,36 @@
+name: Refresh swing scans
+
+on:
+  schedule:
+    # 09:45 through 15:45 IST (UTC is 5 hours 30 minutes behind IST).
+    - cron: "15 4-10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Run swing scanners
+        run: |
+          python day-trader-skill/trader-scanner/shorts.py swing
+          python day-trader-skill/trader-scanner/LongStocks.py swing
+
+      - name: Commit updated results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add day-trader-skill/trader/swingshorts.json
+          git add day-trader-skill/trader/longstocks-swing.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh swing scanner results"
+            git push
+          fi

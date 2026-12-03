@@ -25,15 +25,15 @@ jobs:
           python day-trader-skill/trader-scanner/shorts.py day
           python day-trader-skill/trader-scanner/LongStocks.py day
           python day-trader-skill/trader-scanner/scan.py daily
-          python day-trader-skill/trader-scanner/shorts.py swing
-          python day-trader-skill/trader-scanner/LongStocks.py swing
 
       - name: Commit updated results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add day-trader-skill/trader/daystocks.json
-          git add day-trader-skill/trader/*.json
+          git add day-trader-skill/trader/dayshorts.json
+          git add day-trader-skill/trader/longstocks-day.json
+          git add day-trader-skill/trader/watchlist.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh intraday scanner results"
             git push
