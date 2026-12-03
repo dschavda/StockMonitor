@@ -403,6 +403,16 @@ function ScannerPanel(props: {
   const hits = data?.hits.length ?? 0;
   const scanned = data?.scanned;
   const universe = data?.universe;
+  const isSwing = scanner === "swinglongs" || scanner === "swingshorts";
+  const freshness = isRecord(data?.freshness) ? data.freshness : null;
+  const freshnessStatus = asText(freshness?.status);
+  const freshnessTone = freshnessStatus === "fresh" ? "fresh" : "stale";
+  const freshnessValue = freshnessStatus === "fresh"
+    ? "FRESH"
+    : freshness ? "STALE" : "NOT VERIFIED";
+  const freshnessDetail = freshness
+    ? `Expected ${asText(freshness.expected_date) || "unknown"}; actual ${asText(freshness.actual_date) || "no complete coverage"}; ${asText(freshness.stale_ticker_count) || "0"} ticker(s) stale or unavailable.`
+    : "Saved scan has no per-ticker freshness check.";
   const scanCount = scanned === undefined
     ? "—"
     : `${String(scanned)}${universe === undefined ? "" : ` / ${String(universe)}`}`;
@@ -417,6 +427,15 @@ function ScannerPanel(props: {
         <Stat label="Matching stocks" value={String(hits)} />
         <Stat label="Scanned" value={scanCount} />
         <Stat label="Data as of" value={asText(data?.as_of) || "Unavailable"} />
+        {isSwing && (
+          <Stat
+            label="Daily data freshness"
+            value={freshnessValue}
+            sub={freshnessDetail}
+            tone={freshnessTone}
+            className="freshness-stat"
+          />
+        )}
         <Stat
           label="Last scan saved"
           value={data ? formatTimestamp(data.created_at) : loading ? "Fetching…" : "—"}
@@ -491,9 +510,9 @@ function cellClass(row: JsonRecord, key: Column): string {
   return key === "symbol" ? "symbol" : "";
 }
 
-function Stat(props: { label: string; value: string; sub?: string }) {
+function Stat(props: { label: string; value: string; sub?: string; tone?: "fresh" | "stale"; className?: string }) {
   return (
-    <div className="stat">
+    <div className={`stat ${props.tone ? `stat-${props.tone}` : ""} ${props.className || ""}`}>
       <span className="stat-label">{props.label}</span>
       <span className="stat-value">{props.value}</span>
       {props.sub && <span className="stat-sub">{props.sub}</span>}

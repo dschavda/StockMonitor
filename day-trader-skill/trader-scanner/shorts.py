@@ -26,7 +26,7 @@ if ROOT not in sys.path:
 
 from trader_market import (  # noqa: E402
     IST, MARKET_CLOSE, MARKET_OPEN, MarketDataError, completed_bars, ema, epoch_to_ist,
-    fetch_history, load_holidays, SYMBOL_RE, trading_day,
+    fetch_history, latest_completed_session, load_holidays, SYMBOL_RE, trading_day,
 )
 
 # NSE publishes this contract reference file directly. It includes both stock
@@ -49,6 +49,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; StockMonitor/1.0)"
 INTRADAY_INTERVAL_MINUTES = 5
 DEFAULT_PAUSE = 0.25
 SWING_LOOKBACK = 20
+SWING_STALE_RETRY_BACKOFF = (1.0, 3.0)
 
 
 class ShortsError(Exception):
@@ -597,20 +598,121 @@ def fetch_day_rows(rows, pause=DEFAULT_PAUSE, request_history=None):
     return data, failures
 
 
-def fetch_swing_rows(rows, pause=DEFAULT_PAUSE, request_history=None):
+def _latest_completed_history_date(history, now_utc, holidays):
+    bars = completed_bars(history.get("bars", []), now_utc, "1d", holidays)
+    dates = [bar.get("date") for bar in bars if bar.get("date")]
+    return max(dates) if dates else None
+
+
+def fetch_swing_rows(rows, pause=DEFAULT_PAUSE, request_history=None, now_utc=None,
+                     holidays=None, expected_date=None):
+    """Fetch daily histories, retry stale dates, and annotate per-symbol freshness."""
     fetcher = request_history or fetch_history
     symbols = {row["symbol"] for row in rows}
     data, failures = {}, {}
+    check_time = now_utc or datetime.datetime.now(datetime.timezone.utc)
+    calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
+    expected = expected_date or latest_completed_session(check_time, calendar)
+    expected_iso = expected.isoformat()
     for index, row in enumerate(rows):
+        symbol = row["symbol"]
         if index and pause:
             time.sleep(pause)
-        try:
-            history = fetcher(row["symbol"], "1d", "2y", symbols, pause=0)
-            history["company_name"] = row["company_name"]
-            data[row["symbol"]] = history
-        except MarketDataError as exc:
-            failures[row["symbol"]] = str(exc)
+        history = None
+        actual_date = None
+        raw_latest_date = None
+        last_error = None
+        attempts = 0
+        for attempt in range(len(SWING_STALE_RETRY_BACKOFF) + 1):
+            if attempt:
+                time.sleep(SWING_STALE_RETRY_BACKOFF[attempt - 1])
+            attempts += 1
+            try:
+                if request_history is None:
+                    fetched = fetcher(
+                        symbol, "1d", "2y", symbols, pause=0, host_offset=attempt
+                    )
+                else:
+                    fetched = fetcher(symbol, "1d", "2y", symbols, pause=0)
+                bars = fetched.get("bars", [])
+                raw_dates = [bar.get("date") for bar in bars if bar.get("date")]
+                raw_latest_date = max(raw_dates) if raw_dates else None
+                actual_date = _latest_completed_history_date(fetched, check_time, calendar)
+                history = dict(fetched)
+                last_error = None
+                if actual_date == expected_iso:
+                    break
+                last_error = (
+                    "latest completed daily bar %s; expected %s"
+                    % (actual_date or "unavailable", expected_iso)
+                )
+            except MarketDataError as exc:
+                last_error = str(exc)
+            if attempt == len(SWING_STALE_RETRY_BACKOFF):
+                break
+
+        if history is None:
+            failures[symbol] = last_error or "no daily history returned"
+            continue
+        history["company_name"] = row["company_name"]
+        history["_swing_freshness"] = {
+            "expected_date": expected_iso,
+            "actual_date": actual_date,
+            "raw_latest_date": raw_latest_date,
+            "status": "fresh" if actual_date == expected_iso else "stale",
+            "attempts": attempts,
+        }
+        if last_error:
+            history["_swing_freshness"]["last_error"] = last_error
+        data[symbol] = history
     return data, failures
+
+
+def build_swing_freshness(rows, histories, failures, expected_date):
+    """Summarize freshness across every requested symbol, independently of scan counts."""
+    expected_iso = expected_date.isoformat()
+    actual_dates, stale_symbols = [], {}
+    ticker_dates = {}
+    retry_count = 0
+    fresh_count = 0
+    for row in rows:
+        symbol = row["symbol"]
+        history = histories.get(symbol)
+        meta = (history or {}).get("_swing_freshness") or {}
+        actual = meta.get("actual_date")
+        ticker_status = meta.get("status") or "unavailable"
+        retry_count += max(0, int(meta.get("attempts") or 1) - 1)
+        if actual:
+            actual_dates.append(actual)
+        if actual == expected_iso and symbol not in failures and ticker_status == "fresh":
+            fresh_count += 1
+        else:
+            stale_symbols[symbol] = actual
+        ticker_dates[symbol] = {
+            "status": ticker_status,
+            "expected_date": expected_iso,
+            "actual_date": actual,
+            "raw_latest_date": meta.get("raw_latest_date"),
+            "attempts": meta.get("attempts", 0),
+        }
+        if symbol in failures:
+            ticker_dates[symbol]["error"] = failures[symbol]
+        elif meta.get("last_error"):
+            ticker_dates[symbol]["last_error"] = meta["last_error"]
+
+    return {
+        "status": "fresh" if not stale_symbols else "stale",
+        "expected_date": expected_iso,
+        # Conservative coverage date: the oldest latest-bar date among symbols.
+        "actual_date": min(actual_dates) if len(actual_dates) == len(rows) else None,
+        "requested_ticker_count": len(rows),
+        "validated_ticker_count": len(actual_dates),
+        "fresh_ticker_count": fresh_count,
+        "stale_ticker_count": len(stale_symbols),
+        "stale_tickers": stale_symbols,
+        "ticker_dates": ticker_dates,
+        "retry_count": retry_count,
+    }
 
 
 def write_json(path, document):
@@ -633,6 +735,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
     except MarketDataError as exc:
         raise ShortsError(str(exc))
 
+    freshness = None
     if mode == "day":
         is_session, reason = trading_day(local_now.date(), holidays)
         if is_session:
@@ -648,10 +751,14 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
         setup_type = "intraday short setups"
     elif mode == "swing":
         now_utc = local_now.astimezone(datetime.timezone.utc).replace(tzinfo=None)
-        histories, failures = fetch_swing_rows(rows, pause, request_history)
+        expected_date = latest_completed_session(now_utc, holidays)
+        histories, failures = fetch_swing_rows(
+            rows, pause, request_history, now_utc, holidays, expected_date
+        )
         hits, counts, signal_date = scan_swing(histories, rows, now_utc, holidays)
+        freshness = build_swing_freshness(rows, histories, failures, expected_date)
         output = DEFAULT_SWING_OUTPUT
-        as_of = "%s close IST" % signal_date if signal_date else None
+        as_of = "%s close IST" % freshness["actual_date"] if freshness["actual_date"] else None
         status = "NSE swing research"
         counts["failed"] = len(failures)
         setup_type = "daily/weekly short setups"
@@ -672,6 +779,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
             microsecond=0
         ).isoformat().replace("+00:00", "Z"),
         "as_of": as_of,
+        "freshness": freshness,
         "market_status": status,
         "universe": len(rows),
         "scanned": counts.get("scanned", 0),

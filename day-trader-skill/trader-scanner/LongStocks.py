@@ -317,6 +317,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
     except MarketDataError as exc:
         raise LongStocksError(str(exc))
 
+    freshness = None
     if mode == "day":
         is_session, reason = trading_day(local_now.date(), holidays)
         if is_session and local_now.time() >= MARKET_OPEN:
@@ -331,10 +332,15 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
         setup_type = "intraday long setups"
     elif mode == "swing":
         now_utc = local_now.astimezone(datetime.timezone.utc).replace(tzinfo=None)
-        histories, failures = shorts.fetch_swing_rows(rows, pause)
+        expected_date = shorts.latest_completed_session(now_utc, holidays)
+        histories, failures = shorts.fetch_swing_rows(
+            rows, pause, now_utc=now_utc, holidays=holidays,
+            expected_date=expected_date,
+        )
         hits, counts, signal_date = scan_swing(histories, rows, now_utc, holidays)
+        freshness = shorts.build_swing_freshness(rows, histories, failures, expected_date)
         output = DEFAULT_SWING_OUTPUT
-        as_of = "%s close IST" % signal_date if signal_date else None
+        as_of = "%s close IST" % freshness["actual_date"] if freshness["actual_date"] else None
         status = "NSE swing research"
         setup_type = "daily/weekly long setups"
     else:
@@ -355,6 +361,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
             microsecond=0
         ).isoformat().replace("+00:00", "Z"),
         "as_of": as_of,
+        "freshness": freshness,
         "market_status": status,
         "universe": len(rows),
         "scanned": counts.get("scanned", 0),

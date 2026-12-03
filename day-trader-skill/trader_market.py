@@ -170,6 +170,28 @@ def trading_day(day, holidays=None):
     return (False, "NSE holiday: " + reason) if reason else (True, "")
 
 
+def latest_completed_session(now_utc=None, holidays=None):
+    """Return the latest NSE session expected to have a completed daily bar.
+
+    ``now_utc`` follows ``to_ist``: aware values keep their zone and naive
+    values are interpreted as UTC. The current session is expected only once
+    the IST market close has passed.
+    """
+    now_ist = to_ist(now_utc or datetime.datetime.now(UTC))
+    calendar = holidays if holidays is not None else load_holidays()
+    candidate = now_ist.date()
+    if now_ist.time() < MARKET_CLOSE:
+        candidate -= datetime.timedelta(days=1)
+
+    while True:
+        is_session, reason = trading_day(candidate, calendar)
+        if is_session:
+            return candidate
+        if "unknown" in reason:
+            raise MarketDataError(reason)
+        candidate -= datetime.timedelta(days=1)
+
+
 def session(day, holidays=None):
     if not trading_day(day, holidays)[0]:
         return None
@@ -322,13 +344,21 @@ def parse_yahoo_chart(text, symbol, nse_symbols=None):
             "bars": bars}
 
 
-def fetch_history(symbol, interval="1d", period="2y", nse_symbols=None, timeout=20, pause=0.25):
+def fetch_history(symbol, interval="1d", period="2y", nse_symbols=None, timeout=20,
+                  pause=0.25, host_offset=0):
     last_error = None
-    for host_index, host in enumerate(YAHOO_HOSTS):
+    offset = host_offset % len(YAHOO_HOSTS)
+    hosts = YAHOO_HOSTS[offset:] + YAHOO_HOSTS[:offset]
+    for host_index, host in enumerate(hosts):
         if host_index and pause:
             time.sleep(pause)
         url = chart_url(symbol, interval, period, nse_symbols, host)
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        request = urllib.request.Request(url, headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+        })
         for attempt in range(2):
             try:
                 with urllib.request.urlopen(request, timeout=timeout) as response:

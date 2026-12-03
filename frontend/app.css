@@ -171,9 +171,12 @@ h2 { margin: 0; font-size: 16px; }
 .button:disabled { cursor: progress; opacity: .65; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #8e6ae2; outline-offset: 2px; }
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 11px; margin-bottom: 14px; }
 .stat, .card, .notice { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .stat { min-height: 82px; padding: 13px 15px; }
+.stat-fresh { border-color: #b6dfc3; background: #f5fbf6; }
+.stat-stale { border-color: #efcdd2; background: #fff7f8; }
+.freshness-stat .stat-sub { overflow: visible; text-overflow: clip; white-space: normal; }
 .stat-label { display: block; color: #73788a; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .stat-value { display: block; margin-top: 5px; color: #202436; font-size: 18px; font-weight: 750; }
 .stat-sub { display: block; overflow: hidden; color: #73788a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }

@@ -12,6 +12,7 @@
     .heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}.heading h2{margin:0;font-size:22px}.heading p{margin:3px 0 0;color:var(--muted)}.actions{display:flex;gap:8px}.button,.tab{border:1px solid var(--line);border-radius:8px;background:#162434;color:var(--text);padding:9px 13px;font:inherit;cursor:pointer}.button:hover,.tab:hover{border-color:#4b6c83}.button:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.tabs{display:flex;gap:7px;margin:18px 0 14px}.tab[aria-selected="true"]{border-color:#33724f;background:#173328;color:#b9f4d5}
     .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.panel,.notice{border:1px solid var(--line);border-radius:11px;background:rgba(18,28,39,.94)}.stat{padding:12px 14px}.label{display:block;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.value{display:block;margin-top:3px;font-size:16px;font-weight:720}.notice{margin:12px 0;padding:11px 14px;color:#bdd2e2}.notice.error{border-color:#75414b;background:#2c1b22;color:#ffd2d6}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}input{width:min(360px,100%);min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#0b131d;color:var(--text);font:inherit}.count{color:var(--muted);white-space:nowrap}.table-wrap{overflow:auto}table{width:100%;min-width:780px;border-collapse:collapse}th,td{padding:11px 12px;border-bottom:1px solid #20303e;text-align:left}th{position:sticky;top:0;background:#14202c;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}tbody tr:hover{background:#172536}.symbol{font-weight:760}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.badge{display:inline-block;margin:2px 3px 2px 0;padding:2px 7px;border:1px solid #34516e;border-radius:99px;background:#172b3e;color:#c9e2f5;font-size:10px}.empty{padding:28px;text-align:center;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:11px}
     @media(max-width:720px){main{width:calc(100% - 22px);padding-top:17px}.top-note{display:none}.heading{align-items:flex-start;flex-direction:column}.actions,.button{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.count{white-space:normal}footer{flex-direction:column}}
+    .stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.stat.fresh{border-color:#33724f}.stat.stale{border-color:#75414b;background:#2c1b22}.detail{display:block;margin-top:3px;color:var(--muted);font-size:11px}@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -28,6 +29,7 @@
       <div class="stat"><span class="label">Scanned / universe</span><span class="value" id="scanned">—</span></div>
       <div class="stat"><span class="label">As of</span><span class="value" id="asof">—</span></div>
       <div class="stat"><span class="label">Last saved</span><span class="value" id="saved">—</span></div>
+      <div class="stat" id="freshnessStat" hidden><span class="label">Daily data status</span><span class="value" id="freshnessValue">—</span><span class="detail" id="freshnessDates"></span></div>
     </section>
     <section class="panel" aria-label="Long scanner results">
       <div class="toolbar"><input id="search" type="search" placeholder="Search symbol, company or setup" autocomplete="off"><span class="count" id="count">No results loaded</span></div>
@@ -49,6 +51,16 @@
       const filtered = hits.filter(row=>!query || [row.symbol,row.company_name,...(row.setups||[])].join(" ").toLowerCase().includes(query));
       $("matches").textContent=String(hits.length);$("scanned").textContent=`${data?.scanned ?? "—"} / ${data?.universe ?? "—"}`;
       $("asof").textContent=data?.as_of || "Unavailable";$("saved").textContent=data?.created_at || "Unavailable";
+      const freshness=data?.freshness;
+      $("freshnessStat").hidden=mode!=="swing";
+      if(mode==="swing"){
+        const fresh=freshness?.status==="fresh";
+        $("freshnessStat").className=`stat ${fresh?"fresh":"stale"}`;
+        $("freshnessValue").textContent=fresh?"FRESH":freshness?"STALE":"NOT VERIFIED";
+        $("freshnessDates").textContent=freshness
+          ? `Expected ${freshness.expected_date||"unknown"}; actual ${freshness.actual_date||"no complete coverage"}; ${freshness.stale_ticker_count??"?"} ticker(s) stale or unavailable.`
+          : "This saved result has no per-ticker freshness check.";
+      }
       $("count").textContent=`Showing ${filtered.length} of ${hits.length} matches`;
       $("note").textContent=data?.note || "";
       $("rows").innerHTML=filtered.length ? filtered.map(row=>`<tr>
@@ -66,7 +78,15 @@
       try{const response=await fetch(files[mode],{cache:"no-store"});if(!response.ok)throw new Error(`Could not load ${files[mode]} (HTTP ${response.status}). Run LongStocks.py ${mode} first.`);
         const body=await response.json();if(!body||!Array.isArray(body.hits))throw new Error("Saved scan JSON has an invalid format.");
         data=body;$("message").textContent=`${body.market_status || "Scan loaded"} · ${body.source || "NSE data"}`;$("title").textContent=mode==="day"?"Intraday long setups":"Swing long setups";
-        $("subtitle").textContent=mode==="day"?"Bullish setups from completed 5-minute and 15-minute candles.":"Bullish setups from completed daily candles with weekly trend context.";render();
+        $("subtitle").textContent=mode==="day"?"Bullish setups from completed 5-minute and 15-minute candles.":"Bullish setups from completed daily candles with weekly trend context.";
+        if(mode==="swing"){
+          const freshness=body.freshness, fresh=freshness?.status==="fresh";
+          $("message").className=`notice ${fresh?"":"error"}`;
+          $("message").textContent=freshness
+            ? `${body.market_status||"Scan loaded"} · ${body.source||"NSE data"} · ${fresh?"Fresh":"STALE"}: expected ${freshness.expected_date||"unknown"}, actual ${freshness.actual_date||"no complete coverage"}.`
+            : `${body.market_status||"Scan loaded"} · Freshness not verified for this saved result.`;
+        }
+        render();
       }catch(error){data=null;render();$("message").className="notice error";$("message").textContent=error instanceof Error?error.message:"Could not load saved results.";}
     }
     document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{mode=button.dataset.mode;document.querySelectorAll(".tab").forEach(tab=>tab.setAttribute("aria-selected",String(tab===button)));load();}));
