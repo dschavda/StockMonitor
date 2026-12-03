@@ -61,6 +61,7 @@ class SwingScanner(unittest.TestCase):
         self.assertEqual(hit["company_name"], "Reliance Industries Ltd.")
         self.assertEqual(hit["yahoo_symbol"], "RELIANCE.NS")
         self.assertIsNotNone(hit["daily_change_pct"])
+        self.assertEqual(hit["daily_change_source"], "completed_candle")
         self.assertIsNotNone(hit["rsi"])
         self.assertIsNotNone(hit["relative_volume"])
         self.assertIn("weekly trend", hit["signal_explanation"])
@@ -68,6 +69,60 @@ class SwingScanner(unittest.TestCase):
         self.assertIsNotNone(hit["stop_loss"])
         self.assertIsNotNone(hit["target"])
         self.assertEqual(hit["risk_reward"], 2.0)
+
+    def test_daily_change_uses_fresh_quote_when_daily_candle_is_missing(self):
+        bars = [
+            {"date": "2026-12-01", "close": 2721.0},
+            {"date": "2026-12-02", "close": 2706.0},
+        ]
+        history = {
+            "latest_price": 2940.0,
+            "latest_at": "2026-12-03 15:30:03",
+        }
+        now_utc = datetime.datetime(2026, 12, 3, 22, 47)
+
+        change = scan._quote_change_pct(history, bars, now_utc)
+
+        self.assertAlmostEqual(change, (2940.0 / 2706.0 - 1) * 100)
+
+    def test_scan_uses_quote_change_without_changing_confirmed_close(self):
+        latest_date = datetime.date.fromisoformat(self.bars[-1]["date"])
+        quote_date = latest_date + datetime.timedelta(days=1)
+        while not scan.trading_day(quote_date)[0]:
+            quote_date += datetime.timedelta(days=1)
+        quote_at = datetime.datetime.combine(quote_date, datetime.time(15, 30, 3))
+        history = {
+            "bars": self.bars,
+            "latest_price": self.bars[-1]["close"] * 1.08,
+            "latest_at": quote_at.isoformat(sep=" "),
+        }
+        now_utc = scan.ist_to_utc(quote_at + datetime.timedelta(minutes=1))
+
+        hits, _, _ = scan.scan_daily(
+            {"RELIANCE": history}, ["RELIANCE"], now_utc, min_volume=100000,
+        )
+
+        self.assertTrue(hits)
+        hit = hits[0]
+        self.assertAlmostEqual(hit["daily_change_pct"], 8.0)
+        self.assertEqual(hit["daily_change_source"], "quote")
+        self.assertEqual(hit["close_date"], self.bars[-1]["date"])
+        self.assertEqual(hit["completed_candle_change_pct"], (
+            self.bars[-1]["close"] / self.bars[-2]["close"] - 1
+        ) * 100)
+
+    def test_daily_change_ignores_quote_from_an_older_session(self):
+        bars = [
+            {"date": "2026-12-01", "close": 2721.0},
+            {"date": "2026-12-02", "close": 2706.0},
+        ]
+        history = {
+            "latest_price": 2940.0,
+            "latest_at": "2026-12-02 15:30:03",
+        }
+        now_utc = datetime.datetime(2026, 12, 3, 22, 47)
+
+        self.assertIsNone(scan._quote_change_pct(history, bars, now_utc))
 
     def test_invalid_or_short_data_does_not_create_signals(self):
         tags, _ = scan.find_setups(self.bars[:100], [])
