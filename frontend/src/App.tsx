@@ -480,7 +480,15 @@ function ScannerPanel(props: {
               {rows.length ? rows.map((row, index) => (
                 <tr key={`${asText(row.symbol)}-${index}`}>
                   {COLUMNS.map(({ key }) => (
-                    <td key={key} className={cellClass(row, key)}>
+                    <td
+                      key={key}
+                      className={cellClass(row, key)}
+                      title={key === "change" && row.daily_change_source === "quote"
+                        ? `Yahoo quote at ${asText(row.latest_at)}`
+                        : key === "change" && row.daily_change_source === "completed_candle"
+                          ? `Completed-candle change through ${asText(row.close_date)}`
+                          : undefined}
+                    >
                       {formatCell(columnValue(row, key), key)}
                     </td>
                   ))}
