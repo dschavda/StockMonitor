@@ -111,6 +111,28 @@ class SwingScanner(unittest.TestCase):
             self.bars[-1]["close"] / self.bars[-2]["close"] - 1
         ) * 100)
 
+    def test_scan_as_of_uses_latest_available_date_not_most_common_date(self):
+        latest_date = datetime.date.fromisoformat(self.bars[-1]["date"])
+        next_date = latest_date + datetime.timedelta(days=1)
+        while not scan.trading_day(next_date)[0]:
+            next_date += datetime.timedelta(days=1)
+        newer_bars = self.bars + [{
+            "date": next_date.isoformat(), "open": 215.0, "high": 216.0,
+            "low": 214.0, "close": 215.5, "volume": 120000,
+        }]
+        histories = {
+            "OLDER1": {"bars": self.bars},
+            "OLDER2": {"bars": self.bars},
+            "NEWER": {"bars": newer_bars},
+        }
+        now_utc = scan.ist_to_utc(datetime.datetime.combine(next_date, datetime.time(16, 0)))
+
+        _, _, as_of = scan.scan_daily(
+            histories, list(histories), now_utc, min_volume=100000,
+        )
+
+        self.assertEqual(as_of, next_date)
+
     def test_daily_change_ignores_quote_from_an_older_session(self):
         bars = [
             {"date": "2026-12-01", "close": 2721.0},

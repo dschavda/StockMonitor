@@ -639,7 +639,7 @@ def scan_daily(data, symbols, now_utc, min_price=0, min_volume=0, benchmark_data
             "risk_reward": plan.get("risk_reward"), "plan_method": plan.get("plan_method"),
         })
     hits.sort(key=lambda item: (-item["score"], item["symbol"]))
-    last_date = max(dates, key=lambda day: (dates[day], day)) if dates else None
+    last_date = max(dates) if dates else None
     counts["hits"] = len(hits)
     return hits, counts, last_date
 
@@ -1004,8 +1004,18 @@ def cmd_daily(a):
     counts["fetched"] = len(histories)
     nfailed = len(symbols) - counts["fetched"]
     as_of = ("%s close IST" % last_date.isoformat()) if last_date else None
+    try:
+        expected_close_date = latest_completed_session(now, MARKET_HOLIDAYS)
+    except MarketDataError as exc:
+        raise ScanError(str(exc))
+    data_status = "missing" if last_date is None else (
+        "delayed" if last_date < expected_close_date else "current"
+    )
     doc = {"created_by": "trader-scanner", "created_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "mode": "swing",
            "timezone": "Asia/Kolkata", "currency": "INR", "as_of": as_of,
+           "data_freshness": {"status": data_status,
+                              "expected_close_date": expected_close_date.isoformat(),
+                              "latest_complete_close_date": last_date.isoformat() if last_date else None},
            "universe": len(symbols), "scanned": counts["scanned"], "failed": nfailed,
            "source": "Yahoo Finance (unofficial)", "benchmark": "^NSEI",
            "filters": {"min_price_inr": a.min_price, "min_daily_volume": a.min_volume},
@@ -1018,8 +1028,15 @@ def cmd_daily(a):
         print(json.dumps(dict(doc, counts=counts, seconds=round(time.time() - t0, 1)), indent=2))
         return 0 if hits else 1
     local = to_eastern(now)
-    print("NSE swing scan, %s IST, confirmed daily closes through %s." % (
+    print("NSE swing scan, %s IST, latest completed daily closes through %s." % (
         local.strftime("%a %Y-%m-%d %H:%M"), last_date.isoformat() if last_date else "nothing"))
+    if data_status == "delayed":
+        print("WARNING: Yahoo daily candles are delayed; expected %s but latest complete close is %s. "
+              "Quotes may be newer; swing signals still use completed candles." %
+              (expected_close_date.isoformat(), last_date.isoformat()))
+    elif data_status == "missing":
+        print("WARNING: No completed Yahoo daily candles are available; expected a close for %s." %
+              expected_close_date.isoformat())
     print("Fetched %s of %s charts%s. %s passed the liquidity filter (₹%s+ and %s+ shares)%s; "
           "%s scanned." % ("{:,}".format(counts["fetched"]), "{:,}".format(len(symbols)),
                            (" (%s failed or had no data)" % "{:,}".format(nfailed)) if nfailed else "",
