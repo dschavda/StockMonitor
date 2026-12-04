@@ -133,7 +133,7 @@ def parse_now(text):
     try:
         dt = datetime.datetime.fromisoformat(t)
     except ValueError:
-        raise TMError("--now wants a time like "2026-12-04 10:15" (IST) or ...Z (UTC)")
+        raise TMError('--now wants a time like "2026-12-04 10:15" (IST) or ...Z (UTC)')
     if dt.tzinfo is None:
         return ist_to_utc(dt)
     return (dt - dt.utcoffset()).replace(tzinfo=None)

@@ -128,6 +128,16 @@ function asText(value: unknown): string {
   return "";
 }
 
+async function readApiResponse(response: Response): Promise<unknown> {
+  const text = await response.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    if (!response.ok) throw new Error(text || `Request failed with HTTP ${response.status}.`);
+    throw new Error("The API returned an invalid response.");
+  }
+}
+
 function setupText(row: JsonRecord): string {
   const setups = row.setups;
   if (Array.isArray(setups)) {
@@ -225,7 +235,7 @@ function App() {
           cache: "no-store",
           signal: controller.signal,
         });
-        const body: unknown = await response.json();
+        const body = await readApiResponse(response);
         if (!response.ok) {
           const detail = isRecord(body) ? asText(body.detail) : "";
           throw new Error(detail || `Request failed with HTTP ${response.status}.`);
@@ -563,7 +573,7 @@ function TimeMachinePanel() {
     async function fetchCandidates() {
       try {
         const response = await fetch("/api/scans/daylongs", { cache: "no-store", signal: controller.signal });
-        const body: unknown = await response.json();
+        const body = await readApiResponse(response);
         if (!response.ok) {
           const detail = isRecord(body) ? asText(body.detail) : "";
           throw new Error(detail || `Request failed with HTTP ${response.status}.`);
@@ -609,7 +619,7 @@ function TimeMachinePanel() {
           target: Number(target),
         }),
       });
-      const body: unknown = await response.json();
+      const body = await readApiResponse(response);
       if (!response.ok) {
         const detail = isRecord(body) ? asText(body.detail) : "";
         throw new Error(detail || `Replay failed with HTTP ${response.status}.`);
