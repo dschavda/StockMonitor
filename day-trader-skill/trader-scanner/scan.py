@@ -990,32 +990,18 @@ def cmd_daily(a):
         progress(a, "Fetching confirmed daily OHLCV history for %s NSE symbols..." % "{:,}".format(len(symbols)))
         expected_close = latest_completed_session(now, MARKET_HOLIDAYS)
         for index, symbol in enumerate(symbols):
-            history = None
-            last_error = None
-            for attempt in range(2):
-                if attempt:
-                    SLEEP(2.0 * attempt)
-                try:
-                    fetched = fetch_history(symbol, "1d", "2y", set(universe), pause=0)
-                    actual = None
-                    bars = fetched.get("bars", []) if isinstance(fetched, dict) else []
-                    dates = [b.get("date") for b in bars if b.get("date")]
-                    if dates:
-                        actual = max(dates)
-                    fetched["company_name"] = universe[symbol]["company_name"]
-                    history = fetched
-                    last_error = None
-                    if actual == expected_close.isoformat():
-                        break
-                    last_error = "latest completed daily bar %s; expected %s" % (actual or "unavailable", expected_close.isoformat())
-                except MarketDataError as exc:
-                    last_error = str(exc)
-            if history is None:
-                failed[symbol] = last_error or "no daily history returned"
-            else:
+            try:
+                history = fetch_history(symbol, "1d", "2y", set(universe), pause=0)
+                bars = history.get("bars", [])
+                dates = [bar.get("date") for bar in bars if bar.get("date")]
+                actual = max(dates) if dates else None
+                history["company_name"] = universe[symbol]["company_name"]
                 histories[symbol] = history
-                if last_error:
-                    failed[symbol] = last_error
+                if actual != expected_close.isoformat():
+                    failed[symbol] = "latest completed daily bar %s; expected %s" % (
+                        actual or "unavailable", expected_close.isoformat())
+            except MarketDataError as exc:
+                failed[symbol] = str(exc)
             if a.pause and index + 1 < len(symbols):
                 SLEEP(a.pause)
             if (index + 1) % 50 == 0:
