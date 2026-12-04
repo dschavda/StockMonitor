@@ -676,7 +676,10 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
     meta, bars, dropped = parse_bars(result, now_utc)
     msym = str(meta.get("symbol") or "").upper()
     expected_symbol = sym if sym.endswith(".NS") else sym.replace(".", "-")
-    if msym and msym != expected_symbol:
+    expected_symbols = {sym, expected_symbol}
+    if not sym.endswith(".NS"):
+        expected_symbols.add(sym + ".NS")
+    if msym and msym not in expected_symbols:
         raise TMError("the data is for %s but the plan is for %s" % (msym, sym))
     gran = meta.get("dataGranularity")
     if gran and gran != "5m":
@@ -863,7 +866,7 @@ def compute(a):
     if a.offline:
         text, source = read_offline(a.offline, plan["symbol"]), "offline"
     else:
-        text, source = fetch_chart(plan["symbol"]), "yahoo"
+        text, source = fetch_chart(getattr(a, "yahoo_symbol", None) or plan["symbol"]), "yahoo"
     return time_machine(text, plan, now, a.replays, a.seed, a.window, a.until, source)
 
 
