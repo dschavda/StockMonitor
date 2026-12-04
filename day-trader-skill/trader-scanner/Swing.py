@@ -36,9 +36,15 @@ BHAVCOPY_URL = (
     "BhavCopy_NSE_CM_0_0_0_{date}_F_0000.csv.zip"
 )
 USER_AGENT = "Mozilla/5.0 (compatible; StockMonitor/1.0)"
-REQUIRED_COLUMNS = {
-    "TradDt", "Sgmt", "FinInstrmTp", "TckrSymb", "SctySrs",
-    "OpnPric", "HghPric", "LwPric", "ClsPric", "TtlTradgVol",
+COLUMN_ALIASES = {
+    "date": ("TradDt", "TIMESTAMP"),
+    "symbol": ("TckrSymb", "SYMBOL"),
+    "series": ("SctySrs", "SERIES"),
+    "open": ("OpnPric", "OPEN"),
+    "high": ("HghPric", "HIGH"),
+    "low": ("LwPric", "LOW"),
+    "close": ("ClsPric", "CLOSE"),
+    "volume": ("TtlTradgVol", "TOTTRDQTY"),
 }
 SERIES = {"EQ", "BE"}
 DEFAULT_DATABASE = os.path.join(ROOT, "trader", "swing.sqlite3")
@@ -89,9 +95,38 @@ def _csv_text(payload):
         except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as exc:
             raise SwingError("could not read NSE bhavcopy ZIP: %s" % exc)
     try:
-        return payload.decode("utf-8-sig")
+        text = payload.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         raise SwingError("NSE bhavcopy is not UTF-8 CSV: %s" % exc)
+    if text.lstrip().lower().startswith(("<!doctype html", "<html")):
+        raise SwingError("NSE returned an HTML page instead of a bhavcopy CSV/ZIP")
+    return text
+
+
+def _column_map(fieldnames):
+    normalized = {name.strip().lower(): name for name in fieldnames or [] if name}
+    columns = {}
+    for key, aliases in COLUMN_ALIASES.items():
+        for alias in aliases:
+            actual = normalized.get(alias.lower())
+            if actual:
+                columns[key] = actual
+                break
+    missing = set(COLUMN_ALIASES) - set(columns)
+    return columns, missing
+
+
+def _session_date(value, symbol):
+    value = (value or "").strip()
+    for pattern in (
+        "%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S",
+        "%d-%b-%Y", "%d-%B-%Y", "%d/%m/%Y", "%d-%m-%Y",
+    ):
+        try:
+            return datetime.datetime.strptime(value, pattern).date().isoformat()
+        except ValueError:
+            continue
+    raise SwingError("invalid trading date %r in NSE bhavcopy for %s" % (value, symbol))
 
 
 def _number(value, field, symbol):
@@ -110,9 +145,16 @@ def parse_bhavcopy(payload, session_date, symbols):
         reader = csv.DictReader(io.StringIO(_csv_text(payload)))
     except csv.Error as exc:
         raise SwingError("NSE bhavcopy CSV is invalid: %s" % exc)
-    columns = set(reader.fieldnames or [])
-    if not REQUIRED_COLUMNS.issubset(columns):
-        raise SwingError("NSE bhavcopy has an unsupported schema")
+    columns, missing = _column_map(reader.fieldnames)
+    if missing:
+        header = ", ".join((name or "").strip() for name in reader.fieldnames or [])
+        raise SwingError(
+            "NSE bhavcopy has an unsupported schema; missing %s (received: %s)"
+            % (", ".join(sorted(missing)), header or "no CSV header")
+        )
+    headers = {name.strip().lower(): name for name in reader.fieldnames or [] if name}
+    segment_column = headers.get("sgmt")
+    instrument_type_column = headers.get("fininstrmtp")
     try:
         rows = list(reader)
     except csv.Error as exc:
@@ -122,25 +164,26 @@ def parse_bhavcopy(payload, session_date, symbols):
     wanted = set(symbols)
     bars = {}
     for row in rows:
-        if row.get("Sgmt", "").strip() != "CM":
+        if segment_column and row.get(segment_column, "").strip().upper() not in ("CM", "C"):
             continue
-        if row.get("FinInstrmTp", "").strip() != "STK":
+        if instrument_type_column and row.get(instrument_type_column, "").strip().upper() not in ("STK", "STOCK"):
             continue
-        if row.get("SctySrs", "").strip() not in SERIES:
+        if row.get(columns["series"], "").strip().upper() not in SERIES:
             continue
-        symbol = row.get("TckrSymb", "").strip().upper()
+        symbol = row.get(columns["symbol"], "").strip().upper()
         if symbol not in wanted:
             continue
-        if row.get("TradDt", "").strip() != expected:
+        actual_date = _session_date(row.get(columns["date"]), symbol)
+        if actual_date != expected:
             raise SwingError(
                 "bhavcopy date mismatch for %s: expected %s, got %s"
-                % (symbol, expected, row.get("TradDt", "").strip() or "missing")
+                % (symbol, expected, actual_date)
             )
-        opening = _number(row.get("OpnPric"), "open", symbol)
-        high = _number(row.get("HghPric"), "high", symbol)
-        low = _number(row.get("LwPric"), "low", symbol)
-        close = _number(row.get("ClsPric"), "close", symbol)
-        volume = int(_number(row.get("TtlTradgVol"), "volume", symbol))
+        opening = _number(row.get(columns["open"]), "open", symbol)
+        high = _number(row.get(columns["high"]), "high", symbol)
+        low = _number(row.get(columns["low"]), "low", symbol)
+        close = _number(row.get(columns["close"]), "close", symbol)
+        volume = int(_number(row.get(columns["volume"]), "volume", symbol))
         if min(opening, high, low, close) <= 0 or high < max(opening, low, close) or low > min(opening, high, close):
             continue
         bars[symbol] = {
@@ -239,7 +282,7 @@ def refresh_bhavcopies(path, symbols, expected_date, backfill_days=0, pause=0.25
             return
         attempted.add(day)
         count = stored_symbol_count(path, day)
-        if count >= max(1, int(len(symbols) * 0.5)):
+        if count >= max(1, int(len(symbols) * 0.95)):
             return
         if request_count[0] and pause:
             time.sleep(pause)

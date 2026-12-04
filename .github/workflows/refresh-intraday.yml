@@ -20,6 +20,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Restore NSE swing history
+        uses: actions/cache@v4
+        with:
+          path: day-trader-skill/trader/swing.sqlite3
+          key: nse-swing-history-${{ github.run_id }}
+          restore-keys: nse-swing-history-
+
       - name: Run scanner
         run: |
           python day-trader-skill/trader-scanner/Swing.py --backfill-days 260 --out day-trader-skill/trader/watchlist.json
@@ -35,7 +42,6 @@ jobs:
           git add day-trader-skill/trader/dayshorts.json
           git add day-trader-skill/trader/longstocks-day.json
           git add day-trader-skill/trader/watchlist.json
-          git add -f day-trader-skill/trader/swing.sqlite3
           if ! git diff --cached --quiet; then
             git commit -m "Refresh NSE scanner results"
             git push
