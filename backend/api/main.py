@@ -117,7 +117,7 @@ def _read_local_document(filename: str):
     except (OSError, json.JSONDecodeError):
         return None, "invalid"
 
-app = FastAPI(title="StockMonitor API", version="1.0.0")
+app = FastAPI(title="StockMonitor API", version="1.0.0", telemetry={"logs": False})
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
