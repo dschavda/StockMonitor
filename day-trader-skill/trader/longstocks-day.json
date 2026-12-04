@@ -8,23 +8,3008 @@
   "fo_universe_size": 218,
   "timezone": "Asia/Kolkata",
   "currency": "INR",
-  "created_at": "2026-12-04T00:27:17Z",
-  "as_of": "2026-12-04T05:57+05:30",
+  "created_at": "2026-12-04T00:50:58Z",
+  "as_of": "2026-12-04T06:19+05:30",
   "freshness": null,
   "market_status": "Before NSE session",
+  "signal_session_date": "2026-12-03",
   "universe": 218,
-  "scanned": 0,
+  "scanned": 218,
   "failed": 0,
   "failed_symbols": {},
   "setup_type": "intraday long setups",
   "note": "Research only, not financial advice. Signals are not recommendations or guarantees.",
-  "hits": [],
+  "hits": [
+    {
+      "symbol": "OIL",
+      "company_name": "OIL INDIA LTD",
+      "yahoo_symbol": "OIL.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout",
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 75,
+      "latest_price": 437.9,
+      "daily_change_pct": 0.23,
+      "signal_bias": "bullish",
+      "reference_level": 436.6,
+      "levels": {
+        "resistance_breakout": 436.6,
+        "failed_breakdown": 436.1,
+        "vwap": 436.25
+      },
+      "relative_volume": 2.52,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout, failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "company_name": "ADANI PORT & SEZ LTD",
+      "yahoo_symbol": "ADANIPORTS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1916.0,
+      "daily_change_pct": 0.63,
+      "signal_bias": "bullish",
+      "reference_level": 1915.9,
+      "levels": {
+        "resistance_breakout": 1915.9,
+        "vwap": 1912.29
+      },
+      "relative_volume": 2.36,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ALKEM",
+      "company_name": "ALKEM LABORATORIES LTD.",
+      "yahoo_symbol": "ALKEM.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 5150.0,
+      "daily_change_pct": 0.36,
+      "signal_bias": "bullish",
+      "reference_level": 5141.5,
+      "levels": {
+        "failed_breakdown": 5141.5,
+        "vwap": 5149.54
+      },
+      "relative_volume": 1.46,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "company_name": "ANAND RATHI WEALTH LTD",
+      "yahoo_symbol": "ANANDRATHI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2425.0,
+      "daily_change_pct": 0.21,
+      "signal_bias": "bullish",
+      "reference_level": 2422.0,
+      "levels": {
+        "failed_breakdown": 2422.0,
+        "vwap": 2423.58
+      },
+      "relative_volume": 3.24,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ATHERENERG",
+      "company_name": "ATHER ENERGY LIMITED",
+      "yahoo_symbol": "ATHERENERG.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1977.5,
+      "daily_change_pct": 1.41,
+      "signal_bias": "bullish",
+      "reference_level": 1972.5,
+      "levels": {
+        "resistance_breakout": 1972.5,
+        "vwap": 1971.49
+      },
+      "relative_volume": 3.22,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BANKBARODA",
+      "company_name": "BANK OF BARODA",
+      "yahoo_symbol": "BANKBARODA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 275.4,
+      "daily_change_pct": -0.92,
+      "signal_bias": "bullish",
+      "reference_level": 274.85,
+      "levels": {
+        "failed_breakdown": 274.85,
+        "vwap": 275.24
+      },
+      "relative_volume": 10.13,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BANKBARODA",
+      "company_name": "BANK OF BARODA",
+      "yahoo_symbol": "BANKBARODA.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 275.4,
+      "daily_change_pct": -0.92,
+      "signal_bias": "bullish",
+      "reference_level": 274.35,
+      "levels": {
+        "failed_breakdown": 274.35,
+        "vwap": 275.2
+      },
+      "relative_volume": 11.32,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BHARATFORG",
+      "company_name": "BHARAT FORGE LTD",
+      "yahoo_symbol": "BHARATFORG.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1835.8,
+      "daily_change_pct": 2.42,
+      "signal_bias": "bullish",
+      "reference_level": 1826.6,
+      "levels": {
+        "resistance_breakout": 1826.6,
+        "vwap": 1830.53
+      },
+      "relative_volume": 2.81,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CAMS",
+      "company_name": "COMPUTER AGE MNGT SER LTD",
+      "yahoo_symbol": "CAMS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 724.95,
+      "daily_change_pct": 0.44,
+      "signal_bias": "bullish",
+      "reference_level": 724.5,
+      "levels": {
+        "resistance_breakout": 724.5,
+        "vwap": 723.87
+      },
+      "relative_volume": 8.59,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "COALINDIA",
+      "company_name": "COAL INDIA LTD",
+      "yahoo_symbol": "COALINDIA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 390.5,
+      "daily_change_pct": -0.41,
+      "signal_bias": "bullish",
+      "reference_level": 390.0,
+      "levels": {
+        "resistance_breakout": 390.0,
+        "vwap": 390.39
+      },
+      "relative_volume": 2.6,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DIVISLAB",
+      "company_name": "DIVI S LABORATORIES LTD",
+      "yahoo_symbol": "DIVISLAB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 12600.0,
+      "daily_change_pct": 1.2,
+      "signal_bias": "bullish",
+      "reference_level": 12470.0,
+      "levels": {
+        "resistance_breakout": 12470.0,
+        "vwap": 12485.64
+      },
+      "relative_volume": 3.3,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DIXON",
+      "company_name": "DIXON TECHNO (INDIA) LTD",
+      "yahoo_symbol": "DIXON.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "bull_flag"
+      ],
+      "score": 50,
+      "latest_price": 13070.0,
+      "daily_change_pct": -0.89,
+      "signal_bias": "bullish",
+      "reference_level": 13052.0,
+      "levels": {
+        "resistance_breakout": 13052.0,
+        "bull_flag": 13052.0
+      },
+      "relative_volume": 3.57,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, bull_flag. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "company_name": "FEDERAL BANK LTD",
+      "yahoo_symbol": "FEDERALBNK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 348.9,
+      "daily_change_pct": -2.27,
+      "signal_bias": "bullish",
+      "reference_level": 346.4,
+      "levels": {
+        "resistance_breakout": 346.4,
+        "vwap": 346.86
+      },
+      "relative_volume": 7.84,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "FORTIS",
+      "company_name": "FORTIS HEALTHCARE LTD",
+      "yahoo_symbol": "FORTIS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "bull_flag"
+      ],
+      "score": 50,
+      "latest_price": 874.95,
+      "daily_change_pct": 8.55,
+      "signal_bias": "bullish",
+      "reference_level": 871.9,
+      "levels": {
+        "resistance_breakout": 871.9,
+        "bull_flag": 871.9
+      },
+      "relative_volume": 4.11,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, bull_flag. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "company_name": "GMR AIRPORTS LIMITED",
+      "yahoo_symbol": "GMRAIRPORT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "failed_breakdown"
+      ],
+      "score": 50,
+      "latest_price": 100.5,
+      "daily_change_pct": 1.63,
+      "signal_bias": "bullish",
+      "reference_level": 100.43,
+      "levels": {
+        "resistance_breakout": 100.43,
+        "failed_breakdown": 100.26
+      },
+      "relative_volume": 2.6,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "GVT&D",
+      "company_name": "GE VERNOVA T&D INDIA LTD",
+      "yahoo_symbol": "GVT&D.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "failed_breakdown"
+      ],
+      "score": 50,
+      "latest_price": 4373.0,
+      "daily_change_pct": 0.76,
+      "signal_bias": "bullish",
+      "reference_level": 4371.4,
+      "levels": {
+        "resistance_breakout": 4371.4,
+        "failed_breakdown": 4354.9
+      },
+      "relative_volume": 4.81,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HDFCAMC",
+      "company_name": "HDFC AMC LIMITED",
+      "yahoo_symbol": "HDFCAMC.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2615.0,
+      "daily_change_pct": 0.35,
+      "signal_bias": "bullish",
+      "reference_level": 2611.4,
+      "levels": {
+        "resistance_breakout": 2611.4,
+        "vwap": 2607.85
+      },
+      "relative_volume": 3.97,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HINDPETRO",
+      "company_name": "HINDUSTAN PETROLEUM CORP",
+      "yahoo_symbol": "HINDPETRO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 374.8,
+      "daily_change_pct": 0.89,
+      "signal_bias": "bullish",
+      "reference_level": 374.65,
+      "levels": {
+        "resistance_breakout": 374.65,
+        "vwap": 373.96
+      },
+      "relative_volume": 3.03,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ICICILIFE",
+      "company_name": "ICICI LIFE INSURANCE LTD",
+      "yahoo_symbol": "ICICILIFE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 478.0,
+      "daily_change_pct": -2.23,
+      "signal_bias": "bullish",
+      "reference_level": 476.75,
+      "levels": {
+        "resistance_breakout": 476.75,
+        "vwap": 476.71
+      },
+      "relative_volume": 4.13,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "IOC",
+      "company_name": "INDIAN OIL CORP LTD",
+      "yahoo_symbol": "IOC.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 141.5,
+      "daily_change_pct": 0.26,
+      "signal_bias": "bullish",
+      "reference_level": 141.14,
+      "levels": {
+        "resistance_breakout": 141.14,
+        "vwap": 141.23
+      },
+      "relative_volume": 2.92,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "JUBLFOOD",
+      "company_name": "JUBILANT FOODWORKS LTD",
+      "yahoo_symbol": "JUBLFOOD.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 418.15,
+      "daily_change_pct": -0.44,
+      "signal_bias": "bullish",
+      "reference_level": 417.4,
+      "levels": {
+        "failed_breakdown": 417.4,
+        "vwap": 417.77
+      },
+      "relative_volume": 5.94,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "JUBLFOOD",
+      "company_name": "JUBILANT FOODWORKS LTD",
+      "yahoo_symbol": "JUBLFOOD.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 418.15,
+      "daily_change_pct": -0.44,
+      "signal_bias": "bullish",
+      "reference_level": 417.65,
+      "levels": {
+        "failed_breakdown": 417.65,
+        "vwap": 417.71
+      },
+      "relative_volume": 3.8,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "company_name": "LAURUS LABS LIMITED",
+      "yahoo_symbol": "LAURUSLABS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2544.4,
+      "daily_change_pct": -1.05,
+      "signal_bias": "bullish",
+      "reference_level": 2543.0,
+      "levels": {
+        "resistance_breakout": 2543.0,
+        "vwap": 2542.43
+      },
+      "relative_volume": 6.1,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "company_name": "LAURUS LABS LIMITED",
+      "yahoo_symbol": "LAURUSLABS.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2544.4,
+      "daily_change_pct": -1.05,
+      "signal_bias": "bullish",
+      "reference_level": 2540.0,
+      "levels": {
+        "failed_breakdown": 2540.0,
+        "vwap": 2541.01
+      },
+      "relative_volume": 4.49,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LICI",
+      "company_name": "LIFE INSURA CORP OF INDIA",
+      "yahoo_symbol": "LICI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 402.55,
+      "daily_change_pct": -1.03,
+      "signal_bias": "bullish",
+      "reference_level": 402.3,
+      "levels": {
+        "resistance_breakout": 402.3,
+        "vwap": 402.53
+      },
+      "relative_volume": 3.15,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LICI",
+      "company_name": "LIFE INSURA CORP OF INDIA",
+      "yahoo_symbol": "LICI.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 402.55,
+      "daily_change_pct": -1.03,
+      "signal_bias": "bullish",
+      "reference_level": 402.5,
+      "levels": {
+        "resistance_breakout": 402.5,
+        "vwap": 402.48
+      },
+      "relative_volume": 5.69,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MARUTI",
+      "company_name": "MARUTI SUZUKI INDIA LTD.",
+      "yahoo_symbol": "MARUTI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 13580.0,
+      "daily_change_pct": -0.44,
+      "signal_bias": "bullish",
+      "reference_level": 13565.0,
+      "levels": {
+        "failed_breakdown": 13565.0,
+        "vwap": 13562.1
+      },
+      "relative_volume": 3.16,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "company_name": "MOTILAL OSWAL FIN LTD",
+      "yahoo_symbol": "MOTILALOFS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1245.0,
+      "daily_change_pct": 2.15,
+      "signal_bias": "bullish",
+      "reference_level": 1243.6,
+      "levels": {
+        "resistance_breakout": 1243.6,
+        "vwap": 1242.6
+      },
+      "relative_volume": 3.48,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NAM-INDIA",
+      "company_name": "NIPPON L I A M LTD",
+      "yahoo_symbol": "NAM-INDIA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 958.0,
+      "daily_change_pct": 0.63,
+      "signal_bias": "bullish",
+      "reference_level": 954.7,
+      "levels": {
+        "resistance_breakout": 954.7,
+        "vwap": 957.2
+      },
+      "relative_volume": 3.39,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NAM-INDIA",
+      "company_name": "NIPPON L I A M LTD",
+      "yahoo_symbol": "NAM-INDIA.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 958.0,
+      "daily_change_pct": 0.63,
+      "signal_bias": "bullish",
+      "reference_level": 957.55,
+      "levels": {
+        "resistance_breakout": 957.55,
+        "vwap": 957.29
+      },
+      "relative_volume": 1.65,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NAUKRI",
+      "company_name": "INFO EDGE (I) LTD",
+      "yahoo_symbol": "NAUKRI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1184.0,
+      "daily_change_pct": -0.46,
+      "signal_bias": "bullish",
+      "reference_level": 1180.0,
+      "levels": {
+        "resistance_breakout": 1180.0,
+        "vwap": 1179.64
+      },
+      "relative_volume": 5.76,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NAUKRI",
+      "company_name": "INFO EDGE (I) LTD",
+      "yahoo_symbol": "NAUKRI.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1184.0,
+      "daily_change_pct": -0.46,
+      "signal_bias": "bullish",
+      "reference_level": 1180.0,
+      "levels": {
+        "resistance_breakout": 1180.0,
+        "vwap": 1179.08
+      },
+      "relative_volume": 9.37,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NMDC",
+      "company_name": "NMDC LTD.",
+      "yahoo_symbol": "NMDC.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 67.65,
+      "daily_change_pct": -0.88,
+      "signal_bias": "bullish",
+      "reference_level": 67.25,
+      "levels": {
+        "resistance_breakout": 67.25,
+        "vwap": 67.36
+      },
+      "relative_volume": 7.11,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "OIL",
+      "company_name": "OIL INDIA LTD",
+      "yahoo_symbol": "OIL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 437.9,
+      "daily_change_pct": 0.23,
+      "signal_bias": "bullish",
+      "reference_level": 437.0,
+      "levels": {
+        "resistance_breakout": 437.0,
+        "vwap": 436.34
+      },
+      "relative_volume": 2.02,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PAGEIND",
+      "company_name": "PAGE INDUSTRIES LTD",
+      "yahoo_symbol": "PAGEIND.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 31740.0,
+      "daily_change_pct": -0.11,
+      "signal_bias": "bullish",
+      "reference_level": 31720.0,
+      "levels": {
+        "resistance_breakout": 31720.0,
+        "vwap": 31709.2
+      },
+      "relative_volume": 3.79,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "company_name": "THE PHOENIX MILLS LTD",
+      "yahoo_symbol": "PHOENIXLTD.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2216.0,
+      "daily_change_pct": -1.73,
+      "signal_bias": "bullish",
+      "reference_level": 2210.8,
+      "levels": {
+        "failed_breakdown": 2210.8,
+        "vwap": 2211.12
+      },
+      "relative_volume": 3.35,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SAIL",
+      "company_name": "STEEL AUTHORITY OF INDIA",
+      "yahoo_symbol": "SAIL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 159.35,
+      "daily_change_pct": -1.42,
+      "signal_bias": "bullish",
+      "reference_level": 158.75,
+      "levels": {
+        "resistance_breakout": 158.75,
+        "vwap": 159.27
+      },
+      "relative_volume": 6.23,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SBILIFE",
+      "company_name": "SBI LIFE INSURANCE CO LTD",
+      "yahoo_symbol": "SBILIFE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 1835.9,
+      "daily_change_pct": -0.35,
+      "signal_bias": "bullish",
+      "reference_level": 1832.3,
+      "levels": {
+        "resistance_breakout": 1832.3,
+        "vwap": 1832.89
+      },
+      "relative_volume": 1.91,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TIINDIA",
+      "company_name": "TUBE INVEST OF INDIA LTD",
+      "yahoo_symbol": "TIINDIA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 2267.9,
+      "daily_change_pct": 0.23,
+      "signal_bias": "bullish",
+      "reference_level": 2261.5,
+      "levels": {
+        "resistance_breakout": 2261.5,
+        "vwap": 2257.27
+      },
+      "relative_volume": 6.48,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TMPV",
+      "company_name": "TATA MOTORS PASS VEH LTD",
+      "yahoo_symbol": "TMPV.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout",
+        "vwap_bounce"
+      ],
+      "score": 50,
+      "latest_price": 259.9,
+      "daily_change_pct": -1.12,
+      "signal_bias": "bullish",
+      "reference_level": 259.8,
+      "levels": {
+        "resistance_breakout": 259.8,
+        "vwap": 259.88
+      },
+      "relative_volume": 3.67,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout, vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "360ONE",
+      "company_name": "360 ONE WAM LIMITED",
+      "yahoo_symbol": "360ONE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1205.9,
+      "daily_change_pct": -0.67,
+      "signal_bias": "bullish",
+      "reference_level": 1204.1,
+      "levels": {
+        "resistance_breakout": 1204.1
+      },
+      "relative_volume": 6.41,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ABB",
+      "company_name": "ABB INDIA LIMITED",
+      "yahoo_symbol": "ABB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 7440.0,
+      "daily_change_pct": -0.13,
+      "signal_bias": "bullish",
+      "reference_level": 7417.0,
+      "levels": {
+        "failed_breakdown": 7417.0
+      },
+      "relative_volume": 5.52,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "company_name": "ADITYA BIRLA CAPITAL LTD.",
+      "yahoo_symbol": "ABCAPITAL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 411.6,
+      "daily_change_pct": -0.27,
+      "signal_bias": "bullish",
+      "reference_level": 411.4,
+      "levels": {
+        "failed_breakdown": 411.4
+      },
+      "relative_volume": 2.32,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIENT",
+      "company_name": "ADANI ENTERPRISES LIMITED",
+      "yahoo_symbol": "ADANIENT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 2597.1,
+      "daily_change_pct": -0.49,
+      "signal_bias": "bullish",
+      "reference_level": 2592.94,
+      "levels": {
+        "vwap": 2592.94
+      },
+      "relative_volume": 2.51,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIENT",
+      "company_name": "ADANI ENTERPRISES LIMITED",
+      "yahoo_symbol": "ADANIENT.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2597.1,
+      "daily_change_pct": -0.49,
+      "signal_bias": "bullish",
+      "reference_level": 2595.5,
+      "levels": {
+        "resistance_breakout": 2595.5
+      },
+      "relative_volume": 3.03,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "company_name": "ADANI POWER LTD",
+      "yahoo_symbol": "ADANIPOWER.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 198.7,
+      "daily_change_pct": 0.12,
+      "signal_bias": "bullish",
+      "reference_level": 196.48,
+      "levels": {
+        "resistance_breakout": 196.48
+      },
+      "relative_volume": 5.55,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "company_name": "ADANI POWER LTD",
+      "yahoo_symbol": "ADANIPOWER.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 198.7,
+      "daily_change_pct": 0.12,
+      "signal_bias": "bullish",
+      "reference_level": 197.7,
+      "levels": {
+        "resistance_breakout": 197.7
+      },
+      "relative_volume": 4.1,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "company_name": "AMBUJA CEMENTS LTD",
+      "yahoo_symbol": "AMBUJACEM.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 372.8,
+      "daily_change_pct": -1.61,
+      "signal_bias": "bullish",
+      "reference_level": 372.65,
+      "levels": {
+        "failed_breakdown": 372.65
+      },
+      "relative_volume": 1.99,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ANGELONE",
+      "company_name": "ANGEL ONE LIMITED",
+      "yahoo_symbol": "ANGELONE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 393.9,
+      "daily_change_pct": 3.22,
+      "signal_bias": "bullish",
+      "reference_level": 390.7,
+      "levels": {
+        "resistance_breakout": 390.7
+      },
+      "relative_volume": 2.18,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "company_name": "APOLLO HOSPITALS ENTER. L",
+      "yahoo_symbol": "APOLLOHOSP.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 9344.5,
+      "daily_change_pct": 2.6,
+      "signal_bias": "bullish",
+      "reference_level": 9326.5,
+      "levels": {
+        "resistance_breakout": 9326.5
+      },
+      "relative_volume": 3.59,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "company_name": "ASHOK LEYLAND LTD",
+      "yahoo_symbol": "ASHOKLEY.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 150.15,
+      "daily_change_pct": -1.07,
+      "signal_bias": "bullish",
+      "reference_level": 150.13,
+      "levels": {
+        "vwap": 150.13
+      },
+      "relative_volume": 2.01,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "company_name": "ASHOK LEYLAND LTD",
+      "yahoo_symbol": "ASHOKLEY.NS",
+      "timeframe": "5m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 150.15,
+      "daily_change_pct": -1.07,
+      "signal_bias": "bullish",
+      "reference_level": 150.13,
+      "levels": {
+        "vwap": 150.13
+      },
+      "relative_volume": 2.07,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "AXISBANK",
+      "company_name": "AXIS BANK LIMITED",
+      "yahoo_symbol": "AXISBANK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1407.6,
+      "daily_change_pct": -0.09,
+      "signal_bias": "bullish",
+      "reference_level": 1404.6,
+      "levels": {
+        "failed_breakdown": 1404.6
+      },
+      "relative_volume": 2.61,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "company_name": "BAJAJ FINSERV LTD.",
+      "yahoo_symbol": "BAJAJFINSV.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1811.0,
+      "daily_change_pct": -0.11,
+      "signal_bias": "bullish",
+      "reference_level": 1807.42,
+      "levels": {
+        "vwap": 1807.42
+      },
+      "relative_volume": 2.48,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "company_name": "BAJAJ FINANCE LIMITED",
+      "yahoo_symbol": "BAJFINANCE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1086.9,
+      "daily_change_pct": 0.19,
+      "signal_bias": "bullish",
+      "reference_level": 1086.2,
+      "levels": {
+        "resistance_breakout": 1086.2
+      },
+      "relative_volume": 1.96,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "company_name": "BAJAJ FINANCE LIMITED",
+      "yahoo_symbol": "BAJFINANCE.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1087.9,
+      "daily_change_pct": 0.29,
+      "signal_bias": "bullish",
+      "reference_level": 1087.1,
+      "levels": {
+        "resistance_breakout": 1087.1
+      },
+      "relative_volume": 0.01,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BANKINDIA",
+      "company_name": "BANK OF INDIA",
+      "yahoo_symbol": "BANKINDIA.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 160.98,
+      "daily_change_pct": -2.35,
+      "signal_bias": "bullish",
+      "reference_level": 160.76,
+      "levels": {
+        "resistance_breakout": 160.76
+      },
+      "relative_volume": 1.97,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BDL",
+      "company_name": "BHARAT DYNAMICS LIMITED",
+      "yahoo_symbol": "BDL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1133.0,
+      "daily_change_pct": 0.53,
+      "signal_bias": "bullish",
+      "reference_level": 1131.08,
+      "levels": {
+        "vwap": 1131.08
+      },
+      "relative_volume": 3.69,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BEL",
+      "company_name": "BHARAT ELECTRONICS LTD",
+      "yahoo_symbol": "BEL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 422.5,
+      "daily_change_pct": 1.2,
+      "signal_bias": "bullish",
+      "reference_level": 422.4,
+      "levels": {
+        "failed_breakdown": 422.4
+      },
+      "relative_volume": 3.66,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "company_name": "BHARTI AIRTEL LIMITED",
+      "yahoo_symbol": "BHARTIARTL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2047.0,
+      "daily_change_pct": -0.15,
+      "signal_bias": "bullish",
+      "reference_level": 2039.9,
+      "levels": {
+        "resistance_breakout": 2039.9
+      },
+      "relative_volume": 1.77,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "company_name": "BHARTI AIRTEL LIMITED",
+      "yahoo_symbol": "BHARTIARTL.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2047.0,
+      "daily_change_pct": -0.15,
+      "signal_bias": "bullish",
+      "reference_level": 2042.8,
+      "levels": {
+        "resistance_breakout": 2042.8
+      },
+      "relative_volume": 1.9,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "company_name": "BLUE STAR LIMITED",
+      "yahoo_symbol": "BLUESTARCO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1760.0,
+      "daily_change_pct": 1.32,
+      "signal_bias": "bullish",
+      "reference_level": 1757.0,
+      "levels": {
+        "resistance_breakout": 1757.0
+      },
+      "relative_volume": 2.77,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BSE",
+      "company_name": "BSE LIMITED",
+      "yahoo_symbol": "BSE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4074.0,
+      "daily_change_pct": 2.62,
+      "signal_bias": "bullish",
+      "reference_level": 4066.0,
+      "levels": {
+        "resistance_breakout": 4066.0
+      },
+      "relative_volume": 2.63,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CDSL",
+      "company_name": "CENTRAL DEPO SER (I) LTD",
+      "yahoo_symbol": "CDSL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1430.8,
+      "daily_change_pct": 0.41,
+      "signal_bias": "bullish",
+      "reference_level": 1427.3,
+      "levels": {
+        "resistance_breakout": 1427.3
+      },
+      "relative_volume": 4.02,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CGPOWER",
+      "company_name": "CG POWER AND IND SOL LTD",
+      "yahoo_symbol": "CGPOWER.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 824.65,
+      "daily_change_pct": 0.81,
+      "signal_bias": "bullish",
+      "reference_level": 824.25,
+      "levels": {
+        "failed_breakdown": 824.25
+      },
+      "relative_volume": 1.81,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CROMPTON",
+      "company_name": "CROMPT GREA CON ELEC LTD",
+      "yahoo_symbol": "CROMPTON.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 193.59,
+      "daily_change_pct": -8.6,
+      "signal_bias": "bullish",
+      "reference_level": 193.5,
+      "levels": {
+        "failed_breakdown": 193.5
+      },
+      "relative_volume": 2.67,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CUB",
+      "company_name": "CITY UNION BANK LTD",
+      "yahoo_symbol": "CUB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 225.4,
+      "daily_change_pct": -4.77,
+      "signal_bias": "bullish",
+      "reference_level": 224.98,
+      "levels": {
+        "vwap": 224.98
+      },
+      "relative_volume": 2.05,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "company_name": "DATA PATTERNS INDIA LTD",
+      "yahoo_symbol": "DATAPATTNS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4431.6,
+      "daily_change_pct": 1.41,
+      "signal_bias": "bullish",
+      "reference_level": 4430.0,
+      "levels": {
+        "resistance_breakout": 4430.0
+      },
+      "relative_volume": 3.96,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DELHIVERY",
+      "company_name": "DELHIVERY LIMITED",
+      "yahoo_symbol": "DELHIVERY.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 458.7,
+      "daily_change_pct": -0.02,
+      "signal_bias": "bullish",
+      "reference_level": 457.37,
+      "levels": {
+        "vwap": 457.37
+      },
+      "relative_volume": 14.88,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DELHIVERY",
+      "company_name": "DELHIVERY LIMITED",
+      "yahoo_symbol": "DELHIVERY.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 458.7,
+      "daily_change_pct": -0.02,
+      "signal_bias": "bullish",
+      "reference_level": 458.1,
+      "levels": {
+        "resistance_breakout": 458.1
+      },
+      "relative_volume": 1.05,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DLF",
+      "company_name": "DLF LIMITED",
+      "yahoo_symbol": "DLF.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 797.85,
+      "daily_change_pct": 0.37,
+      "signal_bias": "bullish",
+      "reference_level": 795.75,
+      "levels": {
+        "resistance_breakout": 795.75
+      },
+      "relative_volume": 5.12,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DMART",
+      "company_name": "AVENUE SUPERMARTS LIMITED",
+      "yahoo_symbol": "DMART.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 3559.6,
+      "daily_change_pct": 0.13,
+      "signal_bias": "bullish",
+      "reference_level": 3557.2,
+      "levels": {
+        "resistance_breakout": 3557.2
+      },
+      "relative_volume": 5.55,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "EICHERMOT",
+      "company_name": "EICHER MOTORS LTD",
+      "yahoo_symbol": "EICHERMOT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 8144.5,
+      "daily_change_pct": 0.55,
+      "signal_bias": "bullish",
+      "reference_level": 8122.5,
+      "levels": {
+        "failed_breakdown": 8122.5
+      },
+      "relative_volume": 2.39,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ETERNAL",
+      "company_name": "ETERNAL LIMITED",
+      "yahoo_symbol": "ETERNAL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 373.85,
+      "daily_change_pct": 0.07,
+      "signal_bias": "bullish",
+      "reference_level": 373.0,
+      "levels": {
+        "failed_breakdown": 373.0
+      },
+      "relative_volume": 2.45,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "GODREJCP",
+      "company_name": "GODREJ CONSUMER PRODUCTS",
+      "yahoo_symbol": "GODREJCP.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 928.0,
+      "daily_change_pct": -0.64,
+      "signal_bias": "bullish",
+      "reference_level": 927.1,
+      "levels": {
+        "failed_breakdown": 927.1
+      },
+      "relative_volume": 4.0,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "GODREJPROP",
+      "company_name": "GODREJ PROPERTIES LTD",
+      "yahoo_symbol": "GODREJPROP.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1857.0,
+      "daily_change_pct": -1.16,
+      "signal_bias": "bullish",
+      "reference_level": 1855.5,
+      "levels": {
+        "failed_breakdown": 1855.5
+      },
+      "relative_volume": 3.27,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HDFCAMC",
+      "company_name": "HDFC AMC LIMITED",
+      "yahoo_symbol": "HDFCAMC.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2616.0,
+      "daily_change_pct": 0.38,
+      "signal_bias": "bullish",
+      "reference_level": 2615.0,
+      "levels": {
+        "resistance_breakout": 2615.0
+      },
+      "relative_volume": 0.0,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "company_name": "HDFC LIFE INS CO LTD",
+      "yahoo_symbol": "HDFCLIFE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 574.5,
+      "daily_change_pct": -1.87,
+      "signal_bias": "bullish",
+      "reference_level": 573.05,
+      "levels": {
+        "failed_breakdown": 573.05
+      },
+      "relative_volume": 2.04,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "company_name": "HDFC LIFE INS CO LTD",
+      "yahoo_symbol": "HDFCLIFE.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 574.5,
+      "daily_change_pct": -1.87,
+      "signal_bias": "bullish",
+      "reference_level": 573.35,
+      "levels": {
+        "failed_breakdown": 573.35
+      },
+      "relative_volume": 3.01,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HINDALCO",
+      "company_name": "HINDALCO  INDUSTRIES  LTD",
+      "yahoo_symbol": "HINDALCO.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 913.0,
+      "daily_change_pct": -0.91,
+      "signal_bias": "bullish",
+      "reference_level": 912.85,
+      "levels": {
+        "resistance_breakout": 912.85
+      },
+      "relative_volume": 0.03,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "company_name": "HINDUSTAN UNILEVER LTD.",
+      "yahoo_symbol": "HINDUNILVR.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2159.1,
+      "daily_change_pct": 0.41,
+      "signal_bias": "bullish",
+      "reference_level": 2158.0,
+      "levels": {
+        "resistance_breakout": 2158.0
+      },
+      "relative_volume": 0.98,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "HYUNDAI",
+      "company_name": "HYUNDAI MOTOR INDIA LTD",
+      "yahoo_symbol": "HYUNDAI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1966.1,
+      "daily_change_pct": 0.41,
+      "signal_bias": "bullish",
+      "reference_level": 1958.98,
+      "levels": {
+        "vwap": 1958.98
+      },
+      "relative_volume": 5.67,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ICICIGI",
+      "company_name": "ICICI LOMBARD GIC LIMITED",
+      "yahoo_symbol": "ICICIGI.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1700.1,
+      "daily_change_pct": 0.62,
+      "signal_bias": "bullish",
+      "reference_level": 1698.9,
+      "levels": {
+        "failed_breakdown": 1698.9
+      },
+      "relative_volume": 1.16,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "company_name": "IDFC FIRST BANK LIMITED",
+      "yahoo_symbol": "IDFCFIRSTB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 85.33,
+      "daily_change_pct": -2.58,
+      "signal_bias": "bullish",
+      "reference_level": 84.95,
+      "levels": {
+        "failed_breakdown": 84.95
+      },
+      "relative_volume": 4.24,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INDHOTEL",
+      "company_name": "THE INDIAN HOTELS CO. LTD",
+      "yahoo_symbol": "INDHOTEL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 900.7,
+      "daily_change_pct": -2.2,
+      "signal_bias": "bullish",
+      "reference_level": 898.74,
+      "levels": {
+        "vwap": 898.74
+      },
+      "relative_volume": 5.87,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INDIGO",
+      "company_name": "INTERGLOBE AVIATION LTD",
+      "yahoo_symbol": "INDIGO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 5467.0,
+      "daily_change_pct": -0.05,
+      "signal_bias": "bullish",
+      "reference_level": 5461.5,
+      "levels": {
+        "resistance_breakout": 5461.5
+      },
+      "relative_volume": 2.64,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "company_name": "INDUSIND BANK LIMITED",
+      "yahoo_symbol": "INDUSINDBK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 924.25,
+      "daily_change_pct": -1.15,
+      "signal_bias": "bullish",
+      "reference_level": 924.22,
+      "levels": {
+        "vwap": 924.22
+      },
+      "relative_volume": 1.63,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INFY",
+      "company_name": "INFOSYS LIMITED",
+      "yahoo_symbol": "INFY.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1153.0,
+      "daily_change_pct": -0.26,
+      "signal_bias": "bullish",
+      "reference_level": 1150.5,
+      "levels": {
+        "failed_breakdown": 1150.5
+      },
+      "relative_volume": 2.46,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INOXWIND",
+      "company_name": "INOX WIND LIMITED",
+      "yahoo_symbol": "INOXWIND.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 52.7,
+      "daily_change_pct": -1.13,
+      "signal_bias": "bullish",
+      "reference_level": 52.57,
+      "levels": {
+        "failed_breakdown": 52.57
+      },
+      "relative_volume": 4.59,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INOXWIND",
+      "company_name": "INOX WIND LIMITED",
+      "yahoo_symbol": "INOXWIND.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 52.7,
+      "daily_change_pct": -1.13,
+      "signal_bias": "bullish",
+      "reference_level": 52.66,
+      "levels": {
+        "resistance_breakout": 52.66
+      },
+      "relative_volume": 3.22,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "JSWENERGY",
+      "company_name": "JSW ENERGY LIMITED",
+      "yahoo_symbol": "JSWENERGY.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 499.4,
+      "daily_change_pct": 0.38,
+      "signal_bias": "bullish",
+      "reference_level": 499.35,
+      "levels": {
+        "resistance_breakout": 499.35
+      },
+      "relative_volume": 3.82,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "company_name": "JSW STEEL LIMITED",
+      "yahoo_symbol": "JSWSTEEL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1313.0,
+      "daily_change_pct": -0.72,
+      "signal_bias": "bullish",
+      "reference_level": 1312.0,
+      "levels": {
+        "failed_breakdown": 1312.0
+      },
+      "relative_volume": 2.43,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "company_name": "KALYAN JEWELLERS IND LTD",
+      "yahoo_symbol": "KALYANKJIL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 689.85,
+      "daily_change_pct": -2.97,
+      "signal_bias": "bullish",
+      "reference_level": 688.15,
+      "levels": {
+        "failed_breakdown": 688.15
+      },
+      "relative_volume": 3.02,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "KAYNES",
+      "company_name": "KAYNES TECHNOLOGY IND LTD",
+      "yahoo_symbol": "KAYNES.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 2927.0,
+      "daily_change_pct": 8.17,
+      "signal_bias": "bullish",
+      "reference_level": 2889.0,
+      "levels": {
+        "failed_breakdown": 2889.0
+      },
+      "relative_volume": 2.17,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "company_name": "KOTAK MAHINDRA BANK LTD",
+      "yahoo_symbol": "KOTAKBANK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 516.8,
+      "daily_change_pct": -0.49,
+      "signal_bias": "bullish",
+      "reference_level": 515.75,
+      "levels": {
+        "vwap": 515.75
+      },
+      "relative_volume": 2.64,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "company_name": "LIC HOUSING FINANCE LTD",
+      "yahoo_symbol": "LICHSGFIN.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 592.0,
+      "daily_change_pct": -1.64,
+      "signal_bias": "bullish",
+      "reference_level": 591.4,
+      "levels": {
+        "resistance_breakout": 591.4
+      },
+      "relative_volume": 2.7,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LODHA",
+      "company_name": "LODHA DEVELOPERS LIMITED",
+      "yahoo_symbol": "LODHA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1236.9,
+      "daily_change_pct": -0.92,
+      "signal_bias": "bullish",
+      "reference_level": 1235.8,
+      "levels": {
+        "failed_breakdown": 1235.8
+      },
+      "relative_volume": 3.05,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LT",
+      "company_name": "LARSEN & TOUBRO LTD.",
+      "yahoo_symbol": "LT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 4129.9,
+      "daily_change_pct": 0.48,
+      "signal_bias": "bullish",
+      "reference_level": 4129.75,
+      "levels": {
+        "vwap": 4129.75
+      },
+      "relative_volume": 1.55,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LTM",
+      "company_name": "LTM LIMITED",
+      "yahoo_symbol": "LTM.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4190.0,
+      "daily_change_pct": -1.04,
+      "signal_bias": "bullish",
+      "reference_level": 4180.8,
+      "levels": {
+        "resistance_breakout": 4180.8
+      },
+      "relative_volume": 4.09,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LTM",
+      "company_name": "LTM LIMITED",
+      "yahoo_symbol": "LTM.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4190.0,
+      "daily_change_pct": -1.04,
+      "signal_bias": "bullish",
+      "reference_level": 4182.8,
+      "levels": {
+        "resistance_breakout": 4182.8
+      },
+      "relative_volume": 5.07,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "M&M",
+      "company_name": "MAHINDRA & MAHINDRA LTD",
+      "yahoo_symbol": "M&M.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 3399.0,
+      "daily_change_pct": -0.85,
+      "signal_bias": "bullish",
+      "reference_level": 3396.5,
+      "levels": {
+        "failed_breakdown": 3396.5
+      },
+      "relative_volume": 1.7,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MANKIND",
+      "company_name": "MANKIND PHARMA LIMITED",
+      "yahoo_symbol": "MANKIND.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2753.0,
+      "daily_change_pct": 1.1,
+      "signal_bias": "bullish",
+      "reference_level": 2747.4,
+      "levels": {
+        "resistance_breakout": 2747.4
+      },
+      "relative_volume": 4.05,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MARICO",
+      "company_name": "MARICO LIMITED",
+      "yahoo_symbol": "MARICO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 938.6,
+      "daily_change_pct": 1.47,
+      "signal_bias": "bullish",
+      "reference_level": 935.45,
+      "levels": {
+        "resistance_breakout": 935.45
+      },
+      "relative_volume": 4.02,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "company_name": "MAX HEALTHCARE INS LTD",
+      "yahoo_symbol": "MAXHEALTH.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1106.0,
+      "daily_change_pct": 5.53,
+      "signal_bias": "bullish",
+      "reference_level": 1103.0,
+      "levels": {
+        "resistance_breakout": 1103.0
+      },
+      "relative_volume": 5.07,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "company_name": "MAX HEALTHCARE INS LTD",
+      "yahoo_symbol": "MAXHEALTH.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1106.0,
+      "daily_change_pct": 5.53,
+      "signal_bias": "bullish",
+      "reference_level": 1104.6,
+      "levels": {
+        "resistance_breakout": 1104.6
+      },
+      "relative_volume": 3.07,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MAZDOCK",
+      "company_name": "MAZAGON DOCK SHIPBUIL LTD",
+      "yahoo_symbol": "MAZDOCK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1948.0,
+      "daily_change_pct": 2.15,
+      "signal_bias": "bullish",
+      "reference_level": 1943.84,
+      "levels": {
+        "vwap": 1943.84
+      },
+      "relative_volume": 2.14,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MFSL",
+      "company_name": "MAX FINANCIAL SERV LTD",
+      "yahoo_symbol": "MFSL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1375.0,
+      "daily_change_pct": -0.87,
+      "signal_bias": "bullish",
+      "reference_level": 1371.4,
+      "levels": {
+        "failed_breakdown": 1371.4
+      },
+      "relative_volume": 2.47,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MOTHERSON",
+      "company_name": "SAMVRDHNA MTHRSN INTL LTD",
+      "yahoo_symbol": "MOTHERSON.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 167.15,
+      "daily_change_pct": -0.21,
+      "signal_bias": "bullish",
+      "reference_level": 166.19,
+      "levels": {
+        "failed_breakdown": 166.19
+      },
+      "relative_volume": 3.57,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "company_name": "NAVIN FLUORINE INT. LTD",
+      "yahoo_symbol": "NAVINFLUOR.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 10730.0,
+      "daily_change_pct": -1.65,
+      "signal_bias": "bullish",
+      "reference_level": 10727.0,
+      "levels": {
+        "resistance_breakout": 10727.0
+      },
+      "relative_volume": 1.78,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NBCC",
+      "company_name": "NBCC (INDIA) LIMITED",
+      "yahoo_symbol": "NBCC.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 74.24,
+      "daily_change_pct": -0.62,
+      "signal_bias": "bullish",
+      "reference_level": 74.23,
+      "levels": {
+        "resistance_breakout": 74.23
+      },
+      "relative_volume": 9.05,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NHPC",
+      "company_name": "NHPC LTD",
+      "yahoo_symbol": "NHPC.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 78.67,
+      "daily_change_pct": 0.67,
+      "signal_bias": "bullish",
+      "reference_level": 78.63,
+      "levels": {
+        "failed_breakdown": 78.63
+      },
+      "relative_volume": 4.28,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NYKAA",
+      "company_name": "FSN E COMMERCE VENTURES",
+      "yahoo_symbol": "NYKAA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 365.0,
+      "daily_change_pct": 1.28,
+      "signal_bias": "bullish",
+      "reference_level": 364.95,
+      "levels": {
+        "failed_breakdown": 364.95
+      },
+      "relative_volume": 2.74,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PATANJALI",
+      "company_name": "PATANJALI FOODS LIMITED",
+      "yahoo_symbol": "PATANJALI.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 398.8,
+      "daily_change_pct": 0.2,
+      "signal_bias": "bullish",
+      "reference_level": 398.6,
+      "levels": {
+        "resistance_breakout": 398.6
+      },
+      "relative_volume": 0.41,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PAYTM",
+      "company_name": "ONE 97 COMMUNICATIONS LTD",
+      "yahoo_symbol": "PAYTM.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1752.1,
+      "daily_change_pct": 0.29,
+      "signal_bias": "bullish",
+      "reference_level": 1751.24,
+      "levels": {
+        "vwap": 1751.24
+      },
+      "relative_volume": 12.83,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PGEL",
+      "company_name": "PG ELECTROPLAST LTD",
+      "yahoo_symbol": "PGEL.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 571.8,
+      "daily_change_pct": -0.42,
+      "signal_bias": "bullish",
+      "reference_level": 570.85,
+      "levels": {
+        "resistance_breakout": 570.85
+      },
+      "relative_volume": 4.14,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PIDILITIND",
+      "company_name": "PIDILITE INDUSTRIES LTD",
+      "yahoo_symbol": "PIDILITIND.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1591.2,
+      "daily_change_pct": -0.02,
+      "signal_bias": "bullish",
+      "reference_level": 1589.1,
+      "levels": {
+        "resistance_breakout": 1589.1
+      },
+      "relative_volume": 2.81,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PNB",
+      "company_name": "PUNJAB NATIONAL BANK",
+      "yahoo_symbol": "PNB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 145.19,
+      "daily_change_pct": -3.1,
+      "signal_bias": "bullish",
+      "reference_level": 145.12,
+      "levels": {
+        "failed_breakdown": 145.12
+      },
+      "relative_volume": 4.83,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "company_name": "PNB HOUSING FIN LTD.",
+      "yahoo_symbol": "PNBHOUSING.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1129.6,
+      "daily_change_pct": -2.62,
+      "signal_bias": "bullish",
+      "reference_level": 1129.29,
+      "levels": {
+        "vwap": 1129.29
+      },
+      "relative_volume": 3.32,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "POLICYBZR",
+      "company_name": "PB FINTECH LIMITED",
+      "yahoo_symbol": "POLICYBZR.NS",
+      "timeframe": "5m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1205.0,
+      "daily_change_pct": 0.36,
+      "signal_bias": "bullish",
+      "reference_level": 1203.3,
+      "levels": {
+        "failed_breakdown": 1203.3
+      },
+      "relative_volume": 1.81,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PREMIERENE",
+      "company_name": "PREMIER ENERGIES LIMITED",
+      "yahoo_symbol": "PREMIERENE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 824.1,
+      "daily_change_pct": 0.38,
+      "signal_bias": "bullish",
+      "reference_level": 823.75,
+      "levels": {
+        "failed_breakdown": 823.75
+      },
+      "relative_volume": 3.99,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "RADICO",
+      "company_name": "RADICO KHAITAN LTD",
+      "yahoo_symbol": "RADICO.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4585.0,
+      "daily_change_pct": -0.11,
+      "signal_bias": "bullish",
+      "reference_level": 4573.9,
+      "levels": {
+        "resistance_breakout": 4573.9
+      },
+      "relative_volume": 1.36,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "RBLBANK",
+      "company_name": "RBL BANK LIMITED",
+      "yahoo_symbol": "RBLBANK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 390.5,
+      "daily_change_pct": -1.16,
+      "signal_bias": "bullish",
+      "reference_level": 390.17,
+      "levels": {
+        "vwap": 390.17
+      },
+      "relative_volume": 1.71,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "RBLBANK",
+      "company_name": "RBL BANK LIMITED",
+      "yahoo_symbol": "RBLBANK.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 391.8,
+      "daily_change_pct": -0.84,
+      "signal_bias": "bullish",
+      "reference_level": 391.4,
+      "levels": {
+        "resistance_breakout": 391.4
+      },
+      "relative_volume": 0.0,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SAGILITY",
+      "company_name": "SAGILITY LIMITED",
+      "yahoo_symbol": "SAGILITY.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 43.78,
+      "daily_change_pct": 0.57,
+      "signal_bias": "bullish",
+      "reference_level": 43.7,
+      "levels": {
+        "failed_breakdown": 43.7
+      },
+      "relative_volume": 3.87,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SBICARD",
+      "company_name": "SBI CARDS & PAY SER LTD",
+      "yahoo_symbol": "SBICARD.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 561.3,
+      "daily_change_pct": -2.93,
+      "signal_bias": "bullish",
+      "reference_level": 561.25,
+      "levels": {
+        "resistance_breakout": 561.25
+      },
+      "relative_volume": 3.72,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SBIN",
+      "company_name": "STATE BANK OF INDIA",
+      "yahoo_symbol": "SBIN.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1115.5,
+      "daily_change_pct": -1.59,
+      "signal_bias": "bullish",
+      "reference_level": 1114.2,
+      "levels": {
+        "failed_breakdown": 1114.2
+      },
+      "relative_volume": 2.44,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "company_name": "SUN PHARMACEUTICAL IND L",
+      "yahoo_symbol": "SUNPHARMA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1903.5,
+      "daily_change_pct": 0.42,
+      "signal_bias": "bullish",
+      "reference_level": 1900.3,
+      "levels": {
+        "resistance_breakout": 1900.3
+      },
+      "relative_volume": 2.73,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "company_name": "SUPREME INDUSTRIES LTD",
+      "yahoo_symbol": "SUPREMEIND.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 3209.0,
+      "daily_change_pct": -1.08,
+      "signal_bias": "bullish",
+      "reference_level": 3207.8,
+      "levels": {
+        "resistance_breakout": 3207.8
+      },
+      "relative_volume": 5.16,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SUZLON",
+      "company_name": "SUZLON ENERGY LIMITED",
+      "yahoo_symbol": "SUZLON.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 35.32,
+      "daily_change_pct": -0.87,
+      "signal_bias": "bullish",
+      "reference_level": 35.3,
+      "levels": {
+        "resistance_breakout": 35.3
+      },
+      "relative_volume": 0.02,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TATAELXSI",
+      "company_name": "TATA ELXSI LIMITED",
+      "yahoo_symbol": "TATAELXSI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 3744.6,
+      "daily_change_pct": -2.36,
+      "signal_bias": "bullish",
+      "reference_level": 3741.1,
+      "levels": {
+        "failed_breakdown": 3741.1
+      },
+      "relative_volume": 3.13,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TATAPOWER",
+      "company_name": "TATA POWER CO LTD",
+      "yahoo_symbol": "TATAPOWER.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 325.9,
+      "daily_change_pct": -0.21,
+      "signal_bias": "bullish",
+      "reference_level": 325.65,
+      "levels": {
+        "failed_breakdown": 325.65
+      },
+      "relative_volume": 3.7,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TIINDIA",
+      "company_name": "TUBE INVEST OF INDIA LTD",
+      "yahoo_symbol": "TIINDIA.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2270.0,
+      "daily_change_pct": 0.32,
+      "signal_bias": "bullish",
+      "reference_level": 2267.9,
+      "levels": {
+        "resistance_breakout": 2267.9
+      },
+      "relative_volume": 0.01,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TITAN",
+      "company_name": "TITAN COMPANY LIMITED",
+      "yahoo_symbol": "TITAN.NS",
+      "timeframe": "15m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 4638.5,
+      "daily_change_pct": 0.82,
+      "signal_bias": "bullish",
+      "reference_level": 4598.6,
+      "levels": {
+        "resistance_breakout": 4598.6
+      },
+      "relative_volume": 5.57,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "company_name": "TORRENT PHARMACEUTICALS L",
+      "yahoo_symbol": "TORNTPHARM.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 5080.0,
+      "daily_change_pct": 0.1,
+      "signal_bias": "bullish",
+      "reference_level": 5070.0,
+      "levels": {
+        "resistance_breakout": 5070.0
+      },
+      "relative_volume": 0.0,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UJJIVANSFB",
+      "company_name": "UJJIVAN SMALL FINANC BANK",
+      "yahoo_symbol": "UJJIVANSFB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 54.62,
+      "daily_change_pct": -4.49,
+      "signal_bias": "bullish",
+      "reference_level": 54.55,
+      "levels": {
+        "failed_breakdown": 54.55
+      },
+      "relative_volume": 3.18,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "company_name": "ULTRATECH CEMENT LIMITED",
+      "yahoo_symbol": "ULTRACEMCO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 12160.0,
+      "daily_change_pct": -1.94,
+      "signal_bias": "bullish",
+      "reference_level": 12141.0,
+      "levels": {
+        "vwap": 12141.0
+      },
+      "relative_volume": 2.16,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UNIONBANK",
+      "company_name": "UNION BANK OF INDIA",
+      "yahoo_symbol": "UNIONBANK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 207.2,
+      "daily_change_pct": -2.33,
+      "signal_bias": "bullish",
+      "reference_level": 206.87,
+      "levels": {
+        "failed_breakdown": 206.87
+      },
+      "relative_volume": 2.96,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UNIONBANK",
+      "company_name": "UNION BANK OF INDIA",
+      "yahoo_symbol": "UNIONBANK.NS",
+      "timeframe": "5m",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 25,
+      "latest_price": 207.45,
+      "daily_change_pct": -2.22,
+      "signal_bias": "bullish",
+      "reference_level": 207.44,
+      "levels": {
+        "resistance_breakout": 207.44
+      },
+      "relative_volume": 0.0,
+      "bar_closed_at": "2026-12-03 15:20",
+      "signal_explanation": "Completed 5m candle: resistance_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UNITDSPR",
+      "company_name": "UNITED SPIRITS LIMITED",
+      "yahoo_symbol": "UNITDSPR.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1455.0,
+      "daily_change_pct": 0.38,
+      "signal_bias": "bullish",
+      "reference_level": 1454.9,
+      "levels": {
+        "failed_breakdown": 1454.9
+      },
+      "relative_volume": 4.2,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UNOMINDA",
+      "company_name": "UNO MINDA LIMITED",
+      "yahoo_symbol": "UNOMINDA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 1428.2,
+      "daily_change_pct": 3.49,
+      "signal_bias": "bullish",
+      "reference_level": 1427.92,
+      "levels": {
+        "vwap": 1427.92
+      },
+      "relative_volume": 1.92,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UPL",
+      "company_name": "UPL LIMITED",
+      "yahoo_symbol": "UPL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 564.5,
+      "daily_change_pct": 0.97,
+      "signal_bias": "bullish",
+      "reference_level": 563.95,
+      "levels": {
+        "failed_breakdown": 563.95
+      },
+      "relative_volume": 2.01,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "VBL",
+      "company_name": "VARUN BEVERAGES LIMITED",
+      "yahoo_symbol": "VBL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_bounce"
+      ],
+      "score": 25,
+      "latest_price": 425.9,
+      "daily_change_pct": 0.08,
+      "signal_bias": "bullish",
+      "reference_level": 425.49,
+      "levels": {
+        "vwap": 425.49
+      },
+      "relative_volume": 2.17,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_bounce. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "VMM",
+      "company_name": "VISHAL MEGA MART LIMITED",
+      "yahoo_symbol": "VMM.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 90.8,
+      "daily_change_pct": -2.37,
+      "signal_bias": "bullish",
+      "reference_level": 90.65,
+      "levels": {
+        "failed_breakdown": 90.65
+      },
+      "relative_volume": 3.08,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "WIPRO",
+      "company_name": "WIPRO LTD",
+      "yahoo_symbol": "WIPRO.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 190.14,
+      "daily_change_pct": -1.49,
+      "signal_bias": "bullish",
+      "reference_level": 190.13,
+      "levels": {
+        "failed_breakdown": 190.13
+      },
+      "relative_volume": 3.82,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "YESBANK",
+      "company_name": "YES BANK LIMITED",
+      "yahoo_symbol": "YESBANK.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 17.38,
+      "daily_change_pct": -1.36,
+      "signal_bias": "bullish",
+      "reference_level": 17.33,
+      "levels": {
+        "failed_breakdown": 17.33
+      },
+      "relative_volume": 4.74,
+      "bar_closed_at": "2026-12-03 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakdown. Score is 25 points per confirmed pattern."
+    }
+  ],
   "counts": {
     "requested": 218,
-    "scanned": 0,
+    "scanned": 218,
     "failed": 0,
-    "5m": 0,
-    "15m": 0
+    "5m": 35,
+    "15m": 110,
+    "signal_session_date": "2026-12-03"
   },
   "default_output": "/home/runner/work/StockMonitor/StockMonitor/day-trader-skill/trader/longstocks-day.json"
 }
