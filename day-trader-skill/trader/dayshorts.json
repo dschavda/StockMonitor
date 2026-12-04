@@ -8,10 +8,10 @@
   "fo_universe_size": 218,
   "timezone": "Asia/Kolkata",
   "currency": "INR",
-  "created_at": "2026-12-04T07:11:19Z",
-  "as_of": "2026-12-04T12:40+05:30",
+  "created_at": "2026-12-04T14:05:41Z",
+  "as_of": "2026-12-04T19:34+05:30",
   "freshness": null,
-  "market_status": "NSE session in progress",
+  "market_status": "NSE session closed",
   "signal_session_date": "2026-12-04",
   "universe": 218,
   "scanned": 218,
@@ -21,440 +21,28 @@
   "note": "Research only, not financial advice. Short-sale availability and overnight eligibility depend on the instrument, exchange segment, and broker.",
   "hits": [
     {
-      "symbol": "ADANIGREEN",
-      "company_name": "ADANI GREEN ENERGY LTD",
-      "yahoo_symbol": "ADANIGREEN.NS",
+      "symbol": "HDFCAMC",
+      "company_name": "HDFC AMC LIMITED",
+      "yahoo_symbol": "HDFCAMC.NS",
       "timeframe": "15m",
       "setups": [
         "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 1195.0,
-      "daily_change_pct": -2.11,
-      "signal_bias": "bearish",
-      "reference_level": 1195.7,
-      "levels": {
-        "support_breakdown": 1195.7,
-        "bear_flag": 1195.7
-      },
-      "relative_volume": 0.49,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "company_name": "BOSCH LIMITED",
-      "yahoo_symbol": "BOSCHLTD.NS",
-      "timeframe": "5m",
-      "setups": [
         "failed_breakout",
         "vwap_rejection"
       ],
-      "score": 50,
-      "latest_price": 53760.0,
-      "daily_change_pct": 0.3,
+      "score": 75,
+      "latest_price": 2613.4,
+      "daily_change_pct": -0.1,
       "signal_bias": "bearish",
-      "reference_level": 53775.0,
+      "reference_level": 2615.1,
       "levels": {
-        "failed_breakout": 53775.0,
-        "vwap": 53772.65
+        "support_breakdown": 2615.1,
+        "failed_breakout": 2625.0,
+        "vwap": 2615.52
       },
-      "relative_volume": 0.63,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "CUB",
-      "company_name": "CITY UNION BANK LTD",
-      "yahoo_symbol": "CUB.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 214.76,
-      "daily_change_pct": -4.72,
-      "signal_bias": "bearish",
-      "reference_level": 216.01,
-      "levels": {
-        "support_breakdown": 216.01,
-        "bear_flag": 216.01
-      },
-      "relative_volume": 0.64,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "DELHIVERY",
-      "company_name": "DELHIVERY LIMITED",
-      "yahoo_symbol": "DELHIVERY.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 459.35,
-      "daily_change_pct": 0.14,
-      "signal_bias": "bearish",
-      "reference_level": 461.0,
-      "levels": {
-        "failed_breakout": 461.0,
-        "vwap": 461.23
-      },
-      "relative_volume": 0.97,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "GMRAIRPORT",
-      "company_name": "GMR AIRPORTS LIMITED",
-      "yahoo_symbol": "GMRAIRPORT.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 99.61,
-      "daily_change_pct": -0.83,
-      "signal_bias": "bearish",
-      "reference_level": 99.73,
-      "levels": {
-        "support_breakdown": 99.73,
-        "vwap": 99.93
-      },
-      "relative_volume": 0.38,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "HAL",
-      "company_name": "HINDUSTAN AERONAUTICS LTD",
-      "yahoo_symbol": "HAL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 5458.5,
-      "daily_change_pct": -0.21,
-      "signal_bias": "bearish",
-      "reference_level": 5462.5,
-      "levels": {
-        "failed_breakout": 5462.5,
-        "vwap": 5468.53
-      },
-      "relative_volume": 0.86,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "HCLTECH",
-      "company_name": "HCL TECHNOLOGIES LTD",
-      "yahoo_symbol": "HCLTECH.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 1422.8,
-      "daily_change_pct": 3.21,
-      "signal_bias": "bearish",
-      "reference_level": 1426.0,
-      "levels": {
-        "support_breakdown": 1426.0,
-        "vwap": 1423.73
-      },
-      "relative_volume": 0.69,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "HEROMOTOCO",
-      "company_name": "HERO MOTOCORP LIMITED",
-      "yahoo_symbol": "HEROMOTOCO.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 5311.0,
-      "daily_change_pct": -0.71,
-      "signal_bias": "bearish",
-      "reference_level": 5314.5,
-      "levels": {
-        "support_breakdown": 5314.5,
-        "vwap": 5318.81
-      },
-      "relative_volume": 1.2,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KARURVYSYA",
-      "company_name": "KARUR VYSYA BANK LTD",
-      "yahoo_symbol": "KARURVYSYA.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 327.8,
-      "daily_change_pct": -0.67,
-      "signal_bias": "bearish",
-      "reference_level": 328.25,
-      "levels": {
-        "support_breakdown": 328.25,
-        "bear_flag": 328.25
-      },
-      "relative_volume": 1.08,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KPITTECH",
-      "company_name": "KPIT TECHNOLOGIES LIMITED",
-      "yahoo_symbol": "KPITTECH.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 506.7,
-      "daily_change_pct": -0.55,
-      "signal_bias": "bearish",
-      "reference_level": 508.35,
-      "levels": {
-        "support_breakdown": 508.35,
-        "bear_flag": 508.35
-      },
-      "relative_volume": 0.68,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "PGEL",
-      "company_name": "PG ELECTROPLAST LTD",
-      "yahoo_symbol": "PGEL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 566.8,
-      "daily_change_pct": -0.87,
-      "signal_bias": "bearish",
-      "reference_level": 571.35,
-      "levels": {
-        "support_breakdown": 571.35,
-        "vwap": 569.9
-      },
-      "relative_volume": 1.32,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "POLICYBZR",
-      "company_name": "PB FINTECH LIMITED",
-      "yahoo_symbol": "POLICYBZR.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 1184.0,
-      "daily_change_pct": -1.74,
-      "signal_bias": "bearish",
-      "reference_level": 1188.5,
-      "levels": {
-        "failed_breakout": 1188.5,
-        "vwap": 1190.58
-      },
-      "relative_volume": 2.43,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "SHREECEM",
-      "company_name": "SHREE CEMENT LIMITED",
-      "yahoo_symbol": "SHREECEM.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 24035.0,
-      "daily_change_pct": -2.22,
-      "signal_bias": "bearish",
-      "reference_level": 24125.0,
-      "levels": {
-        "support_breakdown": 24125.0,
-        "bear_flag": 24125.0
-      },
-      "relative_volume": 2.46,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TATACONSUM",
-      "company_name": "TATA CONSUMER PRODUCT LTD",
-      "yahoo_symbol": "TATACONSUM.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown",
-        "failed_breakout"
-      ],
-      "score": 50,
-      "latest_price": 1119.7,
-      "daily_change_pct": -0.21,
-      "signal_bias": "bearish",
-      "reference_level": 1120.0,
-      "levels": {
-        "support_breakdown": 1120.0,
-        "failed_breakout": 1122.4
-      },
-      "relative_volume": 4.67,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown, failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TATAELXSI",
-      "company_name": "TATA ELXSI LIMITED",
-      "yahoo_symbol": "TATAELXSI.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 3772.8,
-      "daily_change_pct": 0.75,
-      "signal_bias": "bearish",
-      "reference_level": 3774.0,
-      "levels": {
-        "support_breakdown": 3774.0,
-        "bear_flag": 3774.0
-      },
-      "relative_volume": 0.14,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "VMM",
-      "company_name": "VISHAL MEGA MART LIMITED",
-      "yahoo_symbol": "VMM.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 87.99,
-      "daily_change_pct": -3.14,
-      "signal_bias": "bearish",
-      "reference_level": 88.0,
-      "levels": {
-        "support_breakdown": 88.0,
-        "bear_flag": 88.0
-      },
-      "relative_volume": 0.4,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "WIPRO",
-      "company_name": "WIPRO LTD",
-      "yahoo_symbol": "WIPRO.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "vwap_rejection"
-      ],
-      "score": 50,
-      "latest_price": 192.17,
-      "daily_change_pct": 0.85,
-      "signal_bias": "bearish",
-      "reference_level": 192.25,
-      "levels": {
-        "support_breakdown": 192.25,
-        "vwap": 192.62
-      },
-      "relative_volume": 0.69,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ZYDUSLIFE",
-      "company_name": "ZYDUS LIFESCIENCES LTD",
-      "yahoo_symbol": "ZYDUSLIFE.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown",
-        "bear_flag"
-      ],
-      "score": 50,
-      "latest_price": 1175.5,
-      "daily_change_pct": -1.66,
-      "signal_bias": "bearish",
-      "reference_level": 1176.8,
-      "levels": {
-        "support_breakdown": 1176.8,
-        "bear_flag": 1176.8
-      },
-      "relative_volume": 1.28,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown, bear_flag. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ACUTAAS",
-      "company_name": "ACUTAAS CHEMICALS LIMITED",
-      "yahoo_symbol": "ACUTAAS.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 4190.7,
-      "daily_change_pct": 0.1,
-      "signal_bias": "bearish",
-      "reference_level": 4202.9,
-      "levels": {
-        "failed_breakout": 4202.9
-      },
-      "relative_volume": 0.18,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ADANIENSOL",
-      "company_name": "ADANI ENERGY SOLUTION LTD",
-      "yahoo_symbol": "ADANIENSOL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 1339.0,
-      "daily_change_pct": -1.01,
-      "signal_bias": "bearish",
-      "reference_level": 1340.6,
-      "levels": {
-        "support_breakdown": 1340.6
-      },
-      "relative_volume": 0.5,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.37,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown, failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "AMBUJACEM",
@@ -462,58 +50,402 @@
       "yahoo_symbol": "AMBUJACEM.NS",
       "timeframe": "15m",
       "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 367.8,
+      "daily_change_pct": -1.34,
+      "signal_bias": "bearish",
+      "reference_level": 367.95,
+      "levels": {
+        "failed_breakout": 367.95,
+        "vwap": 368.65
+      },
+      "relative_volume": 2.66,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BPCL",
+      "company_name": "BHARAT PETROLEUM CORP  LT",
+      "yahoo_symbol": "BPCL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 292.8,
+      "daily_change_pct": 0.95,
+      "signal_bias": "bearish",
+      "reference_level": 293.45,
+      "levels": {
+        "failed_breakout": 293.45,
+        "vwap": 293.21
+      },
+      "relative_volume": 6.67,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BSE",
+      "company_name": "BSE LIMITED",
+      "yahoo_symbol": "BSE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown",
+        "failed_breakout"
+      ],
+      "score": 50,
+      "latest_price": 4110.0,
+      "daily_change_pct": 0.88,
+      "signal_bias": "bearish",
+      "reference_level": 4114.0,
+      "levels": {
+        "support_breakdown": 4114.0,
+        "failed_breakout": 4126.0
+      },
+      "relative_volume": 2.62,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown, failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DIVISLAB",
+      "company_name": "DIVI S LABORATORIES LTD",
+      "yahoo_symbol": "DIVISLAB.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 12810.0,
+      "daily_change_pct": 1.67,
+      "signal_bias": "bearish",
+      "reference_level": 12852.0,
+      "levels": {
+        "failed_breakout": 12852.0,
+        "vwap": 12818.93
+      },
+      "relative_volume": 2.22,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "DMART",
+      "company_name": "AVENUE SUPERMARTS LIMITED",
+      "yahoo_symbol": "DMART.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 3555.0,
+      "daily_change_pct": -0.13,
+      "signal_bias": "bearish",
+      "reference_level": 3562.3,
+      "levels": {
+        "failed_breakout": 3562.3,
+        "vwap": 3556.78
+      },
+      "relative_volume": 5.58,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ICICIGI",
+      "company_name": "ICICI LOMBARD GIC LIMITED",
+      "yahoo_symbol": "ICICIGI.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 1690.0,
+      "daily_change_pct": -0.59,
+      "signal_bias": "bearish",
+      "reference_level": 1693.7,
+      "levels": {
+        "failed_breakout": 1693.7,
+        "vwap": 1692.77
+      },
+      "relative_volume": 4.79,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LUPIN",
+      "company_name": "LUPIN LIMITED",
+      "yahoo_symbol": "LUPIN.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 2097.3,
+      "daily_change_pct": -1.07,
+      "signal_bias": "bearish",
+      "reference_level": 2101.6,
+      "levels": {
+        "failed_breakout": 2101.6,
+        "vwap": 2099.73
+      },
+      "relative_volume": 2.82,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "NYKAA",
+      "company_name": "FSN E COMMERCE VENTURES",
+      "yahoo_symbol": "NYKAA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 357.25,
+      "daily_change_pct": -2.12,
+      "signal_bias": "bearish",
+      "reference_level": 358.15,
+      "levels": {
+        "failed_breakout": 358.15,
+        "vwap": 357.75
+      },
+      "relative_volume": 3.0,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "OFSS",
+      "company_name": "ORACLE FIN SERV SOFT LTD.",
+      "yahoo_symbol": "OFSS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown",
+        "failed_breakout"
+      ],
+      "score": 50,
+      "latest_price": 9400.0,
+      "daily_change_pct": -1.31,
+      "signal_bias": "bearish",
+      "reference_level": 9407.5,
+      "levels": {
+        "support_breakdown": 9407.5,
+        "failed_breakout": 9443.0
+      },
+      "relative_volume": 7.26,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown, failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SIEMENS",
+      "company_name": "SIEMENS LTD",
+      "yahoo_symbol": "SIEMENS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 3677.0,
+      "daily_change_pct": -2.34,
+      "signal_bias": "bearish",
+      "reference_level": 3682.0,
+      "levels": {
+        "failed_breakout": 3682.0,
+        "vwap": 3684.09
+      },
+      "relative_volume": 4.36,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UNITDSPR",
+      "company_name": "UNITED SPIRITS LIMITED",
+      "yahoo_symbol": "UNITDSPR.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 1465.0,
+      "daily_change_pct": 0.69,
+      "signal_bias": "bearish",
+      "reference_level": 1468.7,
+      "levels": {
+        "failed_breakout": 1468.7,
+        "vwap": 1467.54
+      },
+      "relative_volume": 4.08,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "UPL",
+      "company_name": "UPL LIMITED",
+      "yahoo_symbol": "UPL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown",
+        "vwap_rejection"
+      ],
+      "score": 50,
+      "latest_price": 557.2,
+      "daily_change_pct": -1.72,
+      "signal_bias": "bearish",
+      "reference_level": 561.85,
+      "levels": {
+        "support_breakdown": 561.85,
+        "vwap": 562.54
+      },
+      "relative_volume": 2.45,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown, vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ABB",
+      "company_name": "ABB INDIA LIMITED",
+      "yahoo_symbol": "ABB.NS",
+      "timeframe": "15m",
+      "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 365.65,
-      "daily_change_pct": -1.92,
+      "latest_price": 7426.0,
+      "daily_change_pct": -0.19,
       "signal_bias": "bearish",
-      "reference_level": 366.5,
+      "reference_level": 7447.0,
       "levels": {
-        "support_breakdown": 366.5
+        "support_breakdown": 7447.0
       },
-      "relative_volume": 1.62,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 1.33,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "ANGELONE",
-      "company_name": "ANGEL ONE LIMITED",
-      "yahoo_symbol": "ANGELONE.NS",
+      "symbol": "ACUTAAS",
+      "company_name": "ACUTAAS CHEMICALS LIMITED",
+      "yahoo_symbol": "ACUTAAS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 4161.1,
+      "daily_change_pct": -0.61,
+      "signal_bias": "bearish",
+      "reference_level": 4163.5,
+      "levels": {
+        "support_breakdown": 4163.5
+      },
+      "relative_volume": 3.37,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIENT",
+      "company_name": "ADANI ENTERPRISES LIMITED",
+      "yahoo_symbol": "ADANIENT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_rejection"
+      ],
+      "score": 25,
+      "latest_price": 2620.3,
+      "daily_change_pct": 0.89,
+      "signal_bias": "bearish",
+      "reference_level": 2621.83,
+      "levels": {
+        "vwap": 2621.83
+      },
+      "relative_volume": 2.03,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "company_name": "ADANI POWER LTD",
+      "yahoo_symbol": "ADANIPOWER.NS",
       "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 386.4,
-      "daily_change_pct": -1.85,
+      "latest_price": 196.5,
+      "daily_change_pct": -1.11,
       "signal_bias": "bearish",
-      "reference_level": 386.5,
+      "reference_level": 196.81,
       "levels": {
-        "failed_breakout": 386.5
+        "failed_breakout": 196.81
       },
-      "relative_volume": 0.33,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 4.41,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "APARINDS",
-      "company_name": "APAR INDUSTRIES LTD.",
-      "yahoo_symbol": "APARINDS.NS",
+      "symbol": "ALKEM",
+      "company_name": "ALKEM LABORATORIES LTD.",
+      "yahoo_symbol": "ALKEM.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_rejection"
+      ],
+      "score": 25,
+      "latest_price": 5125.5,
+      "daily_change_pct": -0.48,
+      "signal_bias": "bearish",
+      "reference_level": 5142.17,
+      "levels": {
+        "vwap": 5142.17
+      },
+      "relative_volume": 4.6,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "company_name": "APL APOLLO TUBES LTD",
+      "yahoo_symbol": "APLAPOLLO.NS",
       "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 15415.0,
-      "daily_change_pct": -1.31,
+      "latest_price": 1595.0,
+      "daily_change_pct": 0.96,
       "signal_bias": "bearish",
-      "reference_level": 15423.0,
+      "reference_level": 1598.0,
       "levels": {
-        "failed_breakout": 15423.0
+        "failed_breakout": 1598.0
       },
-      "relative_volume": 1.02,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 3.44,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "company_name": "APOLLO HOSPITALS ENTER. L",
+      "yahoo_symbol": "APOLLOHOSP.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 9287.5,
+      "daily_change_pct": -1.03,
+      "signal_bias": "bearish",
+      "reference_level": 9292.5,
+      "levels": {
+        "failed_breakout": 9292.5
+      },
+      "relative_volume": 3.63,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
@@ -522,59 +454,39 @@
       "yahoo_symbol": "ASIANPAINT.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "vwap_rejection"
       ],
       "score": 25,
-      "latest_price": 2579.6,
-      "daily_change_pct": -0.13,
+      "latest_price": 2589.5,
+      "daily_change_pct": 0.25,
       "signal_bias": "bearish",
-      "reference_level": 2584.2,
+      "reference_level": 2590.32,
       "levels": {
-        "support_breakdown": 2584.2
+        "vwap": 2590.32
       },
-      "relative_volume": 1.23,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.18,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "AXISBANK",
-      "company_name": "AXIS BANK LIMITED",
-      "yahoo_symbol": "AXISBANK.NS",
+      "symbol": "ASTRAL",
+      "company_name": "ASTRAL LIMITED",
+      "yahoo_symbol": "ASTRAL.NS",
       "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 1456.0,
-      "daily_change_pct": 3.42,
+      "latest_price": 1227.0,
+      "daily_change_pct": -2.43,
       "signal_bias": "bearish",
-      "reference_level": 1459.5,
+      "reference_level": 1228.4,
       "levels": {
-        "failed_breakout": 1459.5
+        "failed_breakout": 1228.4
       },
-      "relative_volume": 0.34,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.42,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BAJAJ-AUTO",
-      "company_name": "BAJAJ AUTO LIMITED",
-      "yahoo_symbol": "BAJAJ-AUTO.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 10000.0,
-      "daily_change_pct": -1.54,
-      "signal_bias": "bearish",
-      "reference_level": 10020.0,
-      "levels": {
-        "support_breakdown": 10020.0
-      },
-      "relative_volume": 1.26,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "BAJAJFINSV",
@@ -582,179 +494,119 @@
       "yahoo_symbol": "BAJAJFINSV.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 1774.2,
-      "daily_change_pct": -2.41,
-      "signal_bias": "bearish",
-      "reference_level": 1779.1,
-      "levels": {
-        "support_breakdown": 1779.1
-      },
-      "relative_volume": 4.36,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BHEL",
-      "company_name": "BHEL",
-      "yahoo_symbol": "BHEL.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 432.0,
-      "daily_change_pct": -2.91,
-      "signal_bias": "bearish",
-      "reference_level": 432.2,
-      "levels": {
-        "failed_breakout": 432.2
-      },
-      "relative_volume": 0.96,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BLUESTARCO",
-      "company_name": "BLUE STAR LIMITED",
-      "yahoo_symbol": "BLUESTARCO.NS",
-      "timeframe": "15m",
-      "setups": [
         "vwap_rejection"
       ],
       "score": 25,
-      "latest_price": 1754.0,
-      "daily_change_pct": -0.34,
+      "latest_price": 1784.1,
+      "daily_change_pct": -1.86,
       "signal_bias": "bearish",
-      "reference_level": 1756.14,
+      "reference_level": 1785.89,
       "levels": {
-        "vwap": 1756.14
+        "vwap": 1785.89
       },
-      "relative_volume": 0.54,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 3.7,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "BLUESTARCO",
-      "company_name": "BLUE STAR LIMITED",
-      "yahoo_symbol": "BLUESTARCO.NS",
-      "timeframe": "5m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 1756.5,
-      "daily_change_pct": -0.2,
-      "signal_bias": "bearish",
-      "reference_level": 1756.8,
-      "levels": {
-        "vwap": 1756.8
-      },
-      "relative_volume": 0.09,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "company_name": "BOSCH LIMITED",
-      "yahoo_symbol": "BOSCHLTD.NS",
-      "timeframe": "15m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 53690.0,
-      "daily_change_pct": 0.17,
-      "signal_bias": "bearish",
-      "reference_level": 53774.54,
-      "levels": {
-        "vwap": 53774.54
-      },
-      "relative_volume": 0.36,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BPCL",
-      "company_name": "BHARAT PETROLEUM CORP  LT",
-      "yahoo_symbol": "BPCL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 293.15,
-      "daily_change_pct": 1.07,
-      "signal_bias": "bearish",
-      "reference_level": 293.26,
-      "levels": {
-        "vwap": 293.26
-      },
-      "relative_volume": 0.88,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "BRITANNIA",
-      "company_name": "BRITANNIA INDUSTRIES LTD",
-      "yahoo_symbol": "BRITANNIA.NS",
+      "symbol": "BANDHANBNK",
+      "company_name": "BANDHAN BANK LIMITED",
+      "yahoo_symbol": "BANDHANBNK.NS",
       "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 4884.4,
-      "daily_change_pct": 1.01,
+      "latest_price": 157.15,
+      "daily_change_pct": -2.45,
       "signal_bias": "bearish",
-      "reference_level": 4898.0,
+      "reference_level": 157.82,
       "levels": {
-        "failed_breakout": 4898.0
+        "failed_breakout": 157.82
       },
-      "relative_volume": 0.61,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.06,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "BRITANNIA",
-      "company_name": "BRITANNIA INDUSTRIES LTD",
-      "yahoo_symbol": "BRITANNIA.NS",
-      "timeframe": "5m",
+      "symbol": "BANKINDIA",
+      "company_name": "BANK OF INDIA",
+      "yahoo_symbol": "BANKINDIA.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 4889.1,
-      "daily_change_pct": 1.11,
+      "latest_price": 169.02,
+      "daily_change_pct": 4.99,
       "signal_bias": "bearish",
-      "reference_level": 4899.3,
+      "reference_level": 169.21,
       "levels": {
-        "failed_breakout": 4899.3
+        "failed_breakout": 169.21
       },
-      "relative_volume": 3.55,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.96,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "CAMS",
-      "company_name": "COMPUTER AGE MNGT SER LTD",
-      "yahoo_symbol": "CAMS.NS",
+      "symbol": "BEL",
+      "company_name": "BHARAT ELECTRONICS LTD",
+      "yahoo_symbol": "BEL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 420.2,
+      "daily_change_pct": -0.94,
+      "signal_bias": "bearish",
+      "reference_level": 420.35,
+      "levels": {
+        "failed_breakout": 420.35
+      },
+      "relative_volume": 4.53,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "BHARATFORG",
+      "company_name": "BHARAT FORGE LTD",
+      "yahoo_symbol": "BHARATFORG.NS",
       "timeframe": "15m",
       "setups": [
         "vwap_rejection"
       ],
       "score": 25,
-      "latest_price": 719.25,
-      "daily_change_pct": -0.79,
+      "latest_price": 1814.0,
+      "daily_change_pct": -1.14,
       "signal_bias": "bearish",
-      "reference_level": 721.09,
+      "reference_level": 1814.67,
       "levels": {
-        "vwap": 721.09
+        "vwap": 1814.67
       },
-      "relative_volume": 0.57,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.29,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CDSL",
+      "company_name": "CENTRAL DEPO SER (I) LTD",
+      "yahoo_symbol": "CDSL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1434.0,
+      "daily_change_pct": 0.22,
+      "signal_bias": "bearish",
+      "reference_level": 1436.0,
+      "levels": {
+        "failed_breakout": 1436.0
+      },
+      "relative_volume": 2.84,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "CHOLAFIN",
@@ -765,15 +617,15 @@
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 1741.7,
-      "daily_change_pct": -1.6,
+      "latest_price": 1739.0,
+      "daily_change_pct": -1.76,
       "signal_bias": "bearish",
-      "reference_level": 1742.4,
+      "reference_level": 1741.8,
       "levels": {
-        "support_breakdown": 1742.4
+        "support_breakdown": 1741.8
       },
-      "relative_volume": 0.99,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 1.51,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
@@ -782,119 +634,119 @@
       "yahoo_symbol": "COALINDIA.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 388.7,
-      "daily_change_pct": -0.28,
+      "latest_price": 389.1,
+      "daily_change_pct": -0.18,
       "signal_bias": "bearish",
-      "reference_level": 388.85,
+      "reference_level": 389.35,
       "levels": {
-        "support_breakdown": 388.85
+        "failed_breakout": 389.35
       },
-      "relative_volume": 0.55,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.25,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "CONCOR",
-      "company_name": "CONTAINER CORP OF IND LTD",
-      "yahoo_symbol": "CONCOR.NS",
-      "timeframe": "5m",
+      "symbol": "COCHINSHIP",
+      "company_name": "COCHIN SHIPYARD LIMITED",
+      "yahoo_symbol": "COCHINSHIP.NS",
+      "timeframe": "15m",
       "setups": [
         "vwap_rejection"
       ],
       "score": 25,
-      "latest_price": 409.1,
-      "daily_change_pct": 0.7,
+      "latest_price": 1131.3,
+      "daily_change_pct": -1.19,
       "signal_bias": "bearish",
-      "reference_level": 409.67,
+      "reference_level": 1131.42,
       "levels": {
-        "vwap": 409.67
+        "vwap": 1131.42
       },
-      "relative_volume": 0.94,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.54,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "DATAPATTNS",
-      "company_name": "DATA PATTERNS INDIA LTD",
-      "yahoo_symbol": "DATAPATTNS.NS",
-      "timeframe": "5m",
+      "symbol": "COLPAL",
+      "company_name": "COLGATE PALMOLIVE LTD.",
+      "yahoo_symbol": "COLPAL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1744.0,
+      "daily_change_pct": 0.29,
+      "signal_bias": "bearish",
+      "reference_level": 1745.7,
+      "levels": {
+        "support_breakdown": 1745.7
+      },
+      "relative_volume": 5.31,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "CROMPTON",
+      "company_name": "CROMPT GREA CON ELEC LTD",
+      "yahoo_symbol": "CROMPTON.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 4410.0,
-      "daily_change_pct": -0.49,
+      "latest_price": 192.2,
+      "daily_change_pct": -0.71,
       "signal_bias": "bearish",
-      "reference_level": 4411.6,
+      "reference_level": 192.53,
       "levels": {
-        "failed_breakout": 4411.6
+        "failed_breakout": 192.53
       },
-      "relative_volume": 0.39,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.0,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "DLF",
-      "company_name": "DLF LIMITED",
-      "yahoo_symbol": "DLF.NS",
+      "symbol": "CUB",
+      "company_name": "CITY UNION BANK LTD",
+      "yahoo_symbol": "CUB.NS",
       "timeframe": "15m",
       "setups": [
-        "vwap_rejection"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 784.25,
-      "daily_change_pct": -1.7,
+      "latest_price": 212.1,
+      "daily_change_pct": -5.9,
       "signal_bias": "bearish",
-      "reference_level": 785.03,
+      "reference_level": 212.38,
       "levels": {
-        "vwap": 785.03
+        "failed_breakout": 212.38
       },
-      "relative_volume": 0.12,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+      "relative_volume": 1.98,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "EICHERMOT",
-      "company_name": "EICHER MOTORS LTD",
-      "yahoo_symbol": "EICHERMOT.NS",
+      "symbol": "DIXON",
+      "company_name": "DIXON TECHNO (INDIA) LTD",
+      "yahoo_symbol": "DIXON.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 8087.5,
-      "daily_change_pct": -1.03,
+      "latest_price": 12795.0,
+      "daily_change_pct": -2.1,
       "signal_bias": "bearish",
-      "reference_level": 8105.0,
+      "reference_level": 12817.0,
       "levels": {
-        "support_breakdown": 8105.0
+        "failed_breakout": 12817.0
       },
-      "relative_volume": 0.39,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "EICHERMOT",
-      "company_name": "EICHER MOTORS LTD",
-      "yahoo_symbol": "EICHERMOT.NS",
-      "timeframe": "5m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 8115.0,
-      "daily_change_pct": -0.7,
-      "signal_bias": "bearish",
-      "reference_level": 8115.36,
-      "levels": {
-        "vwap": 8115.36
-      },
-      "relative_volume": 0.46,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.18,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "FEDERALBNK",
@@ -905,336 +757,196 @@
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 352.5,
-      "daily_change_pct": 1.03,
+      "latest_price": 355.3,
+      "daily_change_pct": 1.83,
       "signal_bias": "bearish",
-      "reference_level": 353.3,
+      "reference_level": 356.4,
       "levels": {
-        "failed_breakout": 353.3
+        "failed_breakout": 356.4
       },
-      "relative_volume": 0.6,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.68,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "GLENMARK",
-      "company_name": "GLENMARK PHARMACEUTICALS",
-      "yahoo_symbol": "GLENMARK.NS",
-      "timeframe": "5m",
+      "symbol": "FORTIS",
+      "company_name": "FORTIS HEALTHCARE LTD",
+      "yahoo_symbol": "FORTIS.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 2946.3,
-      "daily_change_pct": 0.49,
+      "latest_price": 864.35,
+      "daily_change_pct": -1.21,
       "signal_bias": "bearish",
-      "reference_level": 2948.0,
+      "reference_level": 864.7,
       "levels": {
-        "failed_breakout": 2948.0
+        "failed_breakout": 864.7
       },
-      "relative_volume": 0.87,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 4.55,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "GRASIM",
-      "company_name": "GRASIM INDUSTRIES LTD",
-      "yahoo_symbol": "GRASIM.NS",
+      "symbol": "GMRAIRPORT",
+      "company_name": "GMR AIRPORTS LIMITED",
+      "yahoo_symbol": "GMRAIRPORT.NS",
       "timeframe": "15m",
       "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 3012.4,
-      "daily_change_pct": -0.84,
+      "latest_price": 100.08,
+      "daily_change_pct": -0.36,
       "signal_bias": "bearish",
-      "reference_level": 3018.4,
+      "reference_level": 100.17,
       "levels": {
-        "support_breakdown": 3018.4
+        "support_breakdown": 100.17
       },
-      "relative_volume": 1.22,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.74,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "GRASIM",
-      "company_name": "GRASIM INDUSTRIES LTD",
-      "yahoo_symbol": "GRASIM.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 3016.0,
-      "daily_change_pct": -0.72,
-      "signal_bias": "bearish",
-      "reference_level": 3016.2,
-      "levels": {
-        "failed_breakout": 3016.2
-      },
-      "relative_volume": 1.19,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "HDFCBANK",
       "company_name": "HDFC BANK LTD",
       "yahoo_symbol": "HDFCBANK.NS",
-      "timeframe": "5m",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 865.25,
-      "daily_change_pct": 0.38,
+      "latest_price": 866.05,
+      "daily_change_pct": 0.47,
       "signal_bias": "bearish",
-      "reference_level": 866.35,
+      "reference_level": 867.55,
       "levels": {
-        "failed_breakout": 866.35
+        "failed_breakout": 867.55
       },
-      "relative_volume": 2.31,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 0.89,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "HDFCLIFE",
-      "company_name": "HDFC LIFE INS CO LTD",
-      "yahoo_symbol": "HDFCLIFE.NS",
+      "symbol": "HINDPETRO",
+      "company_name": "HINDUSTAN PETROLEUM CORP",
+      "yahoo_symbol": "HINDPETRO.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 571.4,
-      "daily_change_pct": -0.54,
+      "latest_price": 380.3,
+      "daily_change_pct": 1.35,
       "signal_bias": "bearish",
-      "reference_level": 572.6,
+      "reference_level": 380.95,
       "levels": {
-        "support_breakdown": 572.6
+        "failed_breakout": 380.95
       },
-      "relative_volume": 0.32,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.18,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "ICICIGI",
-      "company_name": "ICICI LOMBARD GIC LIMITED",
-      "yahoo_symbol": "ICICIGI.NS",
+      "symbol": "HYUNDAI",
+      "company_name": "HYUNDAI MOTOR INDIA LTD",
+      "yahoo_symbol": "HYUNDAI.NS",
       "timeframe": "15m",
       "setups": [
-        "vwap_rejection"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 1690.9,
-      "daily_change_pct": -0.54,
+      "latest_price": 1930.3,
+      "daily_change_pct": -1.82,
       "signal_bias": "bearish",
-      "reference_level": 1695.57,
+      "reference_level": 1934.0,
       "levels": {
-        "vwap": 1695.57
+        "failed_breakout": 1934.0
       },
-      "relative_volume": 2.49,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ICICILIFE",
-      "company_name": "ICICI LIFE INSURANCE LTD",
-      "yahoo_symbol": "ICICILIFE.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 470.6,
-      "daily_change_pct": -1.55,
-      "signal_bias": "bearish",
-      "reference_level": 471.05,
-      "levels": {
-        "support_breakdown": 471.05
-      },
-      "relative_volume": 0.42,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.04,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "INDHOTEL",
       "company_name": "THE INDIAN HOTELS CO. LTD",
       "yahoo_symbol": "INDHOTEL.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 899.45,
-      "daily_change_pct": -0.27,
-      "signal_bias": "bearish",
-      "reference_level": 899.5,
-      "levels": {
-        "failed_breakout": 899.5
-      },
-      "relative_volume": 0.6,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "INFY",
-      "company_name": "INFOSYS LIMITED",
-      "yahoo_symbol": "INFY.NS",
       "timeframe": "15m",
       "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 1159.0,
-      "daily_change_pct": 0.63,
+      "latest_price": 900.1,
+      "daily_change_pct": -0.2,
       "signal_bias": "bearish",
-      "reference_level": 1161.1,
+      "reference_level": 900.45,
       "levels": {
-        "support_breakdown": 1161.1
+        "support_breakdown": 900.45
       },
-      "relative_volume": 0.63,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.97,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "INFY",
-      "company_name": "INFOSYS LIMITED",
-      "yahoo_symbol": "INFY.NS",
-      "timeframe": "5m",
+      "symbol": "INDIANB",
+      "company_name": "INDIAN BANK",
+      "yahoo_symbol": "INDIANB.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 1161.2,
-      "daily_change_pct": 0.82,
+      "latest_price": 915.55,
+      "daily_change_pct": 0.95,
       "signal_bias": "bearish",
-      "reference_level": 1161.8,
+      "reference_level": 916.5,
       "levels": {
-        "failed_breakout": 1161.8
+        "failed_breakout": 916.5
       },
-      "relative_volume": 1.03,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.01,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "INOXWIND",
+      "company_name": "INOX WIND LIMITED",
+      "yahoo_symbol": "INOXWIND.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 51.98,
+      "daily_change_pct": -1.37,
+      "signal_bias": "bearish",
+      "reference_level": 51.99,
+      "levels": {
+        "failed_breakout": 51.99
+      },
+      "relative_volume": 4.85,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "IOC",
       "company_name": "INDIAN OIL CORP LTD",
       "yahoo_symbol": "IOC.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 142.87,
-      "daily_change_pct": 0.97,
-      "signal_bias": "bearish",
-      "reference_level": 142.94,
-      "levels": {
-        "support_breakdown": 142.94
-      },
-      "relative_volume": 0.34,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ITC",
-      "company_name": "ITC LTD",
-      "yahoo_symbol": "ITC.NS",
-      "timeframe": "5m",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 302.65,
-      "daily_change_pct": 1.17,
+      "latest_price": 144.32,
+      "daily_change_pct": 1.99,
       "signal_bias": "bearish",
-      "reference_level": 302.7,
+      "reference_level": 144.35,
       "levels": {
-        "failed_breakout": 302.7
+        "failed_breakout": 144.35
       },
-      "relative_volume": 2.1,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "JIOFIN",
-      "company_name": "JIO FIN SERVICES LTD",
-      "yahoo_symbol": "JIOFIN.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 215.33,
-      "daily_change_pct": -1.38,
-      "signal_bias": "bearish",
-      "reference_level": 215.5,
-      "levels": {
-        "support_breakdown": 215.5
-      },
-      "relative_volume": 0.66,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "JSWENERGY",
-      "company_name": "JSW ENERGY LIMITED",
-      "yahoo_symbol": "JSWENERGY.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 483.75,
-      "daily_change_pct": -2.9,
-      "signal_bias": "bearish",
-      "reference_level": 484.6,
-      "levels": {
-        "support_breakdown": 484.6
-      },
-      "relative_volume": 2.05,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "JSWSTEEL",
-      "company_name": "JSW STEEL LIMITED",
-      "yahoo_symbol": "JSWSTEEL.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 1296.3,
-      "daily_change_pct": -1.27,
-      "signal_bias": "bearish",
-      "reference_level": 1296.9,
-      "levels": {
-        "failed_breakout": 1296.9
-      },
-      "relative_volume": 0.97,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "JUBLFOOD",
-      "company_name": "JUBILANT FOODWORKS LTD",
-      "yahoo_symbol": "JUBLFOOD.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 410.4,
-      "daily_change_pct": -1.85,
-      "signal_bias": "bearish",
-      "reference_level": 411.95,
-      "levels": {
-        "support_breakdown": 411.95
-      },
-      "relative_volume": 4.76,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.5,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "KALYANKJIL",
@@ -1242,259 +954,159 @@
       "yahoo_symbol": "KALYANKJIL.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 672.1,
-      "daily_change_pct": -2.54,
-      "signal_bias": "bearish",
-      "reference_level": 673.45,
-      "levels": {
-        "support_breakdown": 673.45
-      },
-      "relative_volume": 1.01,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KAYNES",
-      "company_name": "KAYNES TECHNOLOGY IND LTD",
-      "yahoo_symbol": "KAYNES.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 2765.0,
-      "daily_change_pct": -5.95,
-      "signal_bias": "bearish",
-      "reference_level": 2765.2,
-      "levels": {
-        "support_breakdown": 2765.2
-      },
-      "relative_volume": 0.82,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KAYNES",
-      "company_name": "KAYNES TECHNOLOGY IND LTD",
-      "yahoo_symbol": "KAYNES.NS",
-      "timeframe": "5m",
-      "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 2766.8,
-      "daily_change_pct": -5.89,
+      "latest_price": 676.9,
+      "daily_change_pct": -1.84,
       "signal_bias": "bearish",
-      "reference_level": 2766.9,
+      "reference_level": 677.7,
       "levels": {
-        "failed_breakout": 2766.9
+        "failed_breakout": 677.7
       },
-      "relative_volume": 1.14,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KEI",
-      "company_name": "KEI INDUSTRIES LTD.",
-      "yahoo_symbol": "KEI.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 3674.7,
-      "daily_change_pct": -1.52,
-      "signal_bias": "bearish",
-      "reference_level": 3683.5,
-      "levels": {
-        "failed_breakout": 3683.5
-      },
-      "relative_volume": 0.64,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "KOTAKBANK",
-      "company_name": "KOTAK MAHINDRA BANK LTD",
-      "yahoo_symbol": "KOTAKBANK.NS",
-      "timeframe": "5m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 529.45,
-      "daily_change_pct": 2.34,
-      "signal_bias": "bearish",
-      "reference_level": 529.45,
-      "levels": {
-        "vwap": 529.45
-      },
-      "relative_volume": 0.82,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "LAURUSLABS",
-      "company_name": "LAURUS LABS LIMITED",
-      "yahoo_symbol": "LAURUSLABS.NS",
-      "timeframe": "15m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 2560.1,
-      "daily_change_pct": 0.62,
-      "signal_bias": "bearish",
-      "reference_level": 2560.67,
-      "levels": {
-        "vwap": 2560.67
-      },
-      "relative_volume": 0.38,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "LICHSGFIN",
-      "company_name": "LIC HOUSING FINANCE LTD",
-      "yahoo_symbol": "LICHSGFIN.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 601.75,
-      "daily_change_pct": 1.65,
-      "signal_bias": "bearish",
-      "reference_level": 603.0,
-      "levels": {
-        "support_breakdown": 603.0
-      },
-      "relative_volume": 0.24,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "LICHSGFIN",
-      "company_name": "LIC HOUSING FINANCE LTD",
-      "yahoo_symbol": "LICHSGFIN.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 602.6,
-      "daily_change_pct": 1.79,
-      "signal_bias": "bearish",
-      "reference_level": 602.95,
-      "levels": {
-        "failed_breakout": 602.95
-      },
-      "relative_volume": 0.5,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "LT",
-      "company_name": "LARSEN & TOUBRO LTD.",
-      "yahoo_symbol": "LT.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 4132.0,
-      "daily_change_pct": 0.05,
-      "signal_bias": "bearish",
-      "reference_level": 4134.3,
-      "levels": {
-        "failed_breakout": 4134.3
-      },
-      "relative_volume": 1.17,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.59,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "LTF",
-      "company_name": "L&T FINANCE LIMITED",
-      "yahoo_symbol": "LTF.NS",
+      "symbol": "KAYNES",
+      "company_name": "KAYNES TECHNOLOGY IND LTD",
+      "yahoo_symbol": "KAYNES.NS",
       "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 261.0,
-      "daily_change_pct": -2.19,
-      "signal_bias": "bearish",
-      "reference_level": 262.0,
-      "levels": {
-        "support_breakdown": 262.0
-      },
-      "relative_volume": 1.35,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "company_name": "MUTHOOT FINANCE LIMITED",
-      "yahoo_symbol": "MUTHOOTFIN.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 2487.5,
-      "daily_change_pct": -1.33,
-      "signal_bias": "bearish",
-      "reference_level": 2489.0,
-      "levels": {
-        "support_breakdown": 2489.0
-      },
-      "relative_volume": 0.62,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "NBCC",
-      "company_name": "NBCC (INDIA) LIMITED",
-      "yahoo_symbol": "NBCC.NS",
-      "timeframe": "5m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 73.23,
-      "daily_change_pct": -1.36,
+      "latest_price": 2746.9,
+      "daily_change_pct": -6.57,
       "signal_bias": "bearish",
-      "reference_level": 73.25,
+      "reference_level": 2760.9,
       "levels": {
-        "failed_breakout": 73.25
+        "failed_breakout": 2760.9
       },
-      "relative_volume": 0.34,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.42,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "NESTLEIND",
-      "company_name": "NESTLE INDIA LIMITED",
-      "yahoo_symbol": "NESTLEIND.NS",
+      "symbol": "KPITTECH",
+      "company_name": "KPIT TECHNOLOGIES LIMITED",
+      "yahoo_symbol": "KPITTECH.NS",
       "timeframe": "15m",
       "setups": [
-        "vwap_rejection"
+        "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 1301.4,
-      "daily_change_pct": 0.87,
+      "latest_price": 510.0,
+      "daily_change_pct": 0.1,
       "signal_bias": "bearish",
-      "reference_level": 1301.85,
+      "reference_level": 510.15,
       "levels": {
-        "vwap": 1301.85
+        "support_breakdown": 510.15
       },
-      "relative_volume": 1.32,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.62,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "company_name": "LIC HOUSING FINANCE LTD",
+      "yahoo_symbol": "LICHSGFIN.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 602.0,
+      "daily_change_pct": 1.69,
+      "signal_bias": "bearish",
+      "reference_level": 602.75,
+      "levels": {
+        "support_breakdown": 602.75
+      },
+      "relative_volume": 1.74,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "LODHA",
+      "company_name": "LODHA DEVELOPERS LIMITED",
+      "yahoo_symbol": "LODHA.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1238.0,
+      "daily_change_pct": 0.2,
+      "signal_bias": "bearish",
+      "reference_level": 1239.7,
+      "levels": {
+        "failed_breakout": 1239.7
+      },
+      "relative_volume": 1.58,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MOTHERSON",
+      "company_name": "SAMVRDHNA MTHRSN INTL LTD",
+      "yahoo_symbol": "MOTHERSON.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 163.33,
+      "daily_change_pct": -2.2,
+      "signal_bias": "bearish",
+      "reference_level": 164.07,
+      "levels": {
+        "support_breakdown": 164.07
+      },
+      "relative_volume": 1.8,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "company_name": "MOTILAL OSWAL FIN LTD",
+      "yahoo_symbol": "MOTILALOFS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1242.2,
+      "daily_change_pct": -0.22,
+      "signal_bias": "bearish",
+      "reference_level": 1244.0,
+      "levels": {
+        "support_breakdown": 1244.0
+      },
+      "relative_volume": 3.58,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "MPHASIS",
+      "company_name": "MPHASIS LIMITED",
+      "yahoo_symbol": "MPHASIS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 2365.7,
+      "daily_change_pct": -0.22,
+      "signal_bias": "bearish",
+      "reference_level": 2369.0,
+      "levels": {
+        "failed_breakout": 2369.0
+      },
+      "relative_volume": 3.17,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "NMDC",
@@ -1502,139 +1114,79 @@
       "yahoo_symbol": "NMDC.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 66.79,
-      "daily_change_pct": -1.21,
+      "latest_price": 67.18,
+      "daily_change_pct": -0.64,
       "signal_bias": "bearish",
-      "reference_level": 66.87,
+      "reference_level": 67.21,
       "levels": {
-        "support_breakdown": 66.87
+        "failed_breakout": 67.21
       },
-      "relative_volume": 1.18,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.06,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "OBEROIRLTY",
-      "company_name": "OBEROI REALTY LIMITED",
-      "yahoo_symbol": "OBEROIRLTY.NS",
-      "timeframe": "5m",
+      "symbol": "PAYTM",
+      "company_name": "ONE 97 COMMUNICATIONS LTD",
+      "yahoo_symbol": "PAYTM.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 1913.7,
-      "daily_change_pct": -0.33,
+      "latest_price": 1742.0,
+      "daily_change_pct": -1.14,
       "signal_bias": "bearish",
-      "reference_level": 1914.3,
+      "reference_level": 1748.8,
       "levels": {
-        "failed_breakout": 1914.3
+        "failed_breakout": 1748.8
       },
-      "relative_volume": 0.53,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 1.63,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "OFSS",
-      "company_name": "ORACLE FIN SERV SOFT LTD.",
-      "yahoo_symbol": "OFSS.NS",
+      "symbol": "PETRONET",
+      "company_name": "PETRONET LNG LIMITED",
+      "yahoo_symbol": "PETRONET.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
+        "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 9410.0,
-      "daily_change_pct": -1.21,
+      "latest_price": 342.2,
+      "daily_change_pct": 2.76,
       "signal_bias": "bearish",
-      "reference_level": 9421.0,
+      "reference_level": 342.45,
       "levels": {
-        "support_breakdown": 9421.0
-      },
-      "relative_volume": 0.77,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "OIL",
-      "company_name": "OIL INDIA LTD",
-      "yahoo_symbol": "OIL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 429.65,
-      "daily_change_pct": -1.88,
-      "signal_bias": "bearish",
-      "reference_level": 429.7,
-      "levels": {
-        "support_breakdown": 429.7
-      },
-      "relative_volume": 0.38,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "OIL",
-      "company_name": "OIL INDIA LTD",
-      "yahoo_symbol": "OIL.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 429.3,
-      "daily_change_pct": -1.96,
-      "signal_bias": "bearish",
-      "reference_level": 429.6,
-      "levels": {
-        "support_breakdown": 429.6
-      },
-      "relative_volume": 2.09,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ONGC",
-      "company_name": "OIL AND NATURAL GAS CORP.",
-      "yahoo_symbol": "ONGC.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 221.15,
-      "daily_change_pct": -0.9,
-      "signal_bias": "bearish",
-      "reference_level": 221.3,
-      "levels": {
-        "support_breakdown": 221.3
-      },
-      "relative_volume": 0.62,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ONGC",
-      "company_name": "OIL AND NATURAL GAS CORP.",
-      "yahoo_symbol": "ONGC.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 220.96,
-      "daily_change_pct": -0.98,
-      "signal_bias": "bearish",
-      "reference_level": 221.13,
-      "levels": {
-        "support_breakdown": 221.13
+        "failed_breakout": 342.45
       },
       "relative_volume": 2.02,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown. Score is 25 points per confirmed pattern."
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PFC",
+      "company_name": "POWER FIN CORP LTD.",
+      "yahoo_symbol": "PFC.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 322.8,
+      "daily_change_pct": 0.17,
+      "signal_bias": "bearish",
+      "reference_level": 323.2,
+      "levels": {
+        "failed_breakout": 323.2
+      },
+      "relative_volume": 4.28,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "PIDILITIND",
@@ -1642,179 +1194,99 @@
       "yahoo_symbol": "PIDILITIND.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 1564.9,
-      "daily_change_pct": -1.65,
-      "signal_bias": "bearish",
-      "reference_level": 1569.3,
-      "levels": {
-        "support_breakdown": 1569.3
-      },
-      "relative_volume": 2.46,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "POLICYBZR",
-      "company_name": "PB FINTECH LIMITED",
-      "yahoo_symbol": "POLICYBZR.NS",
-      "timeframe": "5m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 1187.6,
-      "daily_change_pct": -1.44,
-      "signal_bias": "bearish",
-      "reference_level": 1190.37,
-      "levels": {
-        "vwap": 1190.37
-      },
-      "relative_volume": 1.39,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "POLYCAB",
-      "company_name": "POLYCAB INDIA LIMITED",
-      "yahoo_symbol": "POLYCAB.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 7353.0,
-      "daily_change_pct": -2.13,
-      "signal_bias": "bearish",
-      "reference_level": 7355.0,
-      "levels": {
-        "support_breakdown": 7355.0
-      },
-      "relative_volume": 0.86,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "POWERGRID",
-      "company_name": "POWER GRID CORP. LTD.",
-      "yahoo_symbol": "POWERGRID.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 263.1,
-      "daily_change_pct": -0.72,
-      "signal_bias": "bearish",
-      "reference_level": 263.2,
-      "levels": {
-        "support_breakdown": 263.2
-      },
-      "relative_volume": 0.25,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "PREMIERENE",
-      "company_name": "PREMIER ENERGIES LIMITED",
-      "yahoo_symbol": "PREMIERENE.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 814.4,
-      "daily_change_pct": -1.18,
-      "signal_bias": "bearish",
-      "reference_level": 816.2,
-      "levels": {
-        "support_breakdown": 816.2
-      },
-      "relative_volume": 0.5,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "RADICO",
-      "company_name": "RADICO KHAITAN LTD",
-      "yahoo_symbol": "RADICO.NS",
-      "timeframe": "15m",
-      "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 4614.1,
-      "daily_change_pct": 0.63,
+      "latest_price": 1561.0,
+      "daily_change_pct": -1.9,
       "signal_bias": "bearish",
-      "reference_level": 4614.6,
+      "reference_level": 1563.8,
       "levels": {
-        "failed_breakout": 4614.6
+        "failed_breakout": 1563.8
       },
-      "relative_volume": 0.49,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.59,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "RECLTD",
-      "company_name": "REC LIMITED",
-      "yahoo_symbol": "RECLTD.NS",
+      "symbol": "PNB",
+      "company_name": "PUNJAB NATIONAL BANK",
+      "yahoo_symbol": "PNB.NS",
       "timeframe": "15m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 293.3,
-      "daily_change_pct": -0.66,
-      "signal_bias": "bearish",
-      "reference_level": 293.5,
-      "levels": {
-        "vwap": 293.5
-      },
-      "relative_volume": 0.31,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "RELIANCE",
-      "company_name": "RELIANCE INDUSTRIES LTD",
-      "yahoo_symbol": "RELIANCE.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 1335.3,
-      "daily_change_pct": -0.03,
-      "signal_bias": "bearish",
-      "reference_level": 1337.5,
-      "levels": {
-        "support_breakdown": 1337.5
-      },
-      "relative_volume": 2.83,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "SBICARD",
-      "company_name": "SBI CARDS & PAY SER LTD",
-      "yahoo_symbol": "SBICARD.NS",
-      "timeframe": "5m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 555.8,
-      "daily_change_pct": -0.98,
+      "latest_price": 149.43,
+      "daily_change_pct": 2.97,
       "signal_bias": "bearish",
-      "reference_level": 555.85,
+      "reference_level": 149.96,
       "levels": {
-        "failed_breakout": 555.85
+        "failed_breakout": 149.96
       },
-      "relative_volume": 0.24,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 1.46,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "PRESTIGE",
+      "company_name": "PRESTIGE ESTATE LTD",
+      "yahoo_symbol": "PRESTIGE.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1810.0,
+      "daily_change_pct": 1.97,
+      "signal_bias": "bearish",
+      "reference_level": 1811.0,
+      "levels": {
+        "failed_breakout": 1811.0
+      },
+      "relative_volume": 2.03,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "RVNL",
+      "company_name": "RAIL VIKAS NIGAM LIMITED",
+      "yahoo_symbol": "RVNL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 185.9,
+      "daily_change_pct": -0.32,
+      "signal_bias": "bearish",
+      "reference_level": 186.49,
+      "levels": {
+        "failed_breakout": 186.49
+      },
+      "relative_volume": 3.71,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SAIL",
+      "company_name": "STEEL AUTHORITY OF INDIA",
+      "yahoo_symbol": "SAIL.NS",
+      "timeframe": "15m",
+      "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 158.9,
+      "daily_change_pct": -0.69,
+      "signal_bias": "bearish",
+      "reference_level": 159.06,
+      "levels": {
+        "failed_breakout": 159.06
+      },
+      "relative_volume": 3.4,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "SBILIFE",
@@ -1822,259 +1294,139 @@
       "yahoo_symbol": "SBILIFE.NS",
       "timeframe": "15m",
       "setups": [
+        "failed_breakout"
+      ],
+      "score": 25,
+      "latest_price": 1840.9,
+      "daily_change_pct": 0.28,
+      "signal_bias": "bearish",
+      "reference_level": 1841.4,
+      "levels": {
+        "failed_breakout": 1841.4
+      },
+      "relative_volume": 10.73,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "SWIGGY",
+      "company_name": "SWIGGY LIMITED",
+      "yahoo_symbol": "SWIGGY.NS",
+      "timeframe": "15m",
+      "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 1826.0,
-      "daily_change_pct": -0.53,
+      "latest_price": 177.69,
+      "daily_change_pct": -2.24,
       "signal_bias": "bearish",
-      "reference_level": 1829.3,
+      "reference_level": 177.85,
       "levels": {
-        "support_breakdown": 1829.3
+        "support_breakdown": 177.85
       },
-      "relative_volume": 1.06,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 1.21,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "SBIN",
-      "company_name": "STATE BANK OF INDIA",
-      "yahoo_symbol": "SBIN.NS",
-      "timeframe": "5m",
+      "symbol": "SYRMA",
+      "company_name": "SYRMA SGS TECHNOLOGY LTD",
+      "yahoo_symbol": "SYRMA.NS",
+      "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 1128.7,
-      "daily_change_pct": 1.17,
+      "latest_price": 1608.3,
+      "daily_change_pct": 0.33,
       "signal_bias": "bearish",
-      "reference_level": 1129.0,
+      "reference_level": 1610.6,
       "levels": {
-        "failed_breakout": 1129.0
+        "failed_breakout": 1610.6
       },
-      "relative_volume": 1.27,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 2.16,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "SHRIRAMFIN",
-      "company_name": "SHRIRAM FINANCE LIMITED",
-      "yahoo_symbol": "SHRIRAMFIN.NS",
+      "symbol": "TATACONSUM",
+      "company_name": "TATA CONSUMER PRODUCT LTD",
+      "yahoo_symbol": "TATACONSUM.NS",
       "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 900.9,
-      "daily_change_pct": -1.69,
-      "signal_bias": "bearish",
-      "reference_level": 901.35,
-      "levels": {
-        "support_breakdown": 901.35
-      },
-      "relative_volume": 0.47,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "SIEMENS",
-      "company_name": "SIEMENS LTD",
-      "yahoo_symbol": "SIEMENS.NS",
-      "timeframe": "5m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 3681.5,
-      "daily_change_pct": -2.22,
+      "latest_price": 1120.0,
+      "daily_change_pct": -0.19,
       "signal_bias": "bearish",
-      "reference_level": 3682.4,
+      "reference_level": 1121.4,
       "levels": {
-        "failed_breakout": 3682.4
+        "failed_breakout": 1121.4
       },
-      "relative_volume": 0.39,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.98,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "SRF",
-      "company_name": "SRF LTD",
-      "yahoo_symbol": "SRF.NS",
+      "symbol": "TATASTEEL",
+      "company_name": "TATA STEEL LIMITED",
+      "yahoo_symbol": "TATASTEEL.NS",
       "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 2599.4,
-      "daily_change_pct": -1.09,
-      "signal_bias": "bearish",
-      "reference_level": 2602.3,
-      "levels": {
-        "support_breakdown": 2602.3
-      },
-      "relative_volume": 1.29,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TATAPOWER",
-      "company_name": "TATA POWER CO LTD",
-      "yahoo_symbol": "TATAPOWER.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 322.7,
-      "daily_change_pct": -1.31,
-      "signal_bias": "bearish",
-      "reference_level": 322.75,
-      "levels": {
-        "support_breakdown": 322.75
-      },
-      "relative_volume": 0.4,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TATAPOWER",
-      "company_name": "TATA POWER CO LTD",
-      "yahoo_symbol": "TATAPOWER.NS",
-      "timeframe": "5m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 323.1,
-      "daily_change_pct": -1.19,
+      "latest_price": 161.55,
+      "daily_change_pct": 0.34,
       "signal_bias": "bearish",
-      "reference_level": 323.2,
+      "reference_level": 161.59,
       "levels": {
-        "failed_breakout": 323.2
+        "failed_breakout": 161.59
       },
-      "relative_volume": 0.08,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
+      "relative_volume": 3.11,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "TCS",
-      "company_name": "TATA CONSULTANCY SERV LT",
-      "yahoo_symbol": "TCS.NS",
+      "symbol": "TRENT",
+      "company_name": "TRENT LTD",
+      "yahoo_symbol": "TRENT.NS",
+      "timeframe": "15m",
+      "setups": [
+        "vwap_rejection"
+      ],
+      "score": 25,
+      "latest_price": 3350.0,
+      "daily_change_pct": -2.76,
+      "signal_bias": "bearish",
+      "reference_level": 3355.59,
+      "levels": {
+        "vwap": 3355.59
+      },
+      "relative_volume": 2.0,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "company_name": "TVS MOTOR COMPANY  LTD",
+      "yahoo_symbol": "TVSMOTOR.NS",
       "timeframe": "15m",
       "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 2537.3,
-      "daily_change_pct": 1.49,
+      "latest_price": 4368.0,
+      "daily_change_pct": -0.25,
       "signal_bias": "bearish",
-      "reference_level": 2538.0,
+      "reference_level": 4369.9,
       "levels": {
-        "support_breakdown": 2538.0
+        "support_breakdown": 4369.9
       },
-      "relative_volume": 0.22,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 5.87,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TCS",
-      "company_name": "TATA CONSULTANCY SERV LT",
-      "yahoo_symbol": "TCS.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 2545.5,
-      "daily_change_pct": 1.82,
-      "signal_bias": "bearish",
-      "reference_level": 2546.0,
-      "levels": {
-        "failed_breakout": 2546.0
-      },
-      "relative_volume": 1.04,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TECHM",
-      "company_name": "TECH MAHINDRA LIMITED",
-      "yahoo_symbol": "TECHM.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 915.65,
-      "daily_change_pct": 2.17,
-      "signal_bias": "bearish",
-      "reference_level": 916.3,
-      "levels": {
-        "support_breakdown": 916.3
-      },
-      "relative_volume": 0.48,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TECHM",
-      "company_name": "TECH MAHINDRA LIMITED",
-      "yahoo_symbol": "TECHM.NS",
-      "timeframe": "5m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 913.2,
-      "daily_change_pct": 1.9,
-      "signal_bias": "bearish",
-      "reference_level": 914.3,
-      "levels": {
-        "support_breakdown": 914.3
-      },
-      "relative_volume": 0.7,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TIINDIA",
-      "company_name": "TUBE INVEST OF INDIA LTD",
-      "yahoo_symbol": "TIINDIA.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 2230.0,
-      "daily_change_pct": -1.76,
-      "signal_bias": "bearish",
-      "reference_level": 2233.5,
-      "levels": {
-        "support_breakdown": 2233.5
-      },
-      "relative_volume": 1.68,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "TORNTPHARM",
-      "company_name": "TORRENT PHARMACEUTICALS L",
-      "yahoo_symbol": "TORNTPHARM.NS",
-      "timeframe": "5m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 5002.0,
-      "daily_change_pct": -1.54,
-      "signal_bias": "bearish",
-      "reference_level": 5003.0,
-      "levels": {
-        "failed_breakout": 5003.0
-      },
-      "relative_volume": 0.91,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: failed_breakout. Score is 25 points per confirmed pattern."
     },
     {
       "symbol": "UJJIVANSFB",
@@ -2082,187 +1434,87 @@
       "yahoo_symbol": "UJJIVANSFB.NS",
       "timeframe": "15m",
       "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 53.78,
-      "daily_change_pct": -1.54,
-      "signal_bias": "bearish",
-      "reference_level": 53.8,
-      "levels": {
-        "support_breakdown": 53.8
-      },
-      "relative_volume": 0.27,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "ULTRACEMCO",
-      "company_name": "ULTRATECH CEMENT LIMITED",
-      "yahoo_symbol": "ULTRACEMCO.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 11957.0,
-      "daily_change_pct": -2.18,
-      "signal_bias": "bearish",
-      "reference_level": 12000.0,
-      "levels": {
-        "support_breakdown": 12000.0
-      },
-      "relative_volume": 1.23,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "UNIONBANK",
-      "company_name": "UNION BANK OF INDIA",
-      "yahoo_symbol": "UNIONBANK.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 207.87,
-      "daily_change_pct": 0.2,
-      "signal_bias": "bearish",
-      "reference_level": 207.89,
-      "levels": {
-        "support_breakdown": 207.89
-      },
-      "relative_volume": 1.12,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "UNITDSPR",
-      "company_name": "UNITED SPIRITS LIMITED",
-      "yahoo_symbol": "UNITDSPR.NS",
-      "timeframe": "15m",
-      "setups": [
-        "failed_breakout"
-      ],
-      "score": 25,
-      "latest_price": 1474.1,
-      "daily_change_pct": 1.31,
-      "signal_bias": "bearish",
-      "reference_level": 1474.5,
-      "levels": {
-        "failed_breakout": 1474.5
-      },
-      "relative_volume": 1.82,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "UPL",
-      "company_name": "UPL LIMITED",
-      "yahoo_symbol": "UPL.NS",
-      "timeframe": "15m",
-      "setups": [
-        "support_breakdown"
-      ],
-      "score": 25,
-      "latest_price": 561.4,
-      "daily_change_pct": -0.98,
-      "signal_bias": "bearish",
-      "reference_level": 561.9,
-      "levels": {
-        "support_breakdown": 561.9
-      },
-      "relative_volume": 0.65,
-      "bar_closed_at": "2026-12-04 12:30",
-      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "VOLTAS",
-      "company_name": "VOLTAS LTD",
-      "yahoo_symbol": "VOLTAS.NS",
-      "timeframe": "15m",
-      "setups": [
         "vwap_rejection"
       ],
       "score": 25,
-      "latest_price": 1203.9,
-      "daily_change_pct": -0.74,
+      "latest_price": 54.06,
+      "daily_change_pct": -1.03,
       "signal_bias": "bearish",
-      "reference_level": 1205.82,
+      "reference_level": 54.08,
       "levels": {
-        "vwap": 1205.82
+        "vwap": 54.08
       },
-      "relative_volume": 1.11,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 6.82,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: vwap_rejection. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "VOLTAS",
-      "company_name": "VOLTAS LTD",
-      "yahoo_symbol": "VOLTAS.NS",
-      "timeframe": "5m",
-      "setups": [
-        "vwap_rejection"
-      ],
-      "score": 25,
-      "latest_price": 1203.9,
-      "daily_change_pct": -0.74,
-      "signal_bias": "bearish",
-      "reference_level": 1205.19,
-      "levels": {
-        "vwap": 1205.19
-      },
-      "relative_volume": 0.64,
-      "bar_closed_at": "2026-12-04 12:40",
-      "signal_explanation": "Completed 5m candle: vwap_rejection. Score is 25 points per confirmed pattern."
-    },
-    {
-      "symbol": "WAAREEENER",
-      "company_name": "WAAREE ENERGIES LIMITED",
-      "yahoo_symbol": "WAAREEENER.NS",
+      "symbol": "UNOMINDA",
+      "company_name": "UNO MINDA LIMITED",
+      "yahoo_symbol": "UNOMINDA.NS",
       "timeframe": "15m",
       "setups": [
         "support_breakdown"
       ],
       "score": 25,
-      "latest_price": 2327.0,
-      "daily_change_pct": -1.26,
+      "latest_price": 1410.0,
+      "daily_change_pct": -1.4,
       "signal_bias": "bearish",
-      "reference_level": 2328.2,
+      "reference_level": 1413.0,
       "levels": {
-        "support_breakdown": 2328.2
+        "support_breakdown": 1413.0
       },
-      "relative_volume": 0.56,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 2.27,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     },
     {
-      "symbol": "YESBANK",
-      "company_name": "YES BANK LIMITED",
-      "yahoo_symbol": "YESBANK.NS",
+      "symbol": "VEDL",
+      "company_name": "VEDANTA LIMITED",
+      "yahoo_symbol": "VEDL.NS",
       "timeframe": "15m",
       "setups": [
         "failed_breakout"
       ],
       "score": 25,
-      "latest_price": 17.25,
-      "daily_change_pct": -0.75,
+      "latest_price": 238.5,
+      "daily_change_pct": -0.31,
       "signal_bias": "bearish",
-      "reference_level": 17.29,
+      "reference_level": 238.89,
       "levels": {
-        "failed_breakout": 17.29
+        "failed_breakout": 238.89
       },
-      "relative_volume": 0.22,
-      "bar_closed_at": "2026-12-04 12:30",
+      "relative_volume": 3.56,
+      "bar_closed_at": "2026-12-04 15:15",
       "signal_explanation": "Completed 15m candle: failed_breakout. Score is 25 points per confirmed pattern."
+    },
+    {
+      "symbol": "VOLTAS",
+      "company_name": "VOLTAS LTD",
+      "yahoo_symbol": "VOLTAS.NS",
+      "timeframe": "15m",
+      "setups": [
+        "support_breakdown"
+      ],
+      "score": 25,
+      "latest_price": 1202.9,
+      "daily_change_pct": -0.82,
+      "signal_bias": "bearish",
+      "reference_level": 1203.0,
+      "levels": {
+        "support_breakdown": 1203.0
+      },
+      "relative_volume": 3.61,
+      "bar_closed_at": "2026-12-04 15:15",
+      "signal_explanation": "Completed 15m candle: support_breakdown. Score is 25 points per confirmed pattern."
     }
   ],
   "counts": {
     "requested": 218,
     "scanned": 218,
     "failed": 0,
-    "5m": 34,
-    "15m": 76,
+    "5m": 0,
+    "15m": 73,
     "signal_session_date": "2026-12-04"
   },
   "default_output": "/home/runner/work/StockMonitor/StockMonitor/day-trader-skill/trader/dayshorts.json"
