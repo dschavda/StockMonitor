@@ -111,6 +111,16 @@ class SwingScanner(unittest.TestCase):
             self.bars[-1]["close"] / self.bars[-2]["close"] - 1
         ) * 100)
 
+    def test_stale_daily_setups_are_not_published_as_current_hits(self):
+        hits = [
+            {"symbol": "OLD", "close_date": "2026-12-02"},
+            {"symbol": "CURRENT", "close_date": "2026-12-03"},
+        ]
+
+        fresh = scan._fresh_daily_hits(hits, datetime.date(2026, 12, 3))
+
+        self.assertEqual([hit["symbol"] for hit in fresh], ["CURRENT"])
+
     def test_scan_as_of_uses_latest_available_date_not_most_common_date(self):
         latest_date = datetime.date.fromisoformat(self.bars[-1]["date"])
         next_date = latest_date + datetime.timedelta(days=1)

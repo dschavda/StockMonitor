@@ -573,6 +573,13 @@ def _quote_change_pct(history, bars, now_utc):
     return 100.0 * (price / previous_close - 1)
 
 
+def _fresh_daily_hits(hits, expected_close_date):
+    return [
+        hit for hit in hits
+        if datetime.date.fromisoformat(hit["close_date"]) >= expected_close_date
+    ]
+
+
 def scan_daily(data, symbols, now_utc, min_price=0, min_volume=0, benchmark_data=None):
     """Analyze daily data, derive complete weekly bars and compare with NIFTY 50."""
     hits, dates = [], {}
@@ -1008,18 +1015,24 @@ def cmd_daily(a):
         expected_close_date = latest_completed_session(now, MARKET_HOLIDAYS)
     except MarketDataError as exc:
         raise ScanError(str(exc))
+    all_hits = hits
+    hits = _fresh_daily_hits(all_hits, expected_close_date)
+    stale_hit_count = len(all_hits) - len(hits)
     data_status = "missing" if last_date is None else (
-        "delayed" if last_date < expected_close_date else "current"
+        "delayed" if last_date < expected_close_date or stale_hit_count else "current"
     )
+    counts["hits"] = len(hits)
+    counts["stale_hits_excluded"] = stale_hit_count
     doc = {"created_by": "trader-scanner", "created_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "mode": "swing",
            "timezone": "Asia/Kolkata", "currency": "INR", "as_of": as_of,
-           "data_freshness": {"status": data_status,
-                              "expected_close_date": expected_close_date.isoformat(),
-                              "latest_complete_close_date": last_date.isoformat() if last_date else None},
+           "freshness": {"status": "fresh" if data_status == "current" else "stale",
+                         "expected_date": expected_close_date.isoformat(),
+                         "actual_date": last_date.isoformat() if last_date else None,
+                         "stale_hit_count": stale_hit_count},
            "universe": len(symbols), "scanned": counts["scanned"], "failed": nfailed,
            "source": "Yahoo Finance (unofficial)", "benchmark": "^NSEI",
            "filters": {"min_price_inr": a.min_price, "min_daily_volume": a.min_volume},
-           "note": NOTE, "hits": hits}
+           "stale_hits_excluded": stale_hit_count, "note": NOTE, "hits": hits}
     if a.offline:
         doc["offline"] = os.path.basename(a.offline.rstrip("/"))
     if not a.no_write:
@@ -1030,13 +1043,19 @@ def cmd_daily(a):
     local = to_eastern(now)
     print("NSE swing scan, %s IST, latest completed daily closes through %s." % (
         local.strftime("%a %Y-%m-%d %H:%M"), last_date.isoformat() if last_date else "nothing"))
-    if data_status == "delayed":
-        print("WARNING: Yahoo daily candles are delayed; expected %s but latest complete close is %s. "
-              "Quotes may be newer; swing signals still use completed candles." %
-              (expected_close_date.isoformat(), last_date.isoformat()))
-    elif data_status == "missing":
+    if last_date is None:
         print("WARNING: No completed Yahoo daily candles are available; expected a close for %s." %
               expected_close_date.isoformat())
+    elif last_date < expected_close_date:
+        print("WARNING: Yahoo daily candles are delayed; expected %s but latest complete close is %s. "
+              "Quotes may be newer; outdated setups are excluded." %
+              (expected_close_date.isoformat(), last_date.isoformat()))
+    elif stale_hit_count:
+        print("WARNING: Some setups use older candles than expected (%s); outdated setups are excluded." %
+              expected_close_date.isoformat())
+    if stale_hit_count:
+        print("Excluded %d setup%s based on stale daily candles." %
+              (stale_hit_count, "" if stale_hit_count == 1 else "s"))
     print("Fetched %s of %s charts%s. %s passed the liquidity filter (₹%s+ and %s+ shares)%s; "
           "%s scanned." % ("{:,}".format(counts["fetched"]), "{:,}".format(len(symbols)),
                            (" (%s failed or had no data)" % "{:,}".format(nfailed)) if nfailed else "",
@@ -1050,7 +1069,7 @@ def cmd_daily(a):
                                                   ", ".join("%d %s" % (n, LABEL[k]) for k, n in per if n)))
         print("Highest transparent setup score first:")
     else:
-        print("No setups.")
+        print("No current setups.")
     for h in hits[:a.show]:
         change = "%+.2f%%" % h["daily_change_pct"] if h["daily_change_pct"] is not None else "n/a"
         plan = (

@@ -403,7 +403,7 @@ function ScannerPanel(props: {
   const hits = data?.hits.length ?? 0;
   const scanned = data?.scanned;
   const universe = data?.universe;
-  const isSwing = scanner === "swinglongs" || scanner === "swingshorts";
+  const isSwing = scanner === "scanner" || scanner === "swinglongs" || scanner === "swingshorts";
   const freshness = isRecord(data?.freshness) ? data.freshness : null;
   const freshnessStatus = asText(freshness?.status);
   const freshnessTone = freshnessStatus === "fresh" ? "fresh" : "stale";
@@ -411,7 +411,9 @@ function ScannerPanel(props: {
     ? "FRESH"
     : freshness ? "STALE" : "NOT VERIFIED";
   const freshnessDetail = freshness
-    ? `Expected ${asText(freshness.expected_date) || "unknown"}; actual ${asText(freshness.actual_date) || "no complete coverage"}; ${asText(freshness.stale_ticker_count) || "0"} ticker(s) stale or unavailable.`
+    ? scanner === "scanner"
+      ? `Expected ${asText(freshness.expected_date) || "unknown"}; latest complete close ${asText(freshness.actual_date) || "unavailable"}; ${asText(freshness.stale_hit_count) || "0"} stale setup(s) excluded.`
+      : `Expected ${asText(freshness.expected_date) || "unknown"}; actual ${asText(freshness.actual_date) || "no complete coverage"}; ${asText(freshness.stale_ticker_count) || "0"} ticker(s) stale or unavailable.`
     : "Saved scan has no per-ticker freshness check.";
   const scanCount = scanned === undefined
     ? "—"
