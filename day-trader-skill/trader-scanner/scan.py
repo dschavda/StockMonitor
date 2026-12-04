@@ -988,13 +988,34 @@ def cmd_daily(a):
                 failed[symbol] = "no offline Yahoo chart"
     else:
         progress(a, "Fetching confirmed daily OHLCV history for %s NSE symbols..." % "{:,}".format(len(symbols)))
+        expected_close = latest_completed_session(now, MARKET_HOLIDAYS)
         for index, symbol in enumerate(symbols):
-            try:
-                history = fetch_history(symbol, "1d", "2y", set(universe), pause=a.pause)
-                history["company_name"] = universe[symbol]["company_name"]
+            history = None
+            last_error = None
+            for attempt in range(2):
+                if attempt:
+                    SLEEP(2.0 * attempt)
+                try:
+                    fetched = fetch_history(symbol, "1d", "2y", set(universe), pause=0)
+                    actual = None
+                    bars = fetched.get("bars", []) if isinstance(fetched, dict) else []
+                    dates = [b.get("date") for b in bars if b.get("date")]
+                    if dates:
+                        actual = max(dates)
+                    fetched["company_name"] = universe[symbol]["company_name"]
+                    history = fetched
+                    last_error = None
+                    if actual == expected_close.isoformat():
+                        break
+                    last_error = "latest completed daily bar %s; expected %s" % (actual or "unavailable", expected_close.isoformat())
+                except MarketDataError as exc:
+                    last_error = str(exc)
+            if history is None:
+                failed[symbol] = last_error or "no daily history returned"
+            else:
                 histories[symbol] = history
-            except MarketDataError as exc:
-                failed[symbol] = str(exc)
+                if last_error:
+                    failed[symbol] = last_error
             if a.pause and index + 1 < len(symbols):
                 SLEEP(a.pause)
             if (index + 1) % 50 == 0:
