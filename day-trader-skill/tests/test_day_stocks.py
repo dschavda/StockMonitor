@@ -30,21 +30,33 @@ class DayStocksScanner(unittest.TestCase):
             "yahoo_symbol": "RELIANCE.NS",
         }
 
-    def test_run_skips_intraday_fetch_before_market_open(self):
+    def test_run_scans_last_completed_session_before_market_open(self):
         args = argparse.Namespace(
             universe="unused", symbols=None, limit=None, calendar="unused",
             pause=0, lookback=3,
         )
+        bars = [
+            {"time": "2026-12-03 09:15", "close": 100, "high": 101, "low": 99, "volume": 100},
+            {"time": "2026-12-03 09:20", "close": 101, "high": 102, "low": 100, "volume": 120},
+            {"time": "2026-12-03 09:25", "close": 102, "high": 103, "low": 101, "volume": 140},
+            {"time": "2026-12-03 09:30", "close": 104, "high": 105, "low": 103, "volume": 200},
+        ]
+        series = series_from_bars(bars)
         before_open = datetime.datetime(2026, 12, 4, 5, 41, tzinfo=day_stocks.IST)
         with patch.object(day_stocks, "read_nifty500", return_value=[self.row]):
             with patch.object(day_stocks, "load_holidays", return_value={2026: {}}):
-                with patch.object(day_stocks, "fetch_intraday") as fetch:
-                    result = day_stocks.run(args, now=before_open)
+                with patch.object(
+                    day_stocks,
+                    "fetch_intraday",
+                    side_effect=[({"RELIANCE": series}, {}), ({}, {})],
+                ) as fetch:
+                    with patch.object(day_stocks, "fetch_confirmations", return_value=({}, {})):
+                        result = day_stocks.run(args, now=before_open)
 
-        fetch.assert_not_called()
+        self.assertEqual(fetch.call_count, 2)
         self.assertEqual(result["market_status"], "Before NSE session")
-        self.assertEqual(result["scanned"], 0)
-        self.assertEqual(result["hits"], [])
+        self.assertEqual(result["signal_session_date"], "2026-12-03")
+        self.assertEqual(result["scanned"], 1)
 
     def test_only_completed_five_minute_breakout_is_reported(self):
         bars = [

@@ -403,7 +403,11 @@ function ScannerPanel(props: {
   const hits = data?.hits.length ?? 0;
   const scanned = data?.scanned;
   const universe = data?.universe;
+  const isIntraday = scanner === "daylongs" || scanner === "dayshorts";
   const isSwing = scanner === "scanner" || scanner === "swinglongs" || scanner === "swingshorts";
+  const marketStatus = asText(data?.market_status);
+  const signalSessionDate = asText(data?.signal_session_date);
+  const beforeMarket = isIntraday && marketStatus === "Before NSE session";
   const freshness = isRecord(data?.freshness) ? data.freshness : null;
   const freshnessStatus = asText(freshness?.status);
   const freshnessTone = freshnessStatus === "fresh" ? "fresh" : "stale";
@@ -422,13 +426,18 @@ function ScannerPanel(props: {
   return (
     <>
       <div className="notice ready fetch-note">
-        The button fetches the latest saved results; it does not run the scanner.
+        {isIntraday && signalSessionDate
+          ? `${beforeMarket ? "Before NSE open. " : ""}Results use completed intraday candles from ${signalSessionDate} IST; open candles are excluded. The button only fetches saved results; it does not run the scanner.`
+          : "The button fetches the latest saved results; it does not run the scanner."}
         <code className="scan-command">{command}</code>
       </div>
       <section className="stats" aria-label="Scan summary">
         <Stat label="Matching stocks" value={String(hits)} />
         <Stat label="Scanned" value={scanCount} />
-        <Stat label="Data as of" value={asText(data?.as_of) || "Unavailable"} />
+        <Stat
+          label={isIntraday ? "Market status" : "Data as of"}
+          value={isIntraday ? marketStatus || "Unavailable" : formatTimestamp(data?.as_of)}
+        />
         {isSwing && (
           <Stat
             label="Daily data freshness"

@@ -223,18 +223,20 @@ def scan_intraday(raw_by_symbol, rows, now=None, holidays=None):
     local_now = shorts.now_ist(now)
     calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
     is_session, reason = trading_day(local_now.date(), calendar)
+    session_day = shorts.latest_intraday_session(
+        local_now.astimezone(datetime.timezone.utc), calendar
+    )
     counts = {"requested": len(rows), "scanned": 0, "failed": 0, "5m": 0, "15m": 0}
-    if not is_session:
-        return [], counts, reason
+    counts["signal_session_date"] = session_day.isoformat()
 
     hits = []
     for row in rows:
         raw_bars = raw_by_symbol.get(row["symbol"])
         if not raw_bars:
             continue
-        bars_5m = shorts.completed_intraday_bars(raw_bars, local_now.date(), 5, local_now)
+        bars_5m = shorts.completed_intraday_bars(raw_bars, session_day, 5, local_now)
         bars_15m = shorts.aggregate_15m(bars_5m)
-        previous_close = _previous_session_close(raw_bars, local_now.date())
+        previous_close = _previous_session_close(raw_bars, session_day)
         if bars_5m:
             counts["scanned"] += 1
         for interval, bars in ((5, bars_5m), (15, bars_15m)):
@@ -243,7 +245,9 @@ def scan_intraday(raw_by_symbol, rows, now=None, holidays=None):
                 hits.append(hit)
                 counts["%dm" % interval] += 1
     hits.sort(key=lambda hit: (-hit["score"], hit["symbol"], hit["timeframe"]))
-    if local_now.time() < MARKET_OPEN:
+    if not is_session:
+        status = reason
+    elif local_now.time() < MARKET_OPEN:
         status = "Before NSE session"
     elif local_now.time() >= MARKET_CLOSE:
         status = "NSE session closed"
@@ -319,14 +323,8 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
 
     freshness = None
     if mode == "day":
-        is_session, reason = trading_day(local_now.date(), holidays)
-        if is_session and local_now.time() >= MARKET_OPEN:
-            histories, failures = shorts.fetch_day_rows(rows, pause)
-            hits, counts, status = scan_intraday(histories, rows, local_now, holidays)
-        else:
-            histories, failures, hits = {}, {}, []
-            counts = {"requested": len(rows), "scanned": 0, "failed": 0, "5m": 0, "15m": 0}
-            status = reason if not is_session else "Before NSE session"
+        histories, failures = shorts.fetch_day_rows(rows, pause)
+        hits, counts, status = scan_intraday(histories, rows, local_now, holidays)
         output = DEFAULT_DAY_OUTPUT
         as_of = local_now.isoformat(timespec="minutes")
         setup_type = "intraday long setups"
@@ -363,6 +361,7 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
         "as_of": as_of,
         "freshness": freshness,
         "market_status": status,
+        "signal_session_date": counts.get("signal_session_date") if mode == "day" else None,
         "universe": len(rows),
         "scanned": counts.get("scanned", 0),
         "failed": len(failures),

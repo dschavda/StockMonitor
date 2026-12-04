@@ -8,6 +8,25 @@ from _load import ROOT
 
 
 class NseMarket(unittest.TestCase):
+    def test_latest_intraday_session_uses_last_closed_session_outside_market_hours(self):
+        calendar = {2026: {}}
+        before_open = datetime.datetime(2026, 12, 4, 9, 14, tzinfo=market.IST)
+        during_session = datetime.datetime(2026, 12, 4, 9, 15, tzinfo=market.IST)
+        after_close = datetime.datetime(2026, 12, 4, 15, 30, tzinfo=market.IST)
+
+        self.assertEqual(
+            market.latest_intraday_session(before_open, calendar),
+            datetime.date(2026, 12, 3),
+        )
+        self.assertEqual(
+            market.latest_intraday_session(during_session, calendar),
+            datetime.date(2026, 12, 4),
+        )
+        self.assertEqual(
+            market.latest_intraday_session(after_close, calendar),
+            datetime.date(2026, 12, 4),
+        )
+
     def test_timezone_hours_holiday_and_explicit_calendar_refresh(self):
         parsed = market.parse_now("2026-12-02 09:15")
         self.assertEqual(market.to_ist(parsed), datetime.datetime(2026, 12, 2, 9, 15))

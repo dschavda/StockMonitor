@@ -101,6 +101,12 @@ from three complete 5-minute bars, and uses the latest completed candle:
 - **Bear flag:** five-bar decline of at least 1%, followed by a 3-8 bar pause with
   no more than a 50% retracement, then a completed close below the flag.
 
+During NSE market hours, intraday scanners use only completed candles from the
+current session. Before the open, after the close, on weekends, and on holidays,
+they use the latest completed NSE session instead. The `signal_session_date`
+field identifies the session used, including for manual scans run from another
+timezone.
+
 The swing mode uses completed daily candles and aggregates completed weekly
 trend context:
 

@@ -23,7 +23,8 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from trader_market import (  # noqa: E402
-    IST, MarketDataError, epoch_to_ist, load_holidays, read_nifty500, trading_day,
+    IST, MarketDataError, epoch_to_ist, latest_intraday_session, load_holidays,
+    read_nifty500, trading_day,
 )
 
 DEFAULT_UNIVERSE = os.path.join(ROOT, "trader", "universe.csv")
@@ -328,16 +329,18 @@ def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEF
     now_local = _now_ist(now)
     calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
     is_session, reason = trading_day(now_local.date(), calendar)
+    session_day = latest_intraday_session(
+        now_local.astimezone(datetime.timezone.utc), calendar
+    )
     counts = {
         "requested": len(rows),
         "scanned": 0,
         "failed": 0,
         "market_open_day": is_session,
         "market_status": _market_status(now_local, is_session, reason),
+        "signal_session_date": session_day.isoformat(),
         "timeframes": {},
     }
-    if not is_session:
-        return [], counts
 
     hits = []
     for interval, minutes in TIMEFRAMES.items():
@@ -347,7 +350,7 @@ def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEF
             series = series_by_symbol.get(row["symbol"])
             if not series:
                 continue
-            bars = completed_session_bars(series, now_local.date(), interval, now_local)
+            bars = completed_session_bars(series, session_day, interval, now_local)
             if not bars:
                 continue
             timeframe_scanned += 1
@@ -361,7 +364,7 @@ def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEF
             if not confirm_series:
                 continue
             confirm_bars = completed_session_bars(
-                confirm_series, now_local.date(), interval, now_local
+                confirm_series, session_day, interval, now_local
             )
             breakout = breakout_for_latest(confirm_bars, interval, lookback)
             if breakout:
@@ -436,30 +439,32 @@ def run(args, request_batch=None, now=None):
     now_local = _now_ist(now)
     holidays = load_holidays(args.calendar)
     is_session, reason = trading_day(now_local.date(), holidays)
+    session_day = latest_intraday_session(
+        now_local.astimezone(datetime.timezone.utc), holidays
+    )
     data_by_timeframe = {}
     confirmations = {}
     failures = {}
-    if is_session and now_local.time() >= MARKET_OPEN:
-        for interval in TIMEFRAMES:
-            data, failed = fetch_intraday(rows, interval, args.pause, request_batch)
-            data_by_timeframe[interval] = data
-            for symbol, message in failed.items():
-                failures.setdefault(symbol, {})[interval] = message
-            candidates = []
-            for row in rows:
-                series = data.get(row["symbol"])
-                if series and close_breakout_candidate(
-                    completed_session_bars(series, now_local.date(), interval, now_local),
-                    interval,
-                    args.lookback,
-                ):
-                    candidates.append(row)
-            confirmed, confirm_failed = fetch_confirmations(
-                candidates, interval, args.pause
-            )
-            confirmations[interval] = confirmed
-            for symbol, message in confirm_failed.items():
-                failures.setdefault(symbol, {})[interval] = message
+    for interval in TIMEFRAMES:
+        data, failed = fetch_intraday(rows, interval, args.pause, request_batch)
+        data_by_timeframe[interval] = data
+        for symbol, message in failed.items():
+            failures.setdefault(symbol, {})[interval] = message
+        candidates = []
+        for row in rows:
+            series = data.get(row["symbol"])
+            if series and close_breakout_candidate(
+                completed_session_bars(series, session_day, interval, now_local),
+                interval,
+                args.lookback,
+            ):
+                candidates.append(row)
+        confirmed, confirm_failed = fetch_confirmations(
+            candidates, interval, args.pause
+        )
+        confirmations[interval] = confirmed
+        for symbol, message in confirm_failed.items():
+            failures.setdefault(symbol, {})[interval] = message
     hits, counts = scan_intraday(
         data_by_timeframe, rows, now_local, holidays, args.lookback, confirmations
     )
@@ -475,6 +480,7 @@ def run(args, request_batch=None, now=None):
         "created_at": created_at.isoformat().replace("+00:00", "Z"),
         "as_of": now_local.isoformat(timespec="minutes"),
         "market_status": _market_status(now_local, is_session, reason),
+        "signal_session_date": session_day.isoformat(),
         "universe": len(rows),
         "scanned": counts["scanned"],
         "failed": counts["failed"],

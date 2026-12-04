@@ -1,15 +1,22 @@
 import datetime
 import json
+import os
+import sys
 import unittest
 from unittest.mock import patch
 
-from _load import load
+from _load import ROOT, load
 
+SCANNER_PATH = os.path.join(ROOT, "trader-scanner")
+if SCANNER_PATH not in sys.path:
+    sys.path.insert(0, SCANNER_PATH)
 shorts = load("trader-scanner", "shorts")
+long_stocks = load("trader-scanner", "LongStocks")
 
 
-def intraday_bar(hour, minute, opening, high, low, close, volume=0):
-    start = datetime.datetime(2026, 12, 2, hour, minute)
+def intraday_bar(hour, minute, opening, high, low, close, volume=0,
+                 day=datetime.date(2026, 12, 2)):
+    start = datetime.datetime.combine(day, datetime.time(hour, minute))
     return {
         "start": start,
         "end": start + datetime.timedelta(minutes=5),
@@ -96,23 +103,53 @@ class ShortScanner(unittest.TestCase):
         self.assertEqual(result["fo_universe_size"], 1)
         self.assertNotIn("nifty500_size", result)
 
-    def test_day_run_skips_fetch_before_market_open(self):
+    def test_day_run_uses_last_completed_session_before_market_open(self):
         rows = [{
             "symbol": "RELIANCE",
             "company_name": "Reliance Industries Limited",
             "yahoo_symbol": "RELIANCE.NS",
         }]
+        previous_session = datetime.date(2026, 12, 3)
+        raw_bars = [
+            intraday_bar(9, minute, 100 + index, 101 + index, 99 + index,
+                         100 + index, 100, previous_session)
+            for index, minute in enumerate((15, 20, 25, 30))
+        ]
         before_open = datetime.datetime(2026, 12, 4, 5, 41, tzinfo=shorts.IST)
         with patch.object(shorts, "fetch_nse_fo_universe", return_value=rows):
             with patch.object(shorts, "load_holidays", return_value={2026: {}}):
-                with patch.object(shorts, "fetch_day_rows") as fetch:
+                with patch.object(
+                    shorts, "fetch_day_rows", return_value=({"RELIANCE": raw_bars}, {})
+                ) as fetch:
                     result = shorts.run("day", now=before_open)
 
-        fetch.assert_not_called()
+        fetch.assert_called_once()
         self.assertEqual(result["market_status"], "Before NSE session")
-        self.assertEqual(result["scanned"], 0)
+        self.assertEqual(result["signal_session_date"], "2026-12-03")
+        self.assertEqual(result["scanned"], 1)
         self.assertEqual(result["failed"], 0)
-        self.assertEqual(result["hits"], [])
+
+    def test_long_day_scan_uses_last_completed_session_before_market_open(self):
+        rows = [{
+            "symbol": "RELIANCE",
+            "company_name": "Reliance Industries Limited",
+            "yahoo_symbol": "RELIANCE.NS",
+        }]
+        previous_session = datetime.date(2026, 12, 3)
+        raw_bars = [
+            intraday_bar(9, minute, 100 + index, 101 + index, 99 + index,
+                         100 + index, 100, previous_session)
+            for index, minute in enumerate((15, 20, 25, 30))
+        ]
+        before_open = datetime.datetime(2026, 12, 4, 5, 41, tzinfo=shorts.IST)
+
+        _, counts, status = long_stocks.scan_intraday(
+            {"RELIANCE": raw_bars}, rows, before_open, {2026: {}}
+        )
+
+        self.assertEqual(status, "Before NSE session")
+        self.assertEqual(counts["signal_session_date"], "2026-12-03")
+        self.assertEqual(counts["scanned"], 1)
 
     def test_completed_intraday_bars_excludes_open_bar(self):
         raw = []

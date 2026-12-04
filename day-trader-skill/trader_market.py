@@ -192,6 +192,17 @@ def latest_completed_session(now_utc=None, holidays=None):
         candidate -= datetime.timedelta(days=1)
 
 
+def latest_intraday_session(now_utc=None, holidays=None):
+    """Choose today's completed candles while open, otherwise the latest closed session."""
+    now_utc = now_utc or datetime.datetime.now(UTC)
+    now_ist = to_ist(now_utc)
+    calendar = holidays if holidays is not None else load_holidays()
+    is_session, _ = trading_day(now_ist.date(), calendar)
+    if is_session and MARKET_OPEN <= now_ist.time() < MARKET_CLOSE:
+        return now_ist.date()
+    return latest_completed_session(now_utc, calendar)
+
+
 def session(day, holidays=None):
     if not trading_day(day, holidays)[0]:
         return None
