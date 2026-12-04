@@ -3,8 +3,8 @@
   "exchange": "NSE India",
   "timezone": "Asia/Kolkata",
   "currency": "INR",
-  "created_at": "2026-12-04T14:18:41Z",
-  "as_of": "2026-12-04T19:47+05:30",
+  "created_at": "2026-12-04T16:40:56Z",
+  "as_of": "2026-12-04T22:09+05:30",
   "market_status": "NSE session closed",
   "signal_session_date": "2026-12-04",
   "universe": 501,
@@ -42,7 +42,8 @@
       "bar_volume": 84409,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "BBOX",
@@ -56,7 +57,8 @@
       "bar_volume": 82622,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "BBOX",
@@ -70,7 +72,8 @@
       "bar_volume": 48503,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "PETRONET",
@@ -84,7 +87,8 @@
       "bar_volume": 214964,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "RADICO",
@@ -98,7 +102,8 @@
       "bar_volume": 12981,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "HAVELLS",
@@ -112,7 +117,8 @@
       "bar_volume": 60051,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "NEULANDLAB",
@@ -126,7 +132,8 @@
       "bar_volume": 6880,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "OBEROIRLTY",
@@ -140,7 +147,8 @@
       "bar_volume": 20876,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "CANBK",
@@ -154,7 +162,8 @@
       "bar_volume": 1833931,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "MANAPPURAM",
@@ -168,7 +177,8 @@
       "bar_volume": 66306,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "AAVAS",
@@ -182,7 +192,8 @@
       "bar_volume": 2569,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "DMART",
@@ -196,7 +207,8 @@
       "bar_volume": 14886,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "AAVAS",
@@ -210,7 +222,8 @@
       "bar_volume": 8418,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "MCX",
@@ -224,7 +237,8 @@
       "bar_volume": 99647,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "VBL",
@@ -238,7 +252,8 @@
       "bar_volume": 174003,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "WIPRO",
@@ -252,7 +267,8 @@
       "bar_volume": 1365891,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "ITCHOTELS",
@@ -266,7 +282,8 @@
       "bar_volume": 485821,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "PFOCUS",
@@ -280,7 +297,8 @@
       "bar_volume": 106144,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "GAIL",
@@ -294,7 +312,8 @@
       "bar_volume": 737224,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "HEROMOTOCO",
@@ -308,7 +327,8 @@
       "bar_volume": 39034,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "INDHOTEL",
@@ -322,7 +342,8 @@
       "bar_volume": 107510,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "LODHA",
@@ -336,7 +357,8 @@
       "bar_volume": 23562,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "PHOENIXLTD",
@@ -350,7 +372,8 @@
       "bar_volume": 30455,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "SUZLON",
@@ -364,7 +387,8 @@
       "bar_volume": 1476376,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "ASHOKLEY",
@@ -378,7 +402,8 @@
       "bar_volume": 265200,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "RELIANCE",
@@ -392,7 +417,8 @@
       "bar_volume": 1793601,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "OLECTRA",
@@ -406,7 +432,8 @@
       "bar_volume": 16228,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "ZYDUSLIFE",
@@ -420,7 +447,8 @@
       "bar_volume": 62425,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "COHANCE",
@@ -434,7 +462,8 @@
       "bar_volume": 144865,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "ENRIN",
@@ -448,7 +477,8 @@
       "bar_volume": 11434,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "DLF",
@@ -462,7 +492,8 @@
       "bar_volume": 41169,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "IGIL",
@@ -476,7 +507,8 @@
       "bar_volume": 107715,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "ADANIPORTS",
@@ -490,7 +522,8 @@
       "bar_volume": 121760,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "ABCAPITAL",
@@ -504,7 +537,8 @@
       "bar_volume": 100014,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "BOSCHLTD",
@@ -518,7 +552,8 @@
       "bar_volume": 1405,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "NEULANDLAB",
@@ -532,7 +567,8 @@
       "bar_volume": 4330,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "POLYMED",
@@ -546,7 +582,8 @@
       "bar_volume": 4371,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "SHRIRAMFIN",
@@ -560,7 +597,8 @@
       "bar_volume": 415353,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "IGIL",
@@ -574,7 +612,8 @@
       "bar_volume": 45075,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "OLECTRA",
@@ -588,7 +627,8 @@
       "bar_volume": 6413,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "TATASTEEL",
@@ -602,7 +642,8 @@
       "bar_volume": 1858465,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "VOGL",
@@ -616,7 +657,8 @@
       "bar_volume": 948095,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "CGPOWER",
@@ -630,7 +672,8 @@
       "bar_volume": 32522,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "FLUOROCHEM",
@@ -644,7 +687,8 @@
       "bar_volume": 12585,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "POLYCAB",
@@ -658,7 +702,8 @@
       "bar_volume": 9934,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "JYOTICNC",
@@ -672,7 +717,8 @@
       "bar_volume": 19560,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "KIRLOSBROS",
@@ -686,7 +732,8 @@
       "bar_volume": 635,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "SBICARD",
@@ -700,7 +747,8 @@
       "bar_volume": 7311,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "TATAELXSI",
@@ -714,7 +762,8 @@
       "bar_volume": 1851,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "ATHERENERG",
@@ -728,7 +777,8 @@
       "bar_volume": 20350,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "COFORGE",
@@ -742,7 +792,8 @@
       "bar_volume": 58430,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "CUPID",
@@ -756,7 +807,8 @@
       "bar_volume": 1107096,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "NATIONALUM",
@@ -770,7 +822,8 @@
       "bar_volume": 126755,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "LENSKART",
@@ -784,7 +837,8 @@
       "bar_volume": 212573,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "LAURUSLABS",
@@ -798,7 +852,8 @@
       "bar_volume": 40473,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "OFSS",
@@ -812,7 +867,8 @@
       "bar_volume": 5565,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "POWERINDIA",
@@ -826,7 +882,8 @@
       "bar_volume": 1629,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "URBANCO",
@@ -840,7 +897,8 @@
       "bar_volume": 322830,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "CUPID",
@@ -854,7 +912,8 @@
       "bar_volume": 510457,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "BIOCON",
@@ -868,7 +927,8 @@
       "bar_volume": 73838,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "JWL",
@@ -882,7 +942,8 @@
       "bar_volume": 45417,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "TARIL",
@@ -896,7 +957,8 @@
       "bar_volume": 24254,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "WELSPUNLIV",
@@ -910,7 +972,8 @@
       "bar_volume": 56506,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "AUROPHARMA",
@@ -924,7 +987,8 @@
       "bar_volume": 28399,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "JKTYRE",
@@ -938,7 +1002,8 @@
       "bar_volume": 65073,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "GLAND",
@@ -952,7 +1017,8 @@
       "bar_volume": 5996,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "JYOTICNC",
@@ -966,7 +1032,8 @@
       "bar_volume": 6560,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "HINDCOPPER",
@@ -980,7 +1047,8 @@
       "bar_volume": 145444,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "MEDANTA",
@@ -994,7 +1062,8 @@
       "bar_volume": 10838,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "BHARTIARTL",
@@ -1008,7 +1077,8 @@
       "bar_volume": 336048,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "CASTROLIND",
@@ -1022,7 +1092,8 @@
       "bar_volume": 37055,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "DEEPAKFERT",
@@ -1036,7 +1107,8 @@
       "bar_volume": 24239,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "DEEPAKFERT",
@@ -1050,7 +1122,8 @@
       "bar_volume": 12012,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 50
     },
     {
       "symbol": "INDIGO",
@@ -1064,7 +1137,8 @@
       "bar_volume": 20828,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "MRPL",
@@ -1078,7 +1152,8 @@
       "bar_volume": 72370,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 5m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 5m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "ONGC",
@@ -1092,7 +1167,8 @@
       "bar_volume": 229386,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     },
     {
       "symbol": "ANANDRATHI",
@@ -1106,7 +1182,8 @@
       "bar_volume": 1119,
       "bar_closed_at": "2026-12-04 15:30",
       "lookback_bars": 3,
-      "explanation": "Latest completed 15m candle closed above the previous 3-candle high."
+      "explanation": "Latest completed 15m candle closed above the previous 3-candle high.",
+      "score": 25
     }
   ],
   "note": "Research only, not financial advice. Signals are not recommendations or guarantees."
