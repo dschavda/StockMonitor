@@ -1018,8 +1018,11 @@ def cmd_daily(a):
     all_hits = hits
     hits = _fresh_daily_hits(all_hits, expected_close_date)
     stale_hit_count = len(all_hits) - len(hits)
+    if hits:
+        last_date = max(datetime.date.fromisoformat(hit["close_date"]) for hit in hits)
+    as_of = ("%s close IST" % last_date.isoformat()) if last_date else None
     data_status = "missing" if last_date is None else (
-        "delayed" if last_date < expected_close_date or stale_hit_count else "current"
+        "current" if last_date == expected_close_date else "delayed"
     )
     counts["hits"] = len(hits)
     counts["stale_hits_excluded"] = stale_hit_count
@@ -1260,13 +1263,23 @@ def main(argv=None):
     p.add_argument("--universe", default=DEFAULT_UNIVERSE)
     p.add_argument("--pause", type=float, default=PAUSE)
     p.add_argument("--json", action="store_true")
+
+    p = sub.add_parser("orb", help="opening-range breakout scan (intraday)")
+    common(p, 0.0, 0)
+    p.add_argument("--at", metavar="HH:MM", help="cutoff time (default: now)")
+    p.add_argument("--config", metavar="FILE", help="config JSON (default: none)")
+    p.add_argument("--or-minutes", type=int, default=15, help="opening-range minutes (5-120, default 15)")
+    p.add_argument("--max-confirm", type=int, default=MAX_CONFIRM,
+                   help="max stage-2 confirmations (default %d)" % MAX_CONFIRM)
+    p.add_argument("--until", metavar="HH:MM", help="no entries after this time (default 15:30)")
+
     a = ap.parse_args(argv)
     if not a.cmd:
         ap.print_help()
         return 1
     try:
         return {"universe": cmd_universe, "refresh-calendar": cmd_refresh_calendar,
-                "daily": cmd_daily, "history": cmd_history}[a.cmd](a)
+                "daily": cmd_daily, "history": cmd_history, "orb": cmd_orb}[a.cmd](a)
     except ScanError as e:
         print("scan.py: %s" % e, file=sys.stderr)
         return 1
