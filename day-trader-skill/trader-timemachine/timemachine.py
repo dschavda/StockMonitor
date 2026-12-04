@@ -84,6 +84,7 @@ BACKOFF = 5.0        # seconds to wait once after a 429
 HOSTS = ("query2", "query1")
 INTERVAL = 300       # 5-minute bars, in seconds
 SESSION_BARS = 75    # 9:15 to 15:30 in 5-minute bars (NSE)
+MAX_FILLED_GAPS = 5  # tolerate a few missing Yahoo intervals in an otherwise complete session
 OPEN_MIN = 9 * 60 + 15
 CLOSE_MIN = 15 * 60 + 30
 MIN_SESSIONS = 20
@@ -305,18 +306,31 @@ def split_sessions(bars):
 
 
 def full_sessions(days, before):
-    """Full sessions (all 78 bars) strictly before the plan's date, oldest first,
-    and the short ones that were left out (half days, gaps)."""
+    """Complete sessions strictly before the plan date, with a few interior Yahoo gaps flat-filled."""
     full, short = [], []
     for d in sorted(days):
         if d >= before:
             continue
         s = days[d]
-        if len(s) == SESSION_BARS:
+        missing = [i for i in range(SESSION_BARS) if i not in s]
+        if not missing:
             full.append((d, [s[i] for i in range(SESSION_BARS)]))
+            continue
+        if len(missing) <= MAX_FILLED_GAPS and 0 in s and SESSION_BARS - 1 in s:
+            session = []
+            for i in range(SESSION_BARS):
+                bar = s.get(i)
+                if bar is None:
+                    close = session[-1]["c"]
+                    hour, minute = divmod(OPEN_MIN + i * 5, 60)
+                    bar = {"date": d, "slot": i, "start": "%02d:%02d" % (hour, minute),
+                           "o": close, "h": close, "l": close, "c": close, "v": 0}
+                session.append(bar)
+            full.append((d, session))
         else:
             short.append({"date": d, "bars": len(s)})
-    return full, short
+    filled_gap_bars = sum(SESSION_BARS - len(days[d]) for d, _ in full)
+    return full, short, filled_gap_bars
 
 
 # ---------------------------------------------------------------- the simulation (sim.py)
@@ -709,10 +723,15 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
     if not eb["l"] - 0.01 <= plan["entry"] <= eb["h"] + 0.01:
         warn.append("the plan's entry %.2f is outside that bar's range %.2f to %.2f"
                     % (plan["entry"], eb["l"], eb["h"]))
-    sessions, short = full_sessions(days, plan["date"])
+    sessions, short, filled_gap_bars = full_sessions(days, plan["date"])
     if len(sessions) < MIN_SESSIONS:
-        raise TMError("only %d full session(s) of %s before %s in the data; the time machine needs at least %d"
-                      % (len(sessions), sym, plan["date"], MIN_SESSIONS))
+        sample = ", ".join("%s (%d bars)" % (item["date"], item["bars"]) for item in short[:3])
+        detail = "; excluded incomplete sessions: %d%s" % (len(short), ", including " + sample if sample else "")
+        raise TMError("only %d usable session(s) of %s before %s in the data%s; the time machine needs at least %d"
+                      % (len(sessions), sym, plan["date"], detail, MIN_SESSIONS))
+    if filled_gap_bars:
+        warn.append("%d missing 5-minute bar(s) across the historical sessions were flat-filled at the previous close"
+                    % filled_gap_bars)
     pool = build_pool(sessions)
     mc = simulate(pool, plan["entry"], plan["stop"], plan["target"], k, last, replays, seed, window, plan["side"])
     mc = dict(mc, until=clock24(until_min), pool_sessions=len(sessions), pool_from=sessions[0][0],
@@ -733,6 +752,7 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
         "created_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": source,
         "data": {"symbol": msym or sym, "interval": "5m", "range": "60d",
+                 "filled_gap_bars": filled_gap_bars,
                  "last_bar": "%s %s ET" % (last_bar["date"], last_bar["start"]),
                  "dropped": dropped, "short_sessions_left_out": short},
         "plan": plan_out,

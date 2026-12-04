@@ -704,6 +704,7 @@ function TimeMachinePanel() {
               <p>Average R: {asText(mc.avg_R)} · {asText(mc.replays)} replays · seed {asText(mc.seed)}.</p>
               <p className="timemachine-verdict">{asText(result.verdict)}</p>
               {Array.isArray(result.verdict_notes) && result.verdict_notes.map((note, index) => <p key={index}>{asText(note)}</p>)}
+              {Array.isArray(result.warnings) && result.warnings.map((warning, index) => <p key={`warning-${index}`}>Data note: {asText(warning)}</p>)}
             </div>
             <div className="card">
               <div className="section-title">Real session history</div>
