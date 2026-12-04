@@ -721,8 +721,8 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
     eb = entry_day[k]
     warn = []
     if not eb["l"] - 0.01 <= plan["entry"] <= eb["h"] + 0.01:
-        warn.append("the plan's entry %.2f is outside that bar's range %.2f to %.2f"
-                    % (plan["entry"], eb["l"], eb["h"]))
+        raise TMError("entry price %.2f is outside the historical %s candle range %.2f to %.2f on %s"
+                      % (plan["entry"], plan["entry_time"], eb["l"], eb["h"], plan["date"]))
     sessions, short, filled_gap_bars = full_sessions(days, plan["date"])
     if len(sessions) < MIN_SESSIONS:
         sample = ", ".join("%s (%d bars)" % (item["date"], item["bars"]) for item in short[:3])
@@ -753,8 +753,10 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
         "source": source,
         "data": {"symbol": msym or sym, "interval": "5m", "range": "60d",
                  "filled_gap_bars": filled_gap_bars,
-                 "last_bar": "%s %s ET" % (last_bar["date"], last_bar["start"]),
+                 "last_bar": "%s %s IST" % (last_bar["date"], last_bar["start"]),
                  "dropped": dropped, "short_sessions_left_out": short},
+        "entry_bar": {"start": eb["start"], "close_time": plan["entry_time"],
+                      "open": eb["o"], "high": eb["h"], "low": eb["l"], "close": eb["c"]},
         "plan": plan_out,
         "mc": mc,
         "history": history,
@@ -886,7 +888,10 @@ def compute(a):
     if a.offline:
         text, source = read_offline(a.offline, plan["symbol"]), "offline"
     else:
-        text, source = fetch_chart(getattr(a, "yahoo_symbol", None) or plan["symbol"]), "yahoo"
+        text = getattr(a, "chart_text", None) or fetch_chart(
+            getattr(a, "yahoo_symbol", None) or plan["symbol"]
+        )
+        source = "yahoo"
     return time_machine(text, plan, now, a.replays, a.seed, a.window, a.until, source)
 
 

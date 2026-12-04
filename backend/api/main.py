@@ -31,6 +31,7 @@ RESULT_FILES = {
 FO_SCANNERS = {"dayshorts", "swingshorts", "daylongs", "swinglongs"}
 _SCAN_CACHE = {}
 _TIMEMACHINE_MODULE = None
+_TIMEMACHINE_CHART_CACHE = {}
 
 
 class TimeMachineRequest(BaseModel):
@@ -43,6 +44,12 @@ class TimeMachineRequest(BaseModel):
     side: str = "buy"
     replays: int = 10000
     seed: int = 19
+
+
+class TimeMachineEntryRequest(BaseModel):
+    symbol: str
+    date: str
+    entry_time: str
 
 
 def _cache_seconds():
@@ -187,15 +194,72 @@ def _timemachine_module():
     return _TIMEMACHINE_MODULE
 
 
+def _time_machine_symbols(symbol: str):
+    plan_symbol = symbol.strip().upper()
+    if plan_symbol.endswith(".NS"):
+        plan_symbol = plan_symbol[:-3]
+    return plan_symbol, plan_symbol + ".NS"
+
+
+def _fetch_timemachine_chart(engine, yahoo_symbol: str):
+    now = time.monotonic()
+    cached = _TIMEMACHINE_CHART_CACHE.get(yahoo_symbol)
+    cache_seconds = _cache_seconds()
+    if cached and cached[0] > now:
+        return cached[1]
+    chart_text = engine.fetch_chart(yahoo_symbol)
+    if cache_seconds:
+        _TIMEMACHINE_CHART_CACHE[yahoo_symbol] = (now + cache_seconds, chart_text)
+    return chart_text
+
+
+@app.post("/api/timemachine/entry-price")
+def get_timemachine_entry_price(request: TimeMachineEntryRequest):
+    engine = _timemachine_module()
+    plan_symbol, yahoo_symbol = _time_machine_symbols(request.symbol)
+    try:
+        try:
+            date = engine.datetime.date.fromisoformat(request.date).isoformat()
+        except ValueError as exc:
+            raise engine.TMError("date must use YYYY-MM-DD format") from exc
+        close_minute = engine.parse_clock(request.entry_time, "entry_time")
+        if (close_minute - engine.OPEN_MIN) % 5:
+            raise engine.TMError("entry time must be on the 5-minute grid")
+        slot = (close_minute - engine.OPEN_MIN) // 5 - 1
+        if not 0 <= slot < engine.SESSION_BARS:
+            raise engine.TMError("entry time must be during the NSE session")
+        chart_text = _fetch_timemachine_chart(engine, yahoo_symbol)
+        result = engine.chart_result(chart_text, plan_symbol)
+        actual_symbol = str((result.get("meta") or {}).get("symbol") or "").upper()
+        if actual_symbol and actual_symbol != yahoo_symbol:
+            raise engine.TMError("Yahoo returned %s while %s was requested" % (actual_symbol, yahoo_symbol))
+        _, bars, _ = engine.parse_bars(result, engine.parse_now(None))
+        bar = engine.split_sessions(bars).get(date, {}).get(slot)
+        if bar is None:
+            raise engine.TMError(
+                "no completed 5-minute candle closing at %s on %s for %s"
+                % (engine.clock24(close_minute), date, plan_symbol)
+            )
+        return {
+            "symbol": plan_symbol,
+            "date": date,
+            "entry_time": engine.clock24(close_minute),
+            "bar_start": bar["start"],
+            "open": bar["o"],
+            "high": bar["h"],
+            "low": bar["l"],
+            "close": bar["c"],
+        }
+    except engine.TMError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @app.post("/api/timemachine")
 def run_timemachine(request: TimeMachineRequest):
     engine = _timemachine_module()
     if request.replays < 1 or request.replays > 100000:
         raise HTTPException(status_code=422, detail="Replays must be between 1 and 100,000.")
-    plan_symbol = request.symbol.strip().upper()
-    if plan_symbol.endswith(".NS"):
-        plan_symbol = plan_symbol[:-3]
-    yahoo_symbol = plan_symbol + ".NS"
+    plan_symbol, yahoo_symbol = _time_machine_symbols(request.symbol)
     args = argparse.Namespace(
         plan="trader/plan.json",
         symbol=plan_symbol,
@@ -215,6 +279,7 @@ def run_timemachine(request: TimeMachineRequest):
         until=None,
         offline=None,
         now=None,
+        chart_text=_fetch_timemachine_chart(engine, yahoo_symbol),
     )
     try:
         return engine.compute(args)

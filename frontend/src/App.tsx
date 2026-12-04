@@ -560,12 +560,15 @@ function TimeMachinePanel() {
   const [date, setDate] = useState("");
   const [entry, setEntry] = useState("");
   const [entryTime, setEntryTime] = useState("");
+  const [entryBar, setEntryBar] = useState<JsonRecord | null>(null);
   const [stop, setStop] = useState("");
   const [target, setTarget] = useState("");
   const [result, setResult] = useState<JsonRecord | null>(null);
   const [loadError, setLoadError] = useState("");
   const [runError, setRunError] = useState("");
+  const [entryPriceError, setEntryPriceError] = useState("");
   const [loadingCandidates, setLoadingCandidates] = useState(true);
+  const [loadingEntryPrice, setLoadingEntryPrice] = useState(false);
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
@@ -584,7 +587,6 @@ function TimeMachinePanel() {
         const firstHit = body.hits[0];
         if (firstHit) {
           setSelectedSymbol(asText(firstHit.symbol));
-          setEntry(String(asNumber(firstHit.latest_price) ?? ""));
         }
       } catch (reason) {
         if (!controller.signal.aborted) setLoadError(reason instanceof Error ? reason.message : "Could not load DayLongs candidates.");
@@ -595,6 +597,54 @@ function TimeMachinePanel() {
     void fetchCandidates();
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    if (!selectedSymbol || !date || !entryTime) {
+      setLoadingEntryPrice(false);
+      setEntryPriceError("");
+      setEntryBar(null);
+      setEntry("");
+      return;
+    }
+    const controller = new AbortController();
+    setLoadingEntryPrice(true);
+    setEntryPriceError("");
+    setEntryBar(null);
+    setEntry("");
+    setStop("");
+    setTarget("");
+    setResult(null);
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch("/api/timemachine/entry-price", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({ symbol: selectedSymbol, date, entry_time: entryTime }),
+        });
+        const body = await readApiResponse(response);
+        if (!response.ok) {
+          const detail = isRecord(body) ? asText(body.detail) : "";
+          throw new Error(detail || `Request failed with HTTP ${response.status}.`);
+        }
+        if (!isRecord(body) || asNumber(body.close) === null) {
+          throw new Error("The API returned no historical candle price.");
+        }
+        setEntryBar(body);
+        setEntry(String(body.close));
+      } catch (reason) {
+        if (!controller.signal.aborted) {
+          setEntryPriceError(reason instanceof Error ? reason.message : "Could not load the historical entry candle.");
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoadingEntryPrice(false);
+      }
+    }, 350);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [selectedSymbol, date, entryTime]);
 
   const selected = candidates?.hits.find((hit) => asText(hit.symbol) === selectedSymbol);
   const history = result && isRecord(result.history) ? result.history : null;
@@ -637,15 +687,15 @@ function TimeMachinePanel() {
 
   function chooseSymbol(symbol: string) {
     setSelectedSymbol(symbol);
-    const hit = candidates?.hits.find((row) => asText(row.symbol) === symbol);
-    setEntry(String(asNumber(hit?.latest_price) ?? ""));
+    setEntry("");
+    setEntryBar(null);
     setResult(null);
   }
 
   return (
     <>
       <div className="notice ready fetch-note">
-        Uses the existing NSE Time Machine engine and recent 5-minute Yahoo bars. DayLongs fills the symbol, session date, and saved price; add your planned entry time, stop, and target to run the replay. The scan row alone is not a trade plan.
+        The latest saved DayLongs price is shown separately. Select a session date and entry-bar close time to load that historical candle; its close prefills the replay entry. Changing the symbol, date, or time clears stop and target so you can set levels for the selected historical entry.
       </div>
       <div className="module-grid timemachine-grid">
         <section className="card">
@@ -663,8 +713,17 @@ function TimeMachinePanel() {
               <label>Session date
                 <input type="date" value={date} onChange={(event) => setDate(event.currentTarget.value)} required />
               </label>
-              <label>Entry price (₹)
-                <input type="number" min="0.01" step="0.01" value={entry} onChange={(event) => setEntry(event.currentTarget.value)} required />
+              <label>Historical entry price (₹)
+                <input
+                  type="number"
+                  min={asNumber(entryBar?.low) ?? undefined}
+                  max={asNumber(entryBar?.high) ?? undefined}
+                  step="0.01"
+                  value={entry}
+                  readOnly
+                  disabled={!entryBar || loadingEntryPrice}
+                  required
+                />
               </label>
               <label>Entry bar close (IST)
                 <input type="time" min="09:20" max="15:25" step="300" value={entryTime} onChange={(event) => setEntryTime(event.currentTarget.value)} required />
@@ -675,8 +734,11 @@ function TimeMachinePanel() {
               <label>Target (₹)
                 <input type="number" min="0.01" step="0.01" value={target} onChange={(event) => setTarget(event.currentTarget.value)} required />
               </label>
-              {selected && <p className="timemachine-candidate">Selected scan setup: {setupText(selected)} · saved price {formatCell(asNumber(selected.latest_price), "price")}</p>}
-              <button className="button timemachine-submit" type="submit" disabled={running || !selectedSymbol}>
+              {selected && <p className="timemachine-candidate">Latest saved DayLongs scan close: {formatCell(asNumber(selected.latest_price), "price")} at {asText(selected.bar_closed_at)} IST ({asText(candidates?.signal_session_date)}). Setups: {setupText(selected)}.</p>}
+              {loadingEntryPrice && <p className="timemachine-candidate">Loading the selected historical candle…</p>}
+              {entryPriceError && <p className="timemachine-candidate error" role="alert">{entryPriceError}</p>}
+              {entryBar && <p className="timemachine-candidate">Historical candle {asText(entryBar.bar_start)}–{entryTime} IST: O {formatCell(asNumber(entryBar.open), "price")}, H {formatCell(asNumber(entryBar.high), "price")}, L {formatCell(asNumber(entryBar.low), "price")}, C {formatCell(asNumber(entryBar.close), "price")}.</p>}
+              <button className="button timemachine-submit" type="submit" disabled={running || loadingEntryPrice || !selectedSymbol || !entryBar}>
                 {running ? "Replaying 10,000 sessions…" : "Run Time Machine"}
               </button>
             </form>
