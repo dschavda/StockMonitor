@@ -66,6 +66,17 @@ class ShortScanner(unittest.TestCase):
         with self.assertRaises(shorts.ShortsError):
             shorts.parse_nse_fo_universe('{"data":{"UnderlyingList":[]}}')
 
+    def test_parse_nse_fo_csv_skips_repeated_section_header(self):
+        csv_text = (
+            "UNDERLYING,SYMBOL,DEC-26\n"
+            "Derivatives on Individual Securities,Symbol,\n"
+            "Reliance Industries Limited,RELIANCE,250\n"
+        )
+        with patch.object(shorts, "MIN_FO_STOCKS", 1):
+            rows = shorts.parse_nse_fo_universe(csv_text)
+
+        self.assertEqual([row["symbol"] for row in rows], ["RELIANCE"])
+
     def test_run_reports_f_and_o_universe_and_not_nifty500(self):
         rows = [
             {"symbol": "RELIANCE", "company_name": "Reliance", "yahoo_symbol": "RELIANCE.NS"}
@@ -84,6 +95,24 @@ class ShortScanner(unittest.TestCase):
         self.assertEqual(result["universe_name"], "NSE F&O stock underlyings")
         self.assertEqual(result["fo_universe_size"], 1)
         self.assertNotIn("nifty500_size", result)
+
+    def test_day_run_skips_fetch_before_market_open(self):
+        rows = [{
+            "symbol": "RELIANCE",
+            "company_name": "Reliance Industries Limited",
+            "yahoo_symbol": "RELIANCE.NS",
+        }]
+        before_open = datetime.datetime(2026, 12, 4, 5, 41, tzinfo=shorts.IST)
+        with patch.object(shorts, "fetch_nse_fo_universe", return_value=rows):
+            with patch.object(shorts, "load_holidays", return_value={2026: {}}):
+                with patch.object(shorts, "fetch_day_rows") as fetch:
+                    result = shorts.run("day", now=before_open)
+
+        fetch.assert_not_called()
+        self.assertEqual(result["market_status"], "Before NSE session")
+        self.assertEqual(result["scanned"], 0)
+        self.assertEqual(result["failed"], 0)
+        self.assertEqual(result["hits"], [])
 
     def test_completed_intraday_bars_excludes_open_bar(self):
         raw = []

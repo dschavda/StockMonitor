@@ -1,5 +1,7 @@
+import argparse
 import datetime
 import unittest
+from unittest.mock import patch
 
 from _load import load
 
@@ -27,6 +29,22 @@ class DayStocksScanner(unittest.TestCase):
             "company_name": "Reliance Industries Ltd.",
             "yahoo_symbol": "RELIANCE.NS",
         }
+
+    def test_run_skips_intraday_fetch_before_market_open(self):
+        args = argparse.Namespace(
+            universe="unused", symbols=None, limit=None, calendar="unused",
+            pause=0, lookback=3,
+        )
+        before_open = datetime.datetime(2026, 12, 4, 5, 41, tzinfo=day_stocks.IST)
+        with patch.object(day_stocks, "read_nifty500", return_value=[self.row]):
+            with patch.object(day_stocks, "load_holidays", return_value={2026: {}}):
+                with patch.object(day_stocks, "fetch_intraday") as fetch:
+                    result = day_stocks.run(args, now=before_open)
+
+        fetch.assert_not_called()
+        self.assertEqual(result["market_status"], "Before NSE session")
+        self.assertEqual(result["scanned"], 0)
+        self.assertEqual(result["hits"], [])
 
     def test_only_completed_five_minute_breakout_is_reported(self):
         bars = [

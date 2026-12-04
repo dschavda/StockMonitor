@@ -81,6 +81,8 @@ def parse_nse_fo_universe(text):
         for raw in reader:
             symbol = str(raw.get(symbol_field) or "").strip().upper()
             company_name = str(raw.get(name_field) or "").strip()
+            if symbol == "SYMBOL":
+                continue
             if not symbol and not company_name:
                 continue
             if (symbol in NSE_FO_INDEX_SYMBOLS or " " in symbol
@@ -738,13 +740,13 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
     freshness = None
     if mode == "day":
         is_session, reason = trading_day(local_now.date(), holidays)
-        if is_session:
+        if is_session and local_now.time() >= MARKET_OPEN:
             histories, failures = fetch_day_rows(rows, pause, request_history)
             hits, counts, status = scan_intraday(histories, rows, local_now, holidays)
         else:
             histories, failures, hits = {}, {}, []
             counts = {"requested": len(rows), "scanned": 0, "failed": 0, "5m": 0, "15m": 0}
-            status = reason
+            status = reason if not is_session else "Before NSE session"
         output = DEFAULT_DAY_OUTPUT
         as_of = local_now.isoformat(timespec="minutes")
         counts["failed"] = len(failures)

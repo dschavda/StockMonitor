@@ -439,7 +439,7 @@ def run(args, request_batch=None, now=None):
     data_by_timeframe = {}
     confirmations = {}
     failures = {}
-    if is_session:
+    if is_session and now_local.time() >= MARKET_OPEN:
         for interval in TIMEFRAMES:
             data, failed = fetch_intraday(rows, interval, args.pause, request_batch)
             data_by_timeframe[interval] = data
