@@ -192,9 +192,12 @@ def run_timemachine(request: TimeMachineRequest):
     engine = _timemachine_module()
     if request.replays < 1 or request.replays > 100000:
         raise HTTPException(status_code=422, detail="Replays must be between 1 and 100,000.")
+    yahoo_symbol = request.symbol.strip().upper()
+    if not yahoo_symbol.endswith(".NS"):
+        yahoo_symbol += ".NS"
     args = argparse.Namespace(
         plan="trader/plan.json",
-        symbol=request.symbol,
+        symbol=yahoo_symbol,
         side=request.side,
         date=request.date,
         entry=request.entry,
