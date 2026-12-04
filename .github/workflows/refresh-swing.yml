@@ -2,8 +2,8 @@ name: Refresh swing scans
 
 on:
   schedule:
-    # 09:45 through 15:45 IST (UTC is 5 hours 30 minutes behind IST).
     - cron: "15 4-10 * * 1-5"
+      # Runs hourly from 09:45 to 15:45 IST (04:15 to 10:15 UTC).
   workflow_dispatch:
 
 permissions:
