@@ -498,7 +498,8 @@ def _intraday_hit(row, interval, bars, previous_close=None):
     }
 
 
-def scan_intraday(raw_by_symbol, rows, now=None, holidays=None):
+def scan_intraday(raw_by_symbol, rows, now=None, holidays=None,
+                  min_score=0, min_rv=0.0):
     local_now = now_ist(now)
     calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
     is_session, reason = trading_day(local_now.date(), calendar)
@@ -527,7 +528,7 @@ def scan_intraday(raw_by_symbol, rows, now=None, holidays=None):
             counts["scanned"] += 1
         for interval, bars in ((5, bars_5m), (15, bars_15m)):
             hit = _intraday_hit(row, interval, bars, previous_close)
-            if hit:
+            if hit and hit["score"] >= min_score and hit["relative_volume"] >= min_rv:
                 hits.append(hit)
                 counts["%dm" % interval] += 1
     hits.sort(key=lambda hit: (-hit["score"], hit["symbol"], hit["timeframe"]))
@@ -739,7 +740,7 @@ def write_json(path, document):
 
 def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
         pause=DEFAULT_PAUSE, now=None,
-        request_history=None):
+        request_history=None, min_score=0, min_rv=0.0):
     all_rows = fetch_nse_fo_universe()
     rows = select_rows(all_rows, symbols, limit)
     local_now = now_ist(now)
@@ -752,7 +753,8 @@ def run(mode, calendar_path=DEFAULT_CALENDAR, symbols=None, limit=None,
     signal_session_date = None
     if mode == "day":
         histories, failures = fetch_day_rows(rows, pause, request_history)
-        hits, counts, status = scan_intraday(histories, rows, local_now, holidays)
+        hits, counts, status = scan_intraday(histories, rows, local_now, holidays,
+                                             min_score=min_score, min_rv=min_rv)
         signal_session_date = counts["signal_session_date"]
         output = DEFAULT_DAY_OUTPUT
         as_of = local_now.isoformat(timespec="minutes")
@@ -815,12 +817,17 @@ def main(argv=None):
     parser.add_argument("--out", help="JSON output path (mode-specific default)")
     parser.add_argument("--pause", type=float, default=DEFAULT_PAUSE,
                         help="seconds between Yahoo requests")
+    parser.add_argument("--min-score", type=int, default=0,
+                        help="minimum setup score to publish (0 = all)")
+    parser.add_argument("--min-rv", type=float, default=0.0,
+                        help="minimum relative volume on breakout bar (0 = all)")
     args = parser.parse_args(argv)
     if args.pause < 0:
         parser.error("--pause cannot be negative")
     try:
         document = run(
-            args.mode, args.calendar, args.symbols, args.limit, args.pause
+            args.mode, args.calendar, args.symbols, args.limit, args.pause,
+            min_score=args.min_score, min_rv=args.min_rv
         )
         output = args.out or document["default_output"]
         write_json(output, document)

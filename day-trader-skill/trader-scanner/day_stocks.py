@@ -325,7 +325,7 @@ def breakout_for_latest(bars, interval, lookback=DEFAULT_LOOKBACK):
 
 
 def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEFAULT_LOOKBACK,
-                  confirmations=None):
+                  confirmations=None, min_score=0, min_rv=0.0):
     now_local = _now_ist(now)
     calendar = holidays if holidays is not None else load_holidays(DEFAULT_CALENDAR)
     is_session, reason = trading_day(now_local.date(), calendar)
@@ -368,7 +368,7 @@ def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEF
             )
             breakout = breakout_for_latest(confirm_bars, interval, lookback)
             if breakout:
-                hits.append({
+                hit = {
                     "symbol": row["symbol"],
                     "company_name": row["company_name"],
                     "yahoo_symbol": row["yahoo_symbol"],
@@ -384,12 +384,18 @@ def scan_intraday(data_by_timeframe, rows, now=None, holidays=None, lookback=DEF
                         "Latest completed %s candle closed above the previous %d-candle high."
                         % (interval, lookback)
                     ),
-                })
-        counts["timeframes"][interval] = {
-            "scanned": timeframe_scanned,
-            "hits": sum(hit["timeframe"] == interval for hit in hits),
-            "interval_minutes": minutes,
-        }
+                }
+                hit["score"] = min(100, 25)
+                if breakout["relative_volume"] is not None and breakout["relative_volume"] >= 1.2:
+                    hit["score"] += 25
+                if breakout["breakout_pct"] >= 1.0:
+                    hit["score"] += 25
+                if hit["score"] >= min_score and hit["relative_volume"] is not None and hit["relative_volume"] >= min_rv:
+                    hits.append(hit)
+                    counts["timeframes"][interval] = counts["timeframes"].get(interval, {"scanned": 0, "hits": 0, "interval_minutes": minutes})
+                    counts["timeframes"][interval]["hits"] += 1
+        counts["timeframes"][interval] = counts["timeframes"].get(interval, {"scanned": timeframe_scanned, "hits": 0, "interval_minutes": minutes})
+        counts["timeframes"][interval]["scanned"] = timeframe_scanned
     counts["scanned"] = max(
         (result["scanned"] for result in counts["timeframes"].values()), default=0
     )
@@ -466,7 +472,8 @@ def run(args, request_batch=None, now=None):
         for symbol, message in confirm_failed.items():
             failures.setdefault(symbol, {})[interval] = message
     hits, counts = scan_intraday(
-        data_by_timeframe, rows, now_local, holidays, args.lookback, confirmations
+        data_by_timeframe, rows, now_local, holidays, args.lookback, confirmations,
+        min_score=args.min_score, min_rv=args.min_rv
     )
     counts["failed"] = len(failures)
     counts["universe"] = len(rows)
@@ -506,6 +513,10 @@ def main(argv=None):
                         help="prior completed candles used for breakout high (default: 3)")
     parser.add_argument("--pause", type=float, default=DEFAULT_PAUSE,
                         help="seconds between Yahoo request batches")
+    parser.add_argument("--min-score", type=int, default=0,
+                        help="minimum setup score to publish (0 = all)")
+    parser.add_argument("--min-rv", type=float, default=0.0,
+                        help="minimum relative volume on breakout bar (0 = all)")
     parser.add_argument("--json", action="store_true", help="print the complete JSON result")
     args = parser.parse_args(argv)
     if args.lookback < 1:
