@@ -10,6 +10,7 @@ import argparse
 import csv
 import datetime
 from contextlib import closing
+import http.cookiejar
 import io
 import json
 import math
@@ -18,6 +19,7 @@ import sqlite3
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -35,7 +37,12 @@ BHAVCOPY_URL = (
     "https://nsearchives.nseindia.com/content/cm/"
     "BhavCopy_NSE_CM_0_0_0_{date}_F_0000.csv.zip"
 )
-USER_AGENT = "Mozilla/5.0 (compatible; StockMonitor/1.0)"
+NSE_HOME = "https://www.nseindia.com/"
+NSE_REPORTS_URL = "https://www.nseindia.com/api/daily-reports?key=CM"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 COLUMN_ALIASES = {
     "date": ("TradDt", "TIMESTAMP"),
     "symbol": ("TckrSymb", "SYMBOL"),
@@ -62,25 +69,84 @@ def archive_url(day):
     return BHAVCOPY_URL.format(date=day.strftime("%Y%m%d"))
 
 
-def fetch_bhavcopy(day, timeout=30):
+def _nse_opener(timeout):
+    cookies = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
     request = urllib.request.Request(
-        archive_url(day),
+        NSE_HOME,
+        headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+    )
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            response.read(1024)
+    except (urllib.error.URLError, OSError) as exc:
+        raise SwingError("could not initialize NSE session: %s" % exc)
+    return opener
+
+
+def _read_nse(opener, url, accept, referer, timeout):
+    request = urllib.request.Request(
+        url,
         headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/zip,application/octet-stream,*/*",
-            "Referer": "https://www.nseindia.com/",
+            "User-Agent": USER_AGENT, "Accept": accept,
+            "Referer": referer, "X-Requested-With": "XMLHttpRequest",
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with opener.open(request, timeout=timeout) as response:
             return response.read()
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             exc.close()
             return None
-        raise SwingError("NSE bhavcopy returned HTTP %d for %s" % (exc.code, day))
+        code = exc.code
+        exc.close()
+        raise SwingError("NSE returned HTTP %d for %s" % (code, url))
     except (urllib.error.URLError, OSError) as exc:
-        raise SwingError("could not download NSE bhavcopy for %s: %s" % (day, exc))
+        raise SwingError("NSE request failed for %s: %s" % (url, exc))
+
+
+def fetch_daily_reports(opener, timeout=30):
+    """Resolve NSE's published CM bhavcopy links and their official session dates."""
+    payload = _read_nse(
+        opener, NSE_REPORTS_URL, "application/json,*/*",
+        NSE_HOME, timeout,
+    )
+    if payload is None:
+        raise SwingError("NSE daily-reports API returned 404")
+    try:
+        document = json.loads(payload.decode("utf-8-sig"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise SwingError("NSE daily-reports API did not return JSON: %s" % exc)
+    if not isinstance(document, dict):
+        raise SwingError("NSE daily-reports API returned an unexpected response")
+    files = {}
+    for day_type in ("CurrentDay", "PreviousDay"):
+        for item in document.get(day_type) or []:
+            if item.get("fileKey") != "CM-UDIFF-BHAVCOPY-CSV":
+                continue
+            try:
+                day = datetime.datetime.strptime(
+                    item["tradingDate"], "%d-%b-%Y"
+                ).date()
+                path = item["filePath"]
+                name = item["fileActlName"]
+            except (KeyError, TypeError, ValueError):
+                raise SwingError("NSE daily-reports API returned incomplete bhavcopy metadata")
+            files[day] = urllib.parse.urljoin(path.rstrip("/") + "/", name)
+    return files
+
+
+def fetch_bhavcopy(day, timeout=30, opener=None, reports=None):
+    """Download a dated archive, preferring the link published by NSE."""
+    opener = opener or _nse_opener(timeout)
+    reports = reports or {}
+    url = reports.get(day) or archive_url(day)
+    referer = NSE_REPORTS_URL if day in reports else NSE_HOME
+    return _read_nse(
+        opener, url, "application/zip,application/octet-stream,*/*",
+        referer, timeout,
+    )
 
 
 def _csv_text(payload):
@@ -276,6 +342,13 @@ def refresh_bhavcopies(path, symbols, expected_date, backfill_days=0, pause=0.25
     initialize_database(path)
     attempted = set()
     request_count = [0]
+    opener = _nse_opener(30)
+    try:
+        reports = fetch_daily_reports(opener)
+    except SwingError as exc:
+        reports = {}
+        if progress:
+            progress("  NSE daily-reports API unavailable; using dated archive URLs: %s" % exc)
 
     def fetch_day(day):
         if day in attempted:
@@ -287,7 +360,7 @@ def refresh_bhavcopies(path, symbols, expected_date, backfill_days=0, pause=0.25
         if request_count[0] and pause:
             time.sleep(pause)
         request_count[0] += 1
-        payload = fetch_bhavcopy(day)
+        payload = fetch_bhavcopy(day, opener=opener, reports=reports)
         if payload is None:
             if progress:
                 progress("  NSE bhavcopy not published for %s" % day.isoformat())
