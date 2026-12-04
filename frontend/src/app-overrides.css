@@ -14,3 +14,18 @@
 
 .fetch-note { margin-top: 12px; }
 .scan-table { min-width: 900px; }
+.timemachine-grid { margin-top: 13px; }
+.timemachine-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.timemachine-form label { display: grid; gap: 5px; color: #565b6a; font-size: 11px; font-weight: 650; }
+.timemachine-form input, .timemachine-form select { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--text); font-size: 12px; }
+.timemachine-candidate, .timemachine-form .timemachine-candidate { grid-column: 1 / -1; margin: 0; }
+.timemachine-submit { grid-column: 1 / -1; justify-self: start; }
+.timemachine-error { margin-top: 12px; }
+.timemachine-verdict { color: var(--purple-dark) !important; font-weight: 700; }
+.timemachine-history { margin-top: 13px; padding: 16px; }
+.timemachine-history .section-title { margin-bottom: 12px; }
+
+@media (max-width: 640px) {
+  .timemachine-form { grid-template-columns: 1fr; }
+  .timemachine-form label, .timemachine-candidate, .timemachine-submit { grid-column: 1; }
+}

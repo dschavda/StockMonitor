@@ -5,16 +5,20 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import base64
+import argparse
+import importlib.util
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = PROJECT_ROOT / "day-trader-skill" / "trader"
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
+TIMEMACHINE_SCRIPT = PROJECT_ROOT / "day-trader-skill" / "trader-timemachine" / "timemachine.py"
 
 RESULT_FILES = {
     "scanner": ("watchlist.json", r"python day-trader-skill\trader-scanner\scan.py daily"),
@@ -26,6 +30,19 @@ RESULT_FILES = {
 }
 FO_SCANNERS = {"dayshorts", "swingshorts", "daylongs", "swinglongs"}
 _SCAN_CACHE = {}
+_TIMEMACHINE_MODULE = None
+
+
+class TimeMachineRequest(BaseModel):
+    symbol: str
+    date: str
+    entry: float
+    stop: float
+    target: float
+    entry_time: str
+    side: str = "buy"
+    replays: int = 10000
+    seed: int = 19
 
 
 def _cache_seconds():
@@ -104,7 +121,7 @@ app = FastAPI(title="StockMonitor API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -156,6 +173,48 @@ def get_scan_results(scanner: str):
             ),
         )
     return document
+
+
+def _timemachine_module():
+    global _TIMEMACHINE_MODULE
+    if _TIMEMACHINE_MODULE is None:
+        spec = importlib.util.spec_from_file_location("stockmonitor_timemachine", TIMEMACHINE_SCRIPT)
+        if spec is None or spec.loader is None:
+            raise HTTPException(status_code=500, detail="Could not load the Time Machine engine.")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _TIMEMACHINE_MODULE = module
+    return _TIMEMACHINE_MODULE
+
+
+@app.post("/api/timemachine")
+def run_timemachine(request: TimeMachineRequest):
+    engine = _timemachine_module()
+    if request.replays < 1 or request.replays > 100000:
+        raise HTTPException(status_code=422, detail="Replays must be between 1 and 100,000.")
+    args = argparse.Namespace(
+        plan="trader/plan.json",
+        symbol=request.symbol,
+        side=request.side,
+        date=request.date,
+        entry=request.entry,
+        stop=request.stop,
+        target=request.target,
+        entry_time=request.entry_time,
+        setup="orb",
+        or_minutes=15,
+        stop_rule="auto",
+        replays=request.replays,
+        seed=request.seed,
+        window=2,
+        until=None,
+        offline=None,
+        now=None,
+    )
+    try:
+        return engine.compute(args)
+    except engine.TMError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 if FRONTEND_DIST.is_dir():

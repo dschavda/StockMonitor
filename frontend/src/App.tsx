@@ -3,17 +3,13 @@ import { useEffect, useMemo, useState } from "react";
 type JsonRecord = Record<string, unknown>;
 type ScanData = JsonRecord & { hits: JsonRecord[] };
 type ScannerId = "scanner" | "daylongs" | "swinglongs" | "dayshorts" | "swingshorts";
-type ViewId =
-  | ScannerId
-  | "news"
-  | "alerts"
-  | "market";
+type ViewId = ScannerId | "news" | "alerts" | "market" | "timemachine";
 type View = {
   id: ViewId;
   label: string;
   title: string;
   description: string;
-  kind: "scanner" | "reference";
+  kind: "scanner" | "reference" | "timemachine";
   endpoint?: string;
   status?: string;
   script?: string;
@@ -94,6 +90,13 @@ const VIEWS: View[] = [
       "python day-trader-skill\\trader-scanner\\scan.py universe",
       "python day-trader-skill\\trader-scanner\\scan.py refresh-calendar",
     ],
+  },
+  {
+    id: "timemachine",
+    label: "Time Machine",
+    title: "Time Machine",
+    description: "Replay a planned NSE day trade against recent 5-minute sessions.",
+    kind: "timemachine",
   },
 ];
 
@@ -315,7 +318,7 @@ function App() {
           </section>
           <section className="nav-group">
             <h2 className="nav-group-title">Research tools</h2>
-            {VIEWS.filter((item) => item.kind === "reference").map((item) => (
+            {VIEWS.filter((item) => item.kind !== "scanner").map((item) => (
               <button
                 className="side-link"
                 type="button"
@@ -341,7 +344,7 @@ function App() {
       <main className="content-main">
         <section className="hero">
           <div>
-            <div className="eyebrow">{view.kind === "scanner" ? "NSE research results" : "Tool reference"}</div>
+            <div className="eyebrow">{view.kind === "scanner" ? "NSE research results" : view.kind === "timemachine" ? "Trade replay" : "Tool reference"}</div>
             <h1>{view.title}</h1>
             <p className="subtitle">{view.description}</p>
           </div>
@@ -372,6 +375,8 @@ function App() {
             scanner={view.id as ScannerId}
             command={commandFor(view)}
           />
+        ) : view.kind === "timemachine" ? (
+          <TimeMachinePanel />
         ) : (
           <ReferencePanel view={view} />
         )}
@@ -536,6 +541,184 @@ function Stat(props: { label: string; value: string; sub?: string; tone?: "fresh
       <span className="stat-value">{props.value}</span>
       {props.sub && <span className="stat-sub">{props.sub}</span>}
     </div>
+  );
+}
+
+function TimeMachinePanel() {
+  const [candidates, setCandidates] = useState<ScanData | null>(null);
+  const [selectedSymbol, setSelectedSymbol] = useState("");
+  const [date, setDate] = useState("");
+  const [entry, setEntry] = useState("");
+  const [entryTime, setEntryTime] = useState("");
+  const [stop, setStop] = useState("");
+  const [target, setTarget] = useState("");
+  const [result, setResult] = useState<JsonRecord | null>(null);
+  const [loadError, setLoadError] = useState("");
+  const [runError, setRunError] = useState("");
+  const [loadingCandidates, setLoadingCandidates] = useState(true);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function fetchCandidates() {
+      try {
+        const response = await fetch("/api/scans/daylongs", { cache: "no-store", signal: controller.signal });
+        const body: unknown = await response.json();
+        if (!response.ok) {
+          const detail = isRecord(body) ? asText(body.detail) : "";
+          throw new Error(detail || `Request failed with HTTP ${response.status}.`);
+        }
+        if (!isScanData(body)) throw new Error("The DayLongs API returned invalid results.");
+        setCandidates(body);
+        setDate(asText(body.signal_session_date));
+        const firstHit = body.hits[0];
+        if (firstHit) {
+          setSelectedSymbol(asText(firstHit.symbol));
+          setEntry(String(asNumber(firstHit.latest_price) ?? ""));
+        }
+      } catch (reason) {
+        if (!controller.signal.aborted) setLoadError(reason instanceof Error ? reason.message : "Could not load DayLongs candidates.");
+      } finally {
+        if (!controller.signal.aborted) setLoadingCandidates(false);
+      }
+    }
+    void fetchCandidates();
+    return () => controller.abort();
+  }, []);
+
+  const selected = candidates?.hits.find((hit) => asText(hit.symbol) === selectedSymbol);
+  const history = result && isRecord(result.history) ? result.history : null;
+  const mc = result && isRecord(result.mc) ? result.mc : null;
+  const trades = Array.isArray(history?.trades) ? history.trades.filter(isRecord) : [];
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setRunning(true);
+    setRunError("");
+    setResult(null);
+    try {
+      const response = await fetch("/api/timemachine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          symbol: selectedSymbol,
+          date,
+          entry: Number(entry),
+          entry_time: entryTime,
+          stop: Number(stop),
+          target: Number(target),
+        }),
+      });
+      const body: unknown = await response.json();
+      if (!response.ok) {
+        const detail = isRecord(body) ? asText(body.detail) : "";
+        throw new Error(detail || `Replay failed with HTTP ${response.status}.`);
+      }
+      if (!isRecord(body) || !isRecord(body.mc) || !isRecord(body.plan)) {
+        throw new Error("The Time Machine API returned an invalid result.");
+      }
+      setResult(body);
+    } catch (reason) {
+      setRunError(reason instanceof Error ? reason.message : "Could not run the replay.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  function chooseSymbol(symbol: string) {
+    setSelectedSymbol(symbol);
+    const hit = candidates?.hits.find((row) => asText(row.symbol) === symbol);
+    setEntry(String(asNumber(hit?.latest_price) ?? ""));
+    setResult(null);
+  }
+
+  return (
+    <>
+      <div className="notice ready fetch-note">
+        Uses the existing NSE Time Machine engine and recent 5-minute Yahoo bars. DayLongs fills the symbol, session date, and saved price; add your planned entry time, stop, and target to run the replay. The scan row alone is not a trade plan.
+      </div>
+      <div className="module-grid timemachine-grid">
+        <section className="card">
+          <div className="section-title">Replay a trade</div>
+          {loadingCandidates ? <p>Loading DayLongs candidates…</p> : loadError ? <div className="error" role="alert">{loadError}</div> : (
+            <form className="timemachine-form" onSubmit={submit}>
+              <label>DayLongs symbol
+                <select value={selectedSymbol} onChange={(event) => chooseSymbol(event.currentTarget.value)} required>
+                  {candidates?.hits.map((hit, index) => {
+                    const symbol = asText(hit.symbol);
+                    return <option value={symbol} key={`${symbol}-${index}`}>{symbol} · {asText(hit.company_name)}</option>;
+                  })}
+                </select>
+              </label>
+              <label>Session date
+                <input type="date" value={date} onChange={(event) => setDate(event.currentTarget.value)} required />
+              </label>
+              <label>Entry price (₹)
+                <input type="number" min="0.01" step="0.01" value={entry} onChange={(event) => setEntry(event.currentTarget.value)} required />
+              </label>
+              <label>Entry bar close (IST)
+                <input type="time" min="09:20" max="15:25" step="300" value={entryTime} onChange={(event) => setEntryTime(event.currentTarget.value)} required />
+              </label>
+              <label>Stop (₹)
+                <input type="number" min="0.01" step="0.01" value={stop} onChange={(event) => setStop(event.currentTarget.value)} required />
+              </label>
+              <label>Target (₹)
+                <input type="number" min="0.01" step="0.01" value={target} onChange={(event) => setTarget(event.currentTarget.value)} required />
+              </label>
+              {selected && <p className="timemachine-candidate">Selected scan setup: {setupText(selected)} · saved price {formatCell(asNumber(selected.latest_price), "price")}</p>}
+              <button className="button timemachine-submit" type="submit" disabled={running || !selectedSymbol}>
+                {running ? "Replaying 10,000 sessions…" : "Run Time Machine"}
+              </button>
+            </form>
+          )}
+        </section>
+        <section className="card">
+          <div className="section-title">About this replay</div>
+          <p>Each run uses the selected entry, stop, target, and time with the same 15-minute opening-range rule used by the engine’s historical replay.</p>
+          <p>Results use 10,000 simulated paths by default and the stock’s recent full sessions for context. Yahoo data can lag; this is a simulation, not a prediction.</p>
+          {runError && <div className="error timemachine-error" role="alert">{runError}</div>}
+        </section>
+      </div>
+      {result && mc && (
+        <>
+          <section className="stats" aria-label="Time Machine summary">
+            <Stat label="Target first" value={`${((asNumber(mc.p_target) ?? 0) * 100).toFixed(1)}%`} />
+            <Stat label="Stop first" value={`${((asNumber(mc.p_stop) ?? 0) * 100).toFixed(1)}%`} />
+            <Stat label="Neither by close" value={`${((asNumber(mc.p_neither) ?? 0) * 100).toFixed(1)}%`} />
+            <Stat label="Green at close" value={`${((asNumber(mc.p_green) ?? 0) * 100).toFixed(1)}%`} />
+          </section>
+          <section className="module-grid timemachine-grid">
+            <div className="card">
+              <div className="section-title">Replay outcomes</div>
+              <p>Price at close: median ₹{asText(mc.median_close)}, 90% between ₹{asText(mc.p5_close)} and ₹{asText(mc.p95_close)}.</p>
+              <p>Average R: {asText(mc.avg_R)} · {asText(mc.replays)} replays · seed {asText(mc.seed)}.</p>
+              <p className="timemachine-verdict">{asText(result.verdict)}</p>
+              {Array.isArray(result.verdict_notes) && result.verdict_notes.map((note, index) => <p key={index}>{asText(note)}</p>)}
+            </div>
+            <div className="card">
+              <div className="section-title">Real session history</div>
+              {asText(history?.note)
+                ? <p>{asText(history?.note)}</p>
+                : <p>{asText(history?.triggered)} triggered trades across {asText(history?.sessions)} sessions; {asText(history?.target)} targets, {asText(history?.stop)} stops, {asText(history?.close)} closed. Average R {asText(history?.avg_R)}.</p>}
+              <p>{asText(result.note)}</p>
+            </div>
+          </section>
+          {trades.length > 0 && (
+            <section className="panel timemachine-history">
+              <div className="section-title">Historical trades</div>
+              <div className="table-wrap"><table className="scan-table">
+                <thead><tr><th>Date</th><th>Entry time</th><th>Entry</th><th>Stop</th><th>Target</th><th>Outcome</th><th>R</th></tr></thead>
+                <tbody>{trades.map((trade, index) => <tr key={`${asText(trade.date)}-${index}`}>
+                  <td>{asText(trade.date)}</td><td>{asText(trade.time)}</td><td>{formatCell(asNumber(trade.entry), "price")}</td>
+                  <td>{formatCell(asNumber(trade.stop), "price")}</td><td>{formatCell(asNumber(trade.target), "price")}</td>
+                  <td>{asText(trade.outcome)}</td><td>{asText(trade.R)}</td>
+                </tr>)}</tbody>
+              </table></div>
+            </section>
+          )}
+        </>
+      )}
+    </>
   );
 }
 
