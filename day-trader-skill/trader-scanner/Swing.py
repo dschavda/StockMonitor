@@ -70,18 +70,13 @@ def archive_url(day):
 
 
 def _nse_opener(timeout):
+    """Create a cookie-capable opener without requiring a homepage request.
+
+    NSE may deny the homepage to hosted CI addresses even when its archive
+    files are reachable, so do not make a homepage 403 fatal to the scan.
+    """
     cookies = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
-    request = urllib.request.Request(
-        NSE_HOME,
-        headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
-    )
-    try:
-        with opener.open(request, timeout=timeout) as response:
-            response.read(1024)
-    except (urllib.error.URLError, OSError) as exc:
-        raise SwingError("could not initialize NSE session: %s" % exc)
-    return opener
+    return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
 
 
 def _read_nse(opener, url, accept, referer, timeout):
