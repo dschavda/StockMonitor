@@ -54,15 +54,15 @@ setup, score, explanation, and illustrative ATR-based entry zone, stop, target,
 and risk/reward. Missing quote metadata remains unavailable. Yahoo data is
 unofficial and may be delayed or rate-limited.
 
-`Swing.py` is the NSE EOD alternative. It downloads the official NSE CM UDiFF
-bhavcopy archive, stores normalized daily candles in
-`trader\swing.sqlite3`, and applies the same completed-candle swing rules. Run
-it once with `--backfill-days 260` to build enough history for the 200-day and
-weekly indicators; later runs only fetch the expected latest session. The
-refresh workflow preserves the SQLite history between runs. NSE archives can
-be delayed after the close: the scanner checks the archive date, marks missing
-sessions stale, and excludes setups without a candle for the expected session.
-NIFTY 50 relative strength is unavailable in this EOD-only version.
+`Swing.py` is the BSE EOD scanner. It downloads the official BSE CM UDiFF
+bhavcopy CSV, maps BSE rows to NIFTY 500 members by ISIN, stores daily candles
+in `trader\bse_swing.sqlite3`, and applies the same completed-candle swing rules.
+Run it once with `--backfill-days 260` to build enough history for the 200-day
+and weekly indicators; later runs only fetch the expected latest session. The
+refresh workflow preserves the SQLite history between runs. BSE archives can
+be delayed after the close: the scanner checks the BSE archive date, marks
+missing sessions stale, and excludes setups without a candle for the expected
+session. NIFTY 50 relative strength is unavailable in this EOD-only version.
 
 Only NSE NIFTY 500 members are accepted; `RELIANCE` resolves to
 `RELIANCE.NS`, while unrelated tickers such as `AAPL` are rejected. Use

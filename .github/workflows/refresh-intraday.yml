@@ -20,12 +20,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Restore NSE swing history
+      - name: Restore BSE swing history
         uses: actions/cache@v4
         with:
-          path: day-trader-skill/trader/swing.sqlite3
-          key: nse-swing-history-${{ github.run_id }}
-          restore-keys: nse-swing-history-
+          path: day-trader-skill/trader/bse_swing.sqlite3
+          key: bse-swing-history-${{ github.run_id }}
+          restore-keys: bse-swing-history-
 
       - name: Run scanner
         run: |

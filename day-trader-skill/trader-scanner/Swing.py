@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""NSE end-of-day bhavcopy swing scanner.
+"""BSE end-of-day bhavcopy swing scanner.
 
-Downloads official NSE CM UDiFF bhavcopies, keeps daily OHLCV in SQLite, and
+Downloads official BSE CM bhavcopies, keeps daily OHLCV in SQLite, and
 uses the existing explainable swing rules. Run with --backfill-days 260 once
-to seed enough NSE history for the indicators.
+to seed enough history for the indicators.
 """
 
 import argparse
 import csv
 import datetime
 from contextlib import closing
-import http.cookiejar
 import io
 import json
 import math
@@ -19,7 +18,6 @@ import sqlite3
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 import zipfile
 
@@ -34,18 +32,16 @@ import scan
 from trader_market import MarketDataError, UTC, latest_completed_session, read_nifty500
 
 BHAVCOPY_URL = (
-    "https://nsearchives.nseindia.com/content/cm/"
-    "BhavCopy_NSE_CM_0_0_0_{date}_F_0000.csv.zip"
+    "https://www.bseindia.com/download/BhavCopy/Equity/"
+    "BhavCopy_BSE_CM_0_0_0_{date}_F_0000.CSV"
 )
-NSE_HOME = "https://www.nseindia.com/"
-NSE_REPORTS_URL = "https://www.nseindia.com/api/daily-reports?key=CM"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 COLUMN_ALIASES = {
     "date": ("TradDt", "TIMESTAMP"),
-    "symbol": ("TckrSymb", "SYMBOL"),
+    "isin": ("ISIN",),
     "series": ("SctySrs", "SERIES"),
     "open": ("OpnPric", "OPEN"),
     "high": ("HghPric", "HIGH"),
@@ -53,8 +49,7 @@ COLUMN_ALIASES = {
     "close": ("ClsPric", "CLOSE"),
     "volume": ("TtlTradgVol", "TOTTRDQTY"),
 }
-SERIES = {"EQ", "BE"}
-DEFAULT_DATABASE = os.path.join(ROOT, "trader", "swing.sqlite3")
+DEFAULT_DATABASE = os.path.join(ROOT, "trader", "bse_swing.sqlite3")
 DEFAULT_OUTPUT = os.path.join(ROOT, "trader", "watchlist.json")
 DEFAULT_UNIVERSE = os.path.join(ROOT, "trader", "universe.csv")
 MIN_HISTORY_DAYS = scan.MIN_DAILY_BARS
@@ -69,26 +64,16 @@ def archive_url(day):
     return BHAVCOPY_URL.format(date=day.strftime("%Y%m%d"))
 
 
-def _nse_opener(timeout):
-    """Create a cookie-capable opener without requiring a homepage request.
-
-    NSE may deny the homepage to hosted CI addresses even when its archive
-    files are reachable, so do not make a homepage 403 fatal to the scan.
-    """
-    cookies = http.cookiejar.CookieJar()
-    return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
-
-
-def _read_nse(opener, url, accept, referer, timeout):
+def fetch_bhavcopy(day, timeout=30, opener=None):
+    """Download the official BSE UDiFF cash-market CSV for a session."""
+    url = archive_url(day)
     request = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": USER_AGENT, "Accept": accept,
-            "Referer": referer, "X-Requested-With": "XMLHttpRequest",
-        },
+        headers={"User-Agent": USER_AGENT, "Accept": "text/csv,application/octet-stream,*/*"},
     )
     try:
-        with opener.open(request, timeout=timeout) as response:
+        response_context = opener.open(request, timeout=timeout) if opener else urllib.request.urlopen(request, timeout=timeout)
+        with response_context as response:
             return response.read()
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
@@ -96,52 +81,9 @@ def _read_nse(opener, url, accept, referer, timeout):
             return None
         code = exc.code
         exc.close()
-        raise SwingError("NSE returned HTTP %d for %s" % (code, url))
+        raise SwingError("BSE returned HTTP %d for %s" % (code, url))
     except (urllib.error.URLError, OSError) as exc:
-        raise SwingError("NSE request failed for %s: %s" % (url, exc))
-
-
-def fetch_daily_reports(opener, timeout=30):
-    """Resolve NSE's published CM bhavcopy links and their official session dates."""
-    payload = _read_nse(
-        opener, NSE_REPORTS_URL, "application/json,*/*",
-        NSE_HOME, timeout,
-    )
-    if payload is None:
-        raise SwingError("NSE daily-reports API returned 404")
-    try:
-        document = json.loads(payload.decode("utf-8-sig"))
-    except (UnicodeDecodeError, ValueError) as exc:
-        raise SwingError("NSE daily-reports API did not return JSON: %s" % exc)
-    if not isinstance(document, dict):
-        raise SwingError("NSE daily-reports API returned an unexpected response")
-    files = {}
-    for day_type in ("CurrentDay", "PreviousDay"):
-        for item in document.get(day_type) or []:
-            if item.get("fileKey") != "CM-UDIFF-BHAVCOPY-CSV":
-                continue
-            try:
-                day = datetime.datetime.strptime(
-                    item["tradingDate"], "%d-%b-%Y"
-                ).date()
-                path = item["filePath"]
-                name = item["fileActlName"]
-            except (KeyError, TypeError, ValueError):
-                raise SwingError("NSE daily-reports API returned incomplete bhavcopy metadata")
-            files[day] = urllib.parse.urljoin(path.rstrip("/") + "/", name)
-    return files
-
-
-def fetch_bhavcopy(day, timeout=30, opener=None, reports=None):
-    """Download a dated archive, preferring the link published by NSE."""
-    opener = opener or _nse_opener(timeout)
-    reports = reports or {}
-    url = reports.get(day) or archive_url(day)
-    referer = NSE_REPORTS_URL if day in reports else NSE_HOME
-    return _read_nse(
-        opener, url, "application/zip,application/octet-stream,*/*",
-        referer, timeout,
-    )
+        raise SwingError("BSE request failed for %s: %s" % (url, exc))
 
 
 def _csv_text(payload):
@@ -151,16 +93,16 @@ def _csv_text(payload):
             with zipfile.ZipFile(stream) as archive:
                 members = [name for name in archive.namelist() if name.lower().endswith(".csv")]
                 if len(members) != 1:
-                    raise SwingError("NSE bhavcopy archive must contain exactly one CSV")
+                    raise SwingError("BSE bhavcopy archive must contain exactly one CSV")
                 return archive.read(members[0]).decode("utf-8-sig")
         except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as exc:
-            raise SwingError("could not read NSE bhavcopy ZIP: %s" % exc)
+                raise SwingError("could not read BSE bhavcopy ZIP: %s" % exc)
     try:
         text = payload.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
-        raise SwingError("NSE bhavcopy is not UTF-8 CSV: %s" % exc)
+        raise SwingError("BSE bhavcopy is not UTF-8 CSV: %s" % exc)
     if text.lstrip().lower().startswith(("<!doctype html", "<html")):
-        raise SwingError("NSE returned an HTML page instead of a bhavcopy CSV/ZIP")
+        raise SwingError("BSE returned an HTML page instead of a bhavcopy CSV")
     return text
 
 
@@ -187,57 +129,68 @@ def _session_date(value, symbol):
             return datetime.datetime.strptime(value, pattern).date().isoformat()
         except ValueError:
             continue
-    raise SwingError("invalid trading date %r in NSE bhavcopy for %s" % (value, symbol))
+    raise SwingError("invalid trading date %r in BSE bhavcopy for %s" % (value, symbol))
 
 
 def _number(value, field, symbol):
     try:
         number = float((value or "").strip())
     except (TypeError, ValueError):
-        raise SwingError("invalid %s in NSE bhavcopy for %s" % (field, symbol))
+        raise SwingError("invalid %s in BSE bhavcopy for %s" % (field, symbol))
     if not math.isfinite(number) or number < 0:
-        raise SwingError("invalid or negative %s in NSE bhavcopy for %s" % (field, symbol))
+        raise SwingError("invalid or negative %s in BSE bhavcopy for %s" % (field, symbol))
     return number
 
 
-def parse_bhavcopy(payload, session_date, symbols):
-    """Parse NSE UDiFF ZIP/CSV rows into normalized daily bars."""
+def parse_bhavcopy(payload, session_date, universe_rows):
+    """Parse BSE UDiFF rows and map listings to NIFTY 500 constituents by ISIN."""
     try:
         reader = csv.DictReader(io.StringIO(_csv_text(payload)))
     except csv.Error as exc:
-        raise SwingError("NSE bhavcopy CSV is invalid: %s" % exc)
+        raise SwingError("BSE bhavcopy CSV is invalid: %s" % exc)
     columns, missing = _column_map(reader.fieldnames)
     if missing:
         header = ", ".join((name or "").strip() for name in reader.fieldnames or [])
         raise SwingError(
-            "NSE bhavcopy has an unsupported schema; missing %s (received: %s)"
+            "BSE bhavcopy has an unsupported schema; missing %s (received: %s)"
             % (", ".join(sorted(missing)), header or "no CSV header")
         )
     headers = {name.strip().lower(): name for name in reader.fieldnames or [] if name}
     segment_column = headers.get("sgmt")
+    source_column = headers.get("src")
     instrument_type_column = headers.get("fininstrmtp")
     try:
         rows = list(reader)
     except csv.Error as exc:
-        raise SwingError("NSE bhavcopy CSV is invalid: %s" % exc)
+        raise SwingError("BSE bhavcopy CSV is invalid: %s" % exc)
 
     expected = session_date.isoformat()
-    wanted = set(symbols)
+    by_isin = {}
+    for row in universe_rows:
+        isin = (row.get("isin") or "").strip().upper()
+        if isin:
+            if isin in by_isin:
+                raise SwingError("duplicate ISIN %s in the NIFTY 500 universe" % isin)
+            by_isin[isin] = row["symbol"]
+    if not by_isin:
+        raise SwingError("NIFTY 500 universe has no ISIN values for BSE mapping")
     bars = {}
+    series_priority = {}
     for row in rows:
-        if segment_column and row.get(segment_column, "").strip().upper() not in ("CM", "C"):
+        if segment_column and row.get(segment_column, "").strip().upper() != "CM":
+            continue
+        if source_column and row.get(source_column, "").strip().upper() != "BSE":
             continue
         if instrument_type_column and row.get(instrument_type_column, "").strip().upper() not in ("STK", "STOCK"):
             continue
-        if row.get(columns["series"], "").strip().upper() not in SERIES:
-            continue
-        symbol = row.get(columns["symbol"], "").strip().upper()
-        if symbol not in wanted:
+        isin = row.get(columns["isin"], "").strip().upper()
+        symbol = by_isin.get(isin)
+        if symbol is None:
             continue
         actual_date = _session_date(row.get(columns["date"]), symbol)
         if actual_date != expected:
             raise SwingError(
-                "bhavcopy date mismatch for %s: expected %s, got %s"
+                "BSE bhavcopy date mismatch for %s: expected %s, got %s"
                 % (symbol, expected, actual_date)
             )
         opening = _number(row.get(columns["open"]), "open", symbol)
@@ -247,12 +200,17 @@ def parse_bhavcopy(payload, session_date, symbols):
         volume = int(_number(row.get(columns["volume"]), "volume", symbol))
         if min(opening, high, low, close) <= 0 or high < max(opening, low, close) or low > min(opening, high, close):
             continue
+        row_series = row.get(columns["series"], "").strip().upper()
+        priority = {"A": 3, "EQ": 2, "B": 1, "BE": 1}.get(row_series, 0)
+        if priority <= series_priority.get(symbol, -1):
+            continue
         bars[symbol] = {
             "date": expected, "open": opening, "high": high, "low": low,
             "close": close, "volume": volume,
         }
+        series_priority[symbol] = priority
     if not bars:
-        raise SwingError("NSE bhavcopy for %s contained no NIFTY 500 equity rows" % expected)
+        raise SwingError("BSE bhavcopy for %s contained no mapped NIFTY 500 equity rows" % expected)
     return bars
 
 
@@ -330,40 +288,33 @@ def load_histories(path, universe_rows):
     }
 
 
-def refresh_bhavcopies(path, symbols, expected_date, backfill_days=0, pause=0.25, progress=None):
+def refresh_bhavcopies(path, universe_rows, expected_date, backfill_days=0, pause=0.25, progress=None):
     """Fetch the expected session, then backfill missing archives if requested."""
     if not 0 <= backfill_days <= MAX_BACKFILL_DAYS:
         raise SwingError("--backfill-days must be between 0 and %d" % MAX_BACKFILL_DAYS)
     initialize_database(path)
     attempted = set()
     request_count = [0]
-    opener = _nse_opener(30)
-    try:
-        reports = fetch_daily_reports(opener)
-    except SwingError as exc:
-        reports = {}
-        if progress:
-            progress("  NSE daily-reports API unavailable; using dated archive URLs: %s" % exc)
 
     def fetch_day(day):
         if day in attempted:
             return
         attempted.add(day)
         count = stored_symbol_count(path, day)
-        if count >= max(1, int(len(symbols) * 0.95)):
+        if count >= max(1, int(len(universe_rows) * 0.95)):
             return
         if request_count[0] and pause:
             time.sleep(pause)
         request_count[0] += 1
-        payload = fetch_bhavcopy(day, opener=opener, reports=reports)
+        payload = fetch_bhavcopy(day)
         if payload is None:
             if progress:
-                progress("  NSE bhavcopy not published for %s" % day.isoformat())
+                progress("  BSE bhavcopy not published for %s" % day.isoformat())
             return
-        bars = parse_bhavcopy(payload, day, symbols)
+        bars = parse_bhavcopy(payload, day, universe_rows)
         save_bars(path, bars)
         if progress:
-            progress("  saved NSE bhavcopy for %s (%d symbols)" % (day.isoformat(), len(bars)))
+            progress("  saved BSE bhavcopy for %s (%d mapped symbols)" % (day.isoformat(), len(bars)))
 
     fetch_day(expected_date)
 
@@ -383,7 +334,7 @@ def refresh_bhavcopies(path, symbols, expected_date, backfill_days=0, pause=0.25
             day -= datetime.timedelta(days=1)
         if session_count < backfill_days:
             raise SwingError(
-                "NSE archive backfill reached %d sessions; %d were requested"
+                "BSE archive backfill reached %d sessions; %d were requested"
                 % (session_count, backfill_days)
             )
     return request_count[0]
@@ -407,8 +358,8 @@ def make_result(universe_rows, histories, now_utc, expected_date):
         latest = history["bars"][-1]
         hit["latest_price"] = latest["close"]
         hit["latest_at"] = latest["date"]
-        hit["daily_change_source"] = "nse_bhavcopy"
-        hit["signal_explanation"] += "; NSE bhavcopy EOD data; NIFTY 50 relative strength unavailable"
+        hit["daily_change_source"] = "bse_bhavcopy"
+        hit["signal_explanation"] += "; BSE bhavcopy EOD data; NIFTY 50 relative strength unavailable"
 
     ticker_dates = {
         row["symbol"]: latest_dates.get(row["symbol"])
@@ -429,7 +380,7 @@ def make_result(universe_rows, histories, now_utc, expected_date):
         "stale_hit_count": 0,
     }
     document = {
-        "created_by": "StockMonitor NSE Swing",
+        "created_by": "StockMonitor BSE Swing",
         "created_at": datetime.datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "mode": "swing",
         "timezone": "Asia/Kolkata",
@@ -439,7 +390,7 @@ def make_result(universe_rows, histories, now_utc, expected_date):
         "universe": len(universe_rows),
         "scanned": counts["scanned"],
         "failed": len(universe_rows) - len(fresh_symbols),
-        "source": "NSE official CM bhavcopy (UDiFF archive)",
+        "source": "BSE official CM bhavcopy (UDiFF archive)",
         "benchmark": None,
         "filters": {"min_price_inr": 0, "min_daily_volume": 100000},
         "note": scan.NOTE,
@@ -463,12 +414,11 @@ def write_json(path, document):
 def run(args):
     try:
         universe_rows = read_nifty500(args.universe)
-        symbols = [row["symbol"] for row in universe_rows]
         now_utc = datetime.datetime.now(UTC)
         expected = latest_completed_session(now_utc, scan.MARKET_HOLIDAYS)
-        print("Expected NSE close: %s. Fetching official bhavcopy..." % expected.isoformat())
+        print("Expected BSE close: %s. Fetching official bhavcopy..." % expected.isoformat())
         refresh_bhavcopies(
-            args.database, symbols, expected, args.backfill_days, args.pause,
+            args.database, universe_rows, expected, args.backfill_days, args.pause,
             progress=lambda message: print(message, file=sys.stderr),
         )
         histories = load_histories(args.database, universe_rows)
@@ -479,17 +429,17 @@ def run(args):
         return 1
 
     print(
-        "Scanned %s fresh NSE symbols; found %s setups. Data through %s."
+        "Scanned %s fresh BSE-mapped symbols; found %s setups. Data through %s."
         % (document["scanned"], len(document["hits"]), document["as_of"] or "unavailable")
     )
     if document["freshness"]["status"] != "fresh":
         print(
-            "WARNING: expected %s; %s symbols have no bhavcopy close for that session."
+            "WARNING: expected %s; %s symbols have no BSE bhavcopy close for that session."
             % (document["freshness"]["expected_date"], document["freshness"]["stale_ticker_count"])
         )
     if document["scanned"] == 0:
         print(
-            "No signals until at least %d completed NSE sessions are stored."
+            "No signals until at least %d completed sessions are stored."
             % MIN_HISTORY_DAYS
         )
     print("Wrote %s." % args.out)
@@ -497,15 +447,15 @@ def run(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="NSE 500 swing scan using official NSE EOD bhavcopies.")
+    parser = argparse.ArgumentParser(description="NIFTY 500 swing scan using official BSE EOD bhavcopies.")
     parser.add_argument("--universe", default=DEFAULT_UNIVERSE, help="NIFTY 500 CSV")
     parser.add_argument("--database", default=DEFAULT_DATABASE, help="SQLite history database")
     parser.add_argument("--out", default=DEFAULT_OUTPUT, help="scanner results JSON")
     parser.add_argument(
         "--backfill-days", type=int, default=0,
-        help="download enough recent NSE archive sessions to reach this many stored dates",
+        help="download enough recent BSE archive sessions to reach this many stored dates",
     )
-    parser.add_argument("--pause", type=float, default=0.25, help="seconds between NSE archive requests")
+    parser.add_argument("--pause", type=float, default=0.25, help="seconds between BSE archive requests")
     return run(parser.parse_args(argv))
 
 
