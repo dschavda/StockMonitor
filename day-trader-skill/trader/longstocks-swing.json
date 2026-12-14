@@ -8,1980 +8,1980 @@
   "fo_universe_size": 218,
   "timezone": "Asia/Kolkata",
   "currency": "INR",
-  "created_at": "2026-12-11T21:26:00Z",
-  "as_of": "2026-12-10 close IST",
+  "created_at": "2026-12-14T21:26:04Z",
+  "as_of": "2026-12-11 close IST",
   "freshness": {
     "status": "stale",
-    "expected_date": "2026-12-11",
-    "actual_date": "2026-12-10",
+    "expected_date": "2026-12-14",
+    "actual_date": "2026-12-11",
     "requested_ticker_count": 218,
     "validated_ticker_count": 218,
     "fresh_ticker_count": 0,
     "stale_ticker_count": 218,
     "stale_tickers": {
-      "360ONE": "2026-12-10",
-      "ABB": "2026-12-10",
-      "ABCAPITAL": "2026-12-10",
-      "ACUTAAS": "2026-12-10",
-      "ADANIENSOL": "2026-12-10",
-      "ADANIENT": "2026-12-10",
-      "ADANIGREEN": "2026-12-10",
-      "ADANIPORTS": "2026-12-10",
-      "ADANIPOWER": "2026-12-10",
-      "ALKEM": "2026-12-10",
-      "AMBER": "2026-12-10",
-      "AMBUJACEM": "2026-12-10",
-      "ANANDRATHI": "2026-12-10",
-      "ANGELONE": "2026-12-10",
-      "APARINDS": "2026-12-10",
-      "APLAPOLLO": "2026-12-10",
-      "APOLLOHOSP": "2026-12-10",
-      "ASHOKLEY": "2026-12-10",
-      "ASIANPAINT": "2026-12-10",
-      "ASTRAL": "2026-12-10",
-      "ATHERENERG": "2026-12-10",
-      "AUBANK": "2026-12-10",
-      "AUROPHARMA": "2026-12-10",
-      "AXISBANK": "2026-12-10",
-      "BAJAJ-AUTO": "2026-12-10",
-      "BAJAJFINSV": "2026-12-10",
-      "BAJFINANCE": "2026-12-10",
-      "BANDHANBNK": "2026-12-10",
-      "BANKBARODA": "2026-12-10",
-      "BANKINDIA": "2026-12-10",
-      "BDL": "2026-12-10",
-      "BEL": "2026-12-10",
-      "BHARATFORG": "2026-12-10",
-      "BHARTIARTL": "2026-12-10",
-      "BHEL": "2026-12-10",
-      "BIOCON": "2026-12-10",
-      "BLUESTARCO": "2026-12-10",
-      "BOSCHLTD": "2026-12-10",
-      "BPCL": "2026-12-10",
-      "BRITANNIA": "2026-12-10",
-      "BSE": "2026-12-10",
-      "CAMS": "2026-12-10",
-      "CANBK": "2026-12-10",
-      "CDSL": "2026-12-10",
-      "CGPOWER": "2026-12-10",
-      "CHOLAFIN": "2026-12-10",
-      "CIPLA": "2026-12-10",
-      "COALINDIA": "2026-12-10",
-      "COCHINSHIP": "2026-12-10",
-      "COFORGE": "2026-12-10",
-      "COLPAL": "2026-12-10",
-      "CONCOR": "2026-12-10",
-      "COROMANDEL": "2026-12-10",
-      "CROMPTON": "2026-12-10",
-      "CUB": "2026-12-10",
-      "CUMMINSIND": "2026-12-10",
-      "DABUR": "2026-12-10",
-      "DATAPATTNS": "2026-12-10",
-      "DELHIVERY": "2026-12-10",
-      "DIVISLAB": "2026-12-10",
-      "DIXON": "2026-12-10",
-      "DLF": "2026-12-10",
-      "DMART": "2026-12-10",
-      "DRREDDY": "2026-12-10",
-      "EICHERMOT": "2026-12-10",
-      "ENRIN": "2026-12-10",
-      "ETERNAL": "2026-12-10",
-      "FEDERALBNK": "2026-12-10",
-      "FORCEMOT": "2026-12-10",
-      "FORTIS": "2026-12-10",
-      "GAIL": "2026-12-10",
-      "GLENMARK": "2026-12-10",
-      "GMRAIRPORT": "2026-12-10",
-      "GODFRYPHLP": "2026-12-10",
-      "GODREJCP": "2026-12-10",
-      "GODREJPROP": "2026-12-10",
-      "GRASIM": "2026-12-10",
-      "GVT&D": "2026-12-10",
-      "HAL": "2026-12-10",
-      "HAVELLS": "2026-12-10",
-      "HCLTECH": "2026-12-10",
-      "HDFCAMC": "2026-12-10",
-      "HDFCBANK": "2026-12-10",
-      "HDFCLIFE": "2026-12-10",
-      "HEROMOTOCO": "2026-12-10",
-      "HINDALCO": "2026-12-10",
-      "HINDPETRO": "2026-12-10",
-      "HINDUNILVR": "2026-12-10",
-      "HINDZINC": "2026-12-10",
-      "HYUNDAI": "2026-12-10",
-      "ICICIBANK": "2026-12-10",
-      "ICICIGI": "2026-12-10",
-      "ICICILIFE": "2026-12-10",
-      "IDEA": "2026-12-10",
-      "IDFCFIRSTB": "2026-12-10",
-      "INDHOTEL": "2026-12-10",
-      "INDIANB": "2026-12-10",
-      "INDIGO": "2026-12-10",
-      "INDUSINDBK": "2026-12-10",
-      "INDUSTOWER": "2026-12-10",
-      "INFY": "2026-12-10",
-      "INOXWIND": "2026-12-10",
-      "IOC": "2026-12-10",
-      "IRFC": "2026-12-10",
-      "ITC": "2026-12-10",
-      "JINDALSTEL": "2026-12-10",
-      "JIOFIN": "2026-12-10",
-      "JSWENERGY": "2026-12-10",
-      "JSWSTEEL": "2026-12-10",
-      "JUBLFOOD": "2026-12-10",
-      "KALYANKJIL": "2026-12-10",
-      "KARURVYSYA": "2026-12-10",
-      "KAYNES": "2026-12-10",
-      "KEI": "2026-12-10",
-      "KFINTECH": "2026-12-10",
-      "KOTAKBANK": "2026-12-10",
-      "KPITTECH": "2026-12-10",
-      "LAURUSLABS": "2026-12-10",
-      "LICHSGFIN": "2026-12-10",
-      "LICI": "2026-12-10",
-      "LODHA": "2026-12-10",
-      "LT": "2026-12-10",
-      "LTF": "2026-12-10",
-      "LTM": "2026-12-10",
-      "LUPIN": "2026-12-10",
-      "M&M": "2026-12-10",
-      "MAHABANK": "2026-12-10",
-      "MANAPPURAM": "2026-12-10",
-      "MANKIND": "2026-12-10",
-      "MARICO": "2026-12-10",
-      "MARUTI": "2026-12-10",
-      "MAXHEALTH": "2026-12-10",
-      "MAZDOCK": "2026-12-10",
-      "MCX": "2026-12-10",
-      "MFSL": "2026-12-10",
-      "MOTHERSON": "2026-12-10",
-      "MOTILALOFS": "2026-12-10",
-      "MPHASIS": "2026-12-10",
-      "MUTHOOTFIN": "2026-12-10",
-      "NAM-INDIA": "2026-12-10",
-      "NATIONALUM": "2026-12-10",
-      "NAUKRI": "2026-12-10",
-      "NAVINFLUOR": "2026-12-10",
-      "NBCC": "2026-12-10",
-      "NESTLEIND": "2026-12-10",
-      "NHPC": "2026-12-10",
-      "NMDC": "2026-12-10",
-      "NTPC": "2026-12-10",
-      "NYKAA": "2026-12-10",
-      "OBEROIRLTY": "2026-12-10",
-      "OFSS": "2026-12-10",
-      "OIL": "2026-12-10",
-      "ONGC": "2026-12-10",
-      "PAGEIND": "2026-12-10",
-      "PATANJALI": "2026-12-10",
-      "PAYTM": "2026-12-10",
-      "PERSISTENT": "2026-12-10",
-      "PETRONET": "2026-12-10",
-      "PFC": "2026-12-10",
-      "PGEL": "2026-12-10",
-      "PHOENIXLTD": "2026-12-10",
-      "PIDILITIND": "2026-12-10",
-      "PIIND": "2026-12-10",
-      "PNB": "2026-12-10",
-      "PNBHOUSING": "2026-12-10",
-      "POLICYBZR": "2026-12-10",
-      "POLYCAB": "2026-12-10",
-      "POWERGRID": "2026-12-10",
-      "POWERINDIA": "2026-12-10",
-      "PREMIERENE": "2026-12-10",
-      "PRESTIGE": "2026-12-10",
-      "RADICO": "2026-12-10",
-      "RBLBANK": "2026-12-10",
-      "RECLTD": "2026-12-10",
-      "RELIANCE": "2026-12-10",
-      "RVNL": "2026-12-10",
-      "SAGILITY": "2026-12-10",
-      "SAIL": "2026-12-10",
-      "SBICARD": "2026-12-10",
-      "SBILIFE": "2026-12-10",
-      "SBIN": "2026-12-10",
-      "SHREECEM": "2026-12-10",
-      "SHRIRAMFIN": "2026-12-10",
-      "SIEMENS": "2026-12-10",
-      "SOLARINDS": "2026-12-10",
-      "SONACOMS": "2026-12-10",
-      "SRF": "2026-12-10",
-      "SUNPHARMA": "2026-12-10",
-      "SUPREMEIND": "2026-12-10",
-      "SUZLON": "2026-12-10",
-      "SWIGGY": "2026-12-10",
-      "SYRMA": "2026-12-10",
-      "TATACONSUM": "2026-12-10",
-      "TATAELXSI": "2026-12-10",
-      "TATAPOWER": "2026-12-10",
-      "TATASTEEL": "2026-12-10",
-      "TCS": "2026-12-10",
-      "TECHM": "2026-12-10",
-      "TIINDIA": "2026-12-10",
-      "TITAN": "2026-12-10",
-      "TMPV": "2026-12-10",
-      "TORNTPHARM": "2026-12-10",
-      "TRENT": "2026-12-10",
-      "TVSMOTOR": "2026-12-10",
-      "UJJIVANSFB": "2026-12-10",
-      "ULTRACEMCO": "2026-12-10",
-      "UNIONBANK": "2026-12-10",
-      "UNITDSPR": "2026-12-10",
-      "UNOMINDA": "2026-12-10",
-      "UPL": "2026-12-10",
-      "VBL": "2026-12-10",
-      "VEDL": "2026-12-10",
-      "VMM": "2026-12-10",
-      "VOLTAS": "2026-12-10",
-      "WAAREEENER": "2026-12-10",
-      "WIPRO": "2026-12-10",
-      "YESBANK": "2026-12-10",
-      "ZYDUSLIFE": "2026-12-10"
+      "360ONE": "2026-12-11",
+      "ABB": "2026-12-11",
+      "ABCAPITAL": "2026-12-11",
+      "ACUTAAS": "2026-12-11",
+      "ADANIENSOL": "2026-12-11",
+      "ADANIENT": "2026-12-11",
+      "ADANIGREEN": "2026-12-11",
+      "ADANIPORTS": "2026-12-11",
+      "ADANIPOWER": "2026-12-11",
+      "ALKEM": "2026-12-11",
+      "AMBER": "2026-12-11",
+      "AMBUJACEM": "2026-12-11",
+      "ANANDRATHI": "2026-12-11",
+      "ANGELONE": "2026-12-11",
+      "APARINDS": "2026-12-11",
+      "APLAPOLLO": "2026-12-11",
+      "APOLLOHOSP": "2026-12-11",
+      "ASHOKLEY": "2026-12-11",
+      "ASIANPAINT": "2026-12-11",
+      "ASTRAL": "2026-12-11",
+      "ATHERENERG": "2026-12-11",
+      "AUBANK": "2026-12-11",
+      "AUROPHARMA": "2026-12-11",
+      "AXISBANK": "2026-12-11",
+      "BAJAJ-AUTO": "2026-12-11",
+      "BAJAJFINSV": "2026-12-11",
+      "BAJFINANCE": "2026-12-11",
+      "BANDHANBNK": "2026-12-11",
+      "BANKBARODA": "2026-12-11",
+      "BANKINDIA": "2026-12-11",
+      "BDL": "2026-12-11",
+      "BEL": "2026-12-11",
+      "BHARATFORG": "2026-12-11",
+      "BHARTIARTL": "2026-12-11",
+      "BHEL": "2026-12-11",
+      "BIOCON": "2026-12-11",
+      "BLUESTARCO": "2026-12-11",
+      "BOSCHLTD": "2026-12-11",
+      "BPCL": "2026-12-11",
+      "BRITANNIA": "2026-12-11",
+      "BSE": "2026-12-11",
+      "CAMS": "2026-12-11",
+      "CANBK": "2026-12-11",
+      "CDSL": "2026-12-11",
+      "CGPOWER": "2026-12-11",
+      "CHOLAFIN": "2026-12-11",
+      "CIPLA": "2026-12-11",
+      "COALINDIA": "2026-12-11",
+      "COCHINSHIP": "2026-12-11",
+      "COFORGE": "2026-12-11",
+      "COLPAL": "2026-12-11",
+      "CONCOR": "2026-12-11",
+      "COROMANDEL": "2026-12-11",
+      "CROMPTON": "2026-12-11",
+      "CUB": "2026-12-11",
+      "CUMMINSIND": "2026-12-11",
+      "DABUR": "2026-12-11",
+      "DATAPATTNS": "2026-12-11",
+      "DELHIVERY": "2026-12-11",
+      "DIVISLAB": "2026-12-11",
+      "DIXON": "2026-12-11",
+      "DLF": "2026-12-11",
+      "DMART": "2026-12-11",
+      "DRREDDY": "2026-12-11",
+      "EICHERMOT": "2026-12-11",
+      "ENRIN": "2026-12-11",
+      "ETERNAL": "2026-12-11",
+      "FEDERALBNK": "2026-12-11",
+      "FORCEMOT": "2026-12-11",
+      "FORTIS": "2026-12-11",
+      "GAIL": "2026-12-11",
+      "GLENMARK": "2026-12-11",
+      "GMRAIRPORT": "2026-12-11",
+      "GODFRYPHLP": "2026-12-11",
+      "GODREJCP": "2026-12-11",
+      "GODREJPROP": "2026-12-11",
+      "GRASIM": "2026-12-11",
+      "GVT&D": "2026-12-11",
+      "HAL": "2026-12-11",
+      "HAVELLS": "2026-12-11",
+      "HCLTECH": "2026-12-11",
+      "HDFCAMC": "2026-12-11",
+      "HDFCBANK": "2026-12-11",
+      "HDFCLIFE": "2026-12-11",
+      "HEROMOTOCO": "2026-12-11",
+      "HINDALCO": "2026-12-11",
+      "HINDPETRO": "2026-12-11",
+      "HINDUNILVR": "2026-12-11",
+      "HINDZINC": "2026-12-11",
+      "HYUNDAI": "2026-12-11",
+      "ICICIBANK": "2026-12-11",
+      "ICICIGI": "2026-12-11",
+      "ICICILIFE": "2026-12-11",
+      "IDEA": "2026-12-11",
+      "IDFCFIRSTB": "2026-12-11",
+      "INDHOTEL": "2026-12-11",
+      "INDIANB": "2026-12-11",
+      "INDIGO": "2026-12-11",
+      "INDUSINDBK": "2026-12-11",
+      "INDUSTOWER": "2026-12-11",
+      "INFY": "2026-12-11",
+      "INOXWIND": "2026-12-11",
+      "IOC": "2026-12-11",
+      "IRFC": "2026-12-11",
+      "ITC": "2026-12-11",
+      "JINDALSTEL": "2026-12-11",
+      "JIOFIN": "2026-12-11",
+      "JSWENERGY": "2026-12-11",
+      "JSWSTEEL": "2026-12-11",
+      "JUBLFOOD": "2026-12-11",
+      "KALYANKJIL": "2026-12-11",
+      "KARURVYSYA": "2026-12-11",
+      "KAYNES": "2026-12-11",
+      "KEI": "2026-12-11",
+      "KFINTECH": "2026-12-11",
+      "KOTAKBANK": "2026-12-11",
+      "KPITTECH": "2026-12-11",
+      "LAURUSLABS": "2026-12-11",
+      "LICHSGFIN": "2026-12-11",
+      "LICI": "2026-12-11",
+      "LODHA": "2026-12-11",
+      "LT": "2026-12-11",
+      "LTF": "2026-12-11",
+      "LTM": "2026-12-11",
+      "LUPIN": "2026-12-11",
+      "M&M": "2026-12-11",
+      "MAHABANK": "2026-12-11",
+      "MANAPPURAM": "2026-12-11",
+      "MANKIND": "2026-12-11",
+      "MARICO": "2026-12-11",
+      "MARUTI": "2026-12-11",
+      "MAXHEALTH": "2026-12-11",
+      "MAZDOCK": "2026-12-11",
+      "MCX": "2026-12-11",
+      "MFSL": "2026-12-11",
+      "MOTHERSON": "2026-12-11",
+      "MOTILALOFS": "2026-12-11",
+      "MPHASIS": "2026-12-11",
+      "MUTHOOTFIN": "2026-12-11",
+      "NAM-INDIA": "2026-12-11",
+      "NATIONALUM": "2026-12-11",
+      "NAUKRI": "2026-12-11",
+      "NAVINFLUOR": "2026-12-11",
+      "NBCC": "2026-12-11",
+      "NESTLEIND": "2026-12-11",
+      "NHPC": "2026-12-11",
+      "NMDC": "2026-12-11",
+      "NTPC": "2026-12-11",
+      "NYKAA": "2026-12-11",
+      "OBEROIRLTY": "2026-12-11",
+      "OFSS": "2026-12-11",
+      "OIL": "2026-12-11",
+      "ONGC": "2026-12-11",
+      "PAGEIND": "2026-12-11",
+      "PATANJALI": "2026-12-11",
+      "PAYTM": "2026-12-11",
+      "PERSISTENT": "2026-12-11",
+      "PETRONET": "2026-12-11",
+      "PFC": "2026-12-11",
+      "PGEL": "2026-12-11",
+      "PHOENIXLTD": "2026-12-11",
+      "PIDILITIND": "2026-12-11",
+      "PIIND": "2026-12-11",
+      "PNB": "2026-12-11",
+      "PNBHOUSING": "2026-12-11",
+      "POLICYBZR": "2026-12-11",
+      "POLYCAB": "2026-12-11",
+      "POWERGRID": "2026-12-11",
+      "POWERINDIA": "2026-12-11",
+      "PREMIERENE": "2026-12-11",
+      "PRESTIGE": "2026-12-11",
+      "RADICO": "2026-12-11",
+      "RBLBANK": "2026-12-11",
+      "RECLTD": "2026-12-11",
+      "RELIANCE": "2026-12-11",
+      "RVNL": "2026-12-11",
+      "SAGILITY": "2026-12-11",
+      "SAIL": "2026-12-11",
+      "SBICARD": "2026-12-11",
+      "SBILIFE": "2026-12-11",
+      "SBIN": "2026-12-11",
+      "SHREECEM": "2026-12-11",
+      "SHRIRAMFIN": "2026-12-11",
+      "SIEMENS": "2026-12-11",
+      "SOLARINDS": "2026-12-11",
+      "SONACOMS": "2026-12-11",
+      "SRF": "2026-12-11",
+      "SUNPHARMA": "2026-12-11",
+      "SUPREMEIND": "2026-12-11",
+      "SUZLON": "2026-12-11",
+      "SWIGGY": "2026-12-11",
+      "SYRMA": "2026-12-11",
+      "TATACONSUM": "2026-12-11",
+      "TATAELXSI": "2026-12-11",
+      "TATAPOWER": "2026-12-11",
+      "TATASTEEL": "2026-12-11",
+      "TCS": "2026-12-11",
+      "TECHM": "2026-12-11",
+      "TIINDIA": "2026-12-11",
+      "TITAN": "2026-12-11",
+      "TMPV": "2026-12-11",
+      "TORNTPHARM": "2026-12-11",
+      "TRENT": "2026-12-11",
+      "TVSMOTOR": "2026-12-11",
+      "UJJIVANSFB": "2026-12-11",
+      "ULTRACEMCO": "2026-12-11",
+      "UNIONBANK": "2026-12-11",
+      "UNITDSPR": "2026-12-11",
+      "UNOMINDA": "2026-12-11",
+      "UPL": "2026-12-11",
+      "VBL": "2026-12-11",
+      "VEDL": "2026-12-11",
+      "VMM": "2026-12-11",
+      "VOLTAS": "2026-12-11",
+      "WAAREEENER": "2026-12-11",
+      "WIPRO": "2026-12-11",
+      "YESBANK": "2026-12-11",
+      "ZYDUSLIFE": "2026-12-11"
     },
     "ticker_dates": {
       "360ONE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ABB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ABCAPITAL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ACUTAAS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ADANIENSOL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ADANIENT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ADANIGREEN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ADANIPORTS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ADANIPOWER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ALKEM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "AMBER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "AMBUJACEM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ANANDRATHI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ANGELONE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "APARINDS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "APLAPOLLO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "APOLLOHOSP": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ASHOKLEY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ASIANPAINT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ASTRAL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ATHERENERG": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "AUBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "AUROPHARMA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "AXISBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BAJAJ-AUTO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BAJAJFINSV": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BAJFINANCE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BANDHANBNK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BANKBARODA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BANKINDIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BDL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BHARATFORG": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BHARTIARTL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BHEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BIOCON": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BLUESTARCO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BOSCHLTD": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BPCL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BRITANNIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "BSE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CAMS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CANBK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CDSL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CGPOWER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CHOLAFIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CIPLA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "COALINDIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "COCHINSHIP": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "COFORGE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "COLPAL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CONCOR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "COROMANDEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CROMPTON": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CUB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "CUMMINSIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DABUR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DATAPATTNS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DELHIVERY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DIVISLAB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DIXON": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DLF": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DMART": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "DRREDDY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "EICHERMOT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ENRIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ETERNAL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "FEDERALBNK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "FORCEMOT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "FORTIS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GAIL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GLENMARK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GMRAIRPORT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GODFRYPHLP": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GODREJCP": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GODREJPROP": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GRASIM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "GVT&D": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HAL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HAVELLS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HCLTECH": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HDFCAMC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HDFCBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HDFCLIFE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HEROMOTOCO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HINDALCO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HINDPETRO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HINDUNILVR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HINDZINC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "HYUNDAI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ICICIBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ICICIGI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ICICILIFE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "IDEA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "IDFCFIRSTB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INDHOTEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INDIANB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INDIGO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INDUSINDBK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INDUSTOWER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INFY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "INOXWIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "IOC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "IRFC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ITC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "JINDALSTEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "JIOFIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "JSWENERGY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "JSWSTEEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "JUBLFOOD": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KALYANKJIL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KARURVYSYA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KAYNES": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KEI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KFINTECH": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KOTAKBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "KPITTECH": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LAURUSLABS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LICHSGFIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LICI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LODHA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LTF": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LTM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "LUPIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "M&M": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MAHABANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MANAPPURAM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MANKIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MARICO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MARUTI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MAXHEALTH": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MAZDOCK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MCX": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MFSL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MOTHERSON": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MOTILALOFS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MPHASIS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "MUTHOOTFIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NAM-INDIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NATIONALUM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NAUKRI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NAVINFLUOR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NBCC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NESTLEIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NHPC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NMDC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NTPC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "NYKAA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "OBEROIRLTY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "OFSS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "OIL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ONGC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PAGEIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PATANJALI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PAYTM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PERSISTENT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PETRONET": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PFC": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PGEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PHOENIXLTD": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PIDILITIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PIIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PNB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PNBHOUSING": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "POLICYBZR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "POLYCAB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "POWERGRID": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "POWERINDIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PREMIERENE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "PRESTIGE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "RADICO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "RBLBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "RECLTD": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "RELIANCE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "RVNL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SAGILITY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SAIL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SBICARD": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SBILIFE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SBIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SHREECEM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SHRIRAMFIN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SIEMENS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SOLARINDS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SONACOMS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SRF": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SUNPHARMA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SUPREMEIND": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SUZLON": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SWIGGY": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "SYRMA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TATACONSUM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TATAELXSI": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TATAPOWER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TATASTEEL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TCS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TECHM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TIINDIA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TITAN": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TMPV": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TORNTPHARM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TRENT": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "TVSMOTOR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "UJJIVANSFB": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ULTRACEMCO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "UNIONBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "UNITDSPR": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "UNOMINDA": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "UPL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "VBL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "VEDL": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "VMM": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "VOLTAS": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "WAAREEENER": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "WIPRO": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "YESBANK": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       },
       "ZYDUSLIFE": {
         "status": "stale",
-        "expected_date": "2026-12-11",
-        "actual_date": "2026-12-10",
-        "raw_latest_date": "2026-12-10",
+        "expected_date": "2026-12-14",
+        "actual_date": "2026-12-11",
+        "raw_latest_date": "2026-12-11",
         "attempts": 3,
-        "last_error": "latest completed daily bar 2026-12-10; expected 2026-12-11"
+        "last_error": "latest completed daily bar 2026-12-11; expected 2026-12-14"
       }
     },
     "retry_count": 436
@@ -1996,86 +1996,248 @@
   "note": "Research only, not financial advice. Signals are not recommendations or guarantees.",
   "hits": [
     {
-      "symbol": "BIOCON",
-      "company_name": "BIOCON LIMITED.",
-      "yahoo_symbol": "BIOCON.NS",
+      "symbol": "BANKBARODA",
+      "company_name": "BANK OF BARODA",
+      "yahoo_symbol": "BANKBARODA.NS",
       "setups": [
         "resistance_breakout",
         "bull_flag"
       ],
-      "score": 50,
-      "latest_price": 401.3,
-      "daily_change_pct": 1.74,
+      "score": 65,
+      "latest_price": 300.75,
+      "daily_change_pct": 2.02,
       "signal_bias": "bullish",
-      "reference_level": 399.0,
+      "reference_level": 298.4,
       "levels": {
-        "resistance_breakout": 399.0,
-        "bull_flag": 399.0,
-        "support": 355.5,
-        "resistance": 399.0
+        "resistance_breakout": 298.4,
+        "bull_flag": 298.4,
+        "support": 269.12,
+        "resistance": 298.4
       },
-      "relative_volume": 2.72,
+      "relative_volume": 0.7,
       "daily_trend": "bullish",
-      "weekly_trend": "mixed",
-      "daily_ema20": 374.03,
-      "daily_ema50": 370.79,
-      "weekly_ema20": 378.3,
-      "weekly_ema50": 381.91,
-      "signal_date": "2026-12-10",
-      "signal_explanation": "resistance_breakout, bull_flag; daily trend bullish, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+      "weekly_trend": "bullish",
+      "daily_ema20": 281.25,
+      "daily_ema50": 265.45,
+      "weekly_ema20": 261.11,
+      "weekly_ema50": 259.19,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout, bull_flag; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "ETERNAL",
-      "company_name": "ETERNAL LIMITED",
-      "yahoo_symbol": "ETERNAL.NS",
+      "symbol": "AXISBANK",
+      "company_name": "AXIS BANK LIMITED",
+      "yahoo_symbol": "AXISBANK.NS",
       "setups": [
         "resistance_breakout"
       ],
       "score": 45,
-      "latest_price": 406.65,
-      "daily_change_pct": 1.07,
+      "latest_price": 1467.5,
+      "daily_change_pct": 3.05,
       "signal_bias": "bullish",
-      "reference_level": 405.65,
+      "reference_level": 1462.7,
       "levels": {
-        "resistance_breakout": 405.65,
-        "support": 356.5,
-        "resistance": 405.65
+        "resistance_breakout": 1462.7,
+        "support": 1325.8,
+        "resistance": 1462.7
       },
-      "relative_volume": 1.47,
+      "relative_volume": 1.14,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 374.13,
-      "daily_ema50": 354.91,
-      "weekly_ema20": 338.98,
-      "weekly_ema50": 307.11,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 1397.82,
+      "daily_ema50": 1340.12,
+      "weekly_ema20": 1324.15,
+      "weekly_ema50": 1281.75,
+      "signal_date": "2026-12-11",
       "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "ZYDUSLIFE",
-      "company_name": "ZYDUS LIFESCIENCES LTD",
-      "yahoo_symbol": "ZYDUSLIFE.NS",
+      "symbol": "INDIGO",
+      "company_name": "INTERGLOBE AVIATION LTD",
+      "yahoo_symbol": "INDIGO.NS",
       "setups": [
         "resistance_breakout"
       ],
       "score": 45,
-      "latest_price": 1249.0,
-      "daily_change_pct": 1.54,
+      "latest_price": 5820.0,
+      "daily_change_pct": 2.75,
       "signal_bias": "bullish",
-      "reference_level": 1244.5,
+      "reference_level": 5765.0,
       "levels": {
-        "resistance_breakout": 1244.5,
-        "support": 1152.1,
-        "resistance": 1244.5
+        "resistance_breakout": 5765.0,
+        "support": 5409.0,
+        "resistance": 5765.0
       },
-      "relative_volume": 1.43,
+      "relative_volume": 1.62,
       "daily_trend": "bullish",
       "weekly_trend": "bullish",
-      "daily_ema20": 1203.35,
-      "daily_ema50": 1184.66,
-      "weekly_ema20": 1158.51,
-      "weekly_ema50": 1086.16,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 5556.99,
+      "daily_ema50": 5339.5,
+      "weekly_ema20": 5231.05,
+      "weekly_ema50": 5071.14,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "LODHA",
+      "company_name": "LODHA DEVELOPERS LIMITED",
+      "yahoo_symbol": "LODHA.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 45,
+      "latest_price": 1205.7,
+      "daily_change_pct": 2.71,
+      "signal_bias": "bullish",
+      "reference_level": 1168.0,
+      "levels": {
+        "failed_breakdown": 1168.0,
+        "support": 1168.0,
+        "resistance": 1328.5
+      },
+      "relative_volume": 0.55,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 1203.55,
+      "daily_ema50": 1170.74,
+      "weekly_ema20": 1147.99,
+      "weekly_ema50": 1111.98,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "LT",
+      "company_name": "LARSEN & TOUBRO LTD.",
+      "yahoo_symbol": "LT.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 45,
+      "latest_price": 4163.5,
+      "daily_change_pct": 1.23,
+      "signal_bias": "bullish",
+      "reference_level": 4091.1,
+      "levels": {
+        "failed_breakdown": 4091.1,
+        "support": 4091.1,
+        "resistance": 4232.0
+      },
+      "relative_volume": 0.96,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 4113.93,
+      "daily_ema50": 4025.7,
+      "weekly_ema20": 3990.58,
+      "weekly_ema50": 3922.28,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "MAHABANK",
+      "company_name": "BANK OF MAHARASHTRA",
+      "yahoo_symbol": "MAHABANK.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 45,
+      "latest_price": 107.16,
+      "daily_change_pct": 1.63,
+      "signal_bias": "bullish",
+      "reference_level": 107.14,
+      "levels": {
+        "resistance_breakout": 107.14,
+        "support": 89.85,
+        "resistance": 107.14
+      },
+      "relative_volume": 0.75,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 98.24,
+      "daily_ema50": 91.74,
+      "weekly_ema20": 88.43,
+      "weekly_ema50": 79.58,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "MARICO",
+      "company_name": "MARICO LIMITED",
+      "yahoo_symbol": "MARICO.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 45,
+      "latest_price": 952.8,
+      "daily_change_pct": 1.52,
+      "signal_bias": "bullish",
+      "reference_level": 950.5,
+      "levels": {
+        "resistance_breakout": 950.5,
+        "support": 895.25,
+        "resistance": 950.5
+      },
+      "relative_volume": 1.05,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 921.2,
+      "daily_ema50": 883.19,
+      "weekly_ema20": 859.49,
+      "weekly_ema50": 816.57,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "company_name": "MOTILAL OSWAL FIN LTD",
+      "yahoo_symbol": "MOTILALOFS.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 45,
+      "latest_price": 1295.4,
+      "daily_change_pct": 0.97,
+      "signal_bias": "bullish",
+      "reference_level": 1290.9,
+      "levels": {
+        "resistance_breakout": 1290.9,
+        "support": 1152.05,
+        "resistance": 1290.9
+      },
+      "relative_volume": 0.77,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 1218.88,
+      "daily_ema50": 1139.97,
+      "weekly_ema20": 1078.01,
+      "weekly_ema50": 967.14,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "PIDILITIND",
+      "company_name": "PIDILITE INDUSTRIES LTD",
+      "yahoo_symbol": "PIDILITIND.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 45,
+      "latest_price": 1638.0,
+      "daily_change_pct": 2.39,
+      "signal_bias": "bullish",
+      "reference_level": 1630.0,
+      "levels": {
+        "resistance_breakout": 1630.0,
+        "support": 1516.0,
+        "resistance": 1630.0
+      },
+      "relative_volume": 1.18,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 1576.16,
+      "daily_ema50": 1558.0,
+      "weekly_ema20": 1557.05,
+      "weekly_ema50": 1527.36,
+      "signal_date": "2026-12-11",
       "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
@@ -2085,105 +2247,213 @@
       "setups": [
         "failed_breakdown"
       ],
-      "score": 35,
-      "latest_price": 4320.0,
-      "daily_change_pct": -1.91,
+      "score": 45,
+      "latest_price": 4480.0,
+      "daily_change_pct": 3.7,
       "signal_bias": "bullish",
-      "reference_level": 4302.0,
+      "reference_level": 4282.2,
       "levels": {
-        "failed_breakdown": 4302.0,
-        "support": 4302.0,
-        "resistance": 4636.1
+        "failed_breakdown": 4282.2,
+        "support": 4282.2,
+        "resistance": 4635.4
       },
-      "relative_volume": 0.69,
+      "relative_volume": 1.15,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 4417.6,
+      "daily_ema50": 4326.72,
+      "weekly_ema20": 4218.58,
+      "weekly_ema50": 3891.05,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "company_name": "ZYDUS LIFESCIENCES LTD",
+      "yahoo_symbol": "ZYDUSLIFE.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 45,
+      "latest_price": 1254.9,
+      "daily_change_pct": 0.47,
+      "signal_bias": "bullish",
+      "reference_level": 1254.0,
+      "levels": {
+        "resistance_breakout": 1254.0,
+        "support": 1152.1,
+        "resistance": 1254.0
+      },
+      "relative_volume": 1.18,
+      "daily_trend": "bullish",
+      "weekly_trend": "bullish",
+      "daily_ema20": 1208.26,
+      "daily_ema50": 1187.42,
+      "weekly_ema20": 1159.07,
+      "weekly_ema50": 1086.35,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend bullish, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "company_name": "BHARTI AIRTEL LIMITED",
+      "yahoo_symbol": "BHARTIARTL.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 35,
+      "latest_price": 2024.0,
+      "daily_change_pct": 1.2,
+      "signal_bias": "bullish",
+      "reference_level": 1988.2,
+      "levels": {
+        "failed_breakdown": 1988.2,
+        "support": 1988.2,
+        "resistance": 2172.9
+      },
+      "relative_volume": 0.63,
       "daily_trend": "mixed",
       "weekly_trend": "bullish",
-      "daily_ema20": 4411.03,
-      "daily_ema50": 4320.46,
-      "weekly_ema20": 4203.35,
-      "weekly_ema50": 3885.56,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 2055.44,
+      "daily_ema50": 2010.63,
+      "weekly_ema20": 1971.17,
+      "weekly_ema50": 1926.66,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "ADANIENT",
-      "company_name": "ADANI ENTERPRISES LIMITED",
-      "yahoo_symbol": "ADANIENT.NS",
+      "symbol": "FEDERALBNK",
+      "company_name": "FEDERAL BANK LTD",
+      "yahoo_symbol": "FEDERALBNK.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 35,
+      "latest_price": 345.9,
+      "daily_change_pct": -1.73,
+      "signal_bias": "bullish",
+      "reference_level": 342.1,
+      "levels": {
+        "failed_breakdown": 342.1,
+        "support": 342.1,
+        "resistance": 378.05
+      },
+      "relative_volume": 1.87,
+      "daily_trend": "mixed",
+      "weekly_trend": "bullish",
+      "daily_ema20": 355.2,
+      "daily_ema50": 350.03,
+      "weekly_ema20": 342.3,
+      "weekly_ema50": 313.78,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "company_name": "PNB HOUSING FIN LTD.",
+      "yahoo_symbol": "PNBHOUSING.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 35,
+      "latest_price": 1130.5,
+      "daily_change_pct": 1.08,
+      "signal_bias": "bullish",
+      "reference_level": 1112.5,
+      "levels": {
+        "failed_breakdown": 1112.5,
+        "support": 1112.5,
+        "resistance": 1226.3
+      },
+      "relative_volume": 0.38,
+      "daily_trend": "mixed",
+      "weekly_trend": "bullish",
+      "daily_ema20": 1143.39,
+      "daily_ema50": 1136.58,
+      "weekly_ema20": 1118.17,
+      "weekly_ema50": 1054.18,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend bullish. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "company_name": "AMBUJA CEMENTS LTD",
+      "yahoo_symbol": "AMBUJACEM.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 2512.7,
-      "daily_change_pct": -0.05,
+      "latest_price": 366.15,
+      "daily_change_pct": 0.65,
       "signal_bias": "bullish",
-      "reference_level": 2506.6,
+      "reference_level": 362.5,
       "levels": {
-        "failed_breakdown": 2506.6,
-        "support": 2506.6,
-        "resistance": 2777.0
+        "failed_breakdown": 362.5,
+        "support": 362.5,
+        "resistance": 405.0
       },
-      "relative_volume": 0.89,
+      "relative_volume": 0.49,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 2618.5,
-      "daily_ema50": 2687.8,
-      "weekly_ema20": 2725.88,
-      "weekly_ema50": 2659.52,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 376.12,
+      "daily_ema50": 379.17,
+      "weekly_ema20": 388.72,
+      "weekly_ema50": 427.48,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "ADANIGREEN",
-      "company_name": "ADANI GREEN ENERGY LTD",
-      "yahoo_symbol": "ADANIGREEN.NS",
+      "symbol": "BANDHANBNK",
+      "company_name": "BANDHAN BANK LIMITED",
+      "yahoo_symbol": "BANDHANBNK.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 1185.0,
-      "daily_change_pct": -0.08,
+      "latest_price": 157.51,
+      "daily_change_pct": 0.51,
       "signal_bias": "bullish",
-      "reference_level": 1180.3,
+      "reference_level": 154.77,
       "levels": {
-        "failed_breakdown": 1180.3,
-        "support": 1180.3,
-        "resistance": 1479.0
+        "failed_breakdown": 154.77,
+        "support": 154.77,
+        "resistance": 178.5
       },
-      "relative_volume": 0.66,
+      "relative_volume": 1.14,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 1274.66,
-      "daily_ema50": 1306.19,
-      "weekly_ema20": 1307.04,
-      "weekly_ema50": 1246.09,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 163.27,
+      "daily_ema50": 166.22,
+      "weekly_ema20": 169.25,
+      "weekly_ema50": 171.66,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "GMRAIRPORT",
-      "company_name": "GMR AIRPORTS LIMITED",
-      "yahoo_symbol": "GMRAIRPORT.NS",
+      "symbol": "CONCOR",
+      "company_name": "CONTAINER CORP OF IND LTD",
+      "yahoo_symbol": "CONCOR.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 97.43,
-      "daily_change_pct": -0.98,
+      "latest_price": 404.55,
+      "daily_change_pct": -0.22,
       "signal_bias": "bullish",
-      "reference_level": 97.21,
+      "reference_level": 403.55,
       "levels": {
-        "failed_breakdown": 97.21,
-        "support": 97.21,
-        "resistance": 107.25
+        "failed_breakdown": 403.55,
+        "support": 403.55,
+        "resistance": 454.9
       },
-      "relative_volume": 0.35,
+      "relative_volume": 1.42,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 99.11,
-      "daily_ema50": 97.87,
-      "weekly_ema20": 97.95,
-      "weekly_ema50": 97.14,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 418.92,
+      "daily_ema50": 434.49,
+      "weekly_ema20": 448.85,
+      "weekly_ema50": 478.41,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
@@ -2194,23 +2464,104 @@
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 1738.1,
-      "daily_change_pct": -1.22,
+      "latest_price": 1740.6,
+      "daily_change_pct": 0.14,
       "signal_bias": "bullish",
-      "reference_level": 1735.1,
+      "reference_level": 1735.0,
       "levels": {
-        "failed_breakdown": 1735.1,
-        "support": 1735.1,
+        "failed_breakdown": 1735.0,
+        "support": 1735.0,
         "resistance": 1964.7
       },
-      "relative_volume": 0.24,
+      "relative_volume": 0.54,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 1782.34,
-      "daily_ema50": 1823.5,
-      "weekly_ema20": 1893.72,
-      "weekly_ema50": 2082.13,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 1778.37,
+      "daily_ema50": 1820.25,
+      "weekly_ema20": 1893.94,
+      "weekly_ema50": 2083.11,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "HAVELLS",
+      "company_name": "HAVELLS INDIA LIMITED",
+      "yahoo_symbol": "HAVELLS.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 1100.0,
+      "daily_change_pct": 0.88,
+      "signal_bias": "bullish",
+      "reference_level": 1090.4,
+      "levels": {
+        "failed_breakdown": 1090.4,
+        "support": 1090.4,
+        "resistance": 1221.3
+      },
+      "relative_volume": 0.62,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1123.38,
+      "daily_ema50": 1123.44,
+      "weekly_ema20": 1142.2,
+      "weekly_ema50": 1223.17,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "IRFC",
+      "company_name": "INDIAN RAILWAY FIN CORP L",
+      "yahoo_symbol": "IRFC.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 79.96,
+      "daily_change_pct": 0.52,
+      "signal_bias": "bullish",
+      "reference_level": 78.75,
+      "levels": {
+        "failed_breakdown": 78.75,
+        "support": 78.75,
+        "resistance": 87.33
+      },
+      "relative_volume": 0.78,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 80.53,
+      "daily_ema50": 80.7,
+      "weekly_ema20": 82.85,
+      "weekly_ema50": 93.27,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "JIOFIN",
+      "company_name": "JIO FIN SERVICES LTD",
+      "yahoo_symbol": "JIOFIN.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 213.1,
+      "daily_change_pct": 0.21,
+      "signal_bias": "bullish",
+      "reference_level": 212.65,
+      "levels": {
+        "failed_breakdown": 212.65,
+        "support": 212.65,
+        "resistance": 233.5
+      },
+      "relative_volume": 0.75,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 218.92,
+      "daily_ema50": 221.52,
+      "weekly_ema20": 225.59,
+      "weekly_ema50": 239.73,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
@@ -2221,77 +2572,347 @@
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 478.3,
-      "daily_change_pct": -1.45,
+      "latest_price": 493.75,
+      "daily_change_pct": 3.23,
       "signal_bias": "bullish",
-      "reference_level": 478.2,
+      "reference_level": 477.35,
       "levels": {
-        "failed_breakdown": 478.2,
-        "support": 478.2,
-        "resistance": 526.95
+        "failed_breakdown": 477.35,
+        "support": 477.35,
+        "resistance": 523.8
       },
-      "relative_volume": 7.34,
+      "relative_volume": 4.0,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 494.32,
-      "daily_ema50": 500.43,
-      "weekly_ema20": 506.75,
-      "weekly_ema50": 516.44,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 494.26,
+      "daily_ema50": 500.17,
+      "weekly_ema20": 508.22,
+      "weekly_ema50": 516.77,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "RECLTD",
-      "company_name": "REC LIMITED",
-      "yahoo_symbol": "RECLTD.NS",
+      "symbol": "KARURVYSYA",
+      "company_name": "KARUR VYSYA BANK LTD",
+      "yahoo_symbol": "KARURVYSYA.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 290.75,
-      "daily_change_pct": -0.09,
+      "latest_price": 325.75,
+      "daily_change_pct": -3.09,
       "signal_bias": "bullish",
-      "reference_level": 289.9,
+      "reference_level": 324.75,
       "levels": {
-        "failed_breakdown": 289.9,
-        "support": 289.9,
-        "resistance": 316.65
+        "failed_breakdown": 324.75,
+        "support": 324.75,
+        "resistance": 397.85
       },
-      "relative_volume": 0.66,
+      "relative_volume": 3.66,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 296.01,
-      "daily_ema50": 301.06,
-      "weekly_ema20": 309.36,
-      "weekly_ema50": 333.77,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 350.72,
+      "daily_ema50": 351.26,
+      "weekly_ema20": 341.07,
+      "weekly_ema50": 311.93,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     },
     {
-      "symbol": "SAIL",
-      "company_name": "STEEL AUTHORITY OF INDIA",
-      "yahoo_symbol": "SAIL.NS",
+      "symbol": "MUTHOOTFIN",
+      "company_name": "MUTHOOT FINANCE LIMITED",
+      "yahoo_symbol": "MUTHOOTFIN.NS",
       "setups": [
         "failed_breakdown"
       ],
       "score": 20,
-      "latest_price": 158.74,
-      "daily_change_pct": -2.16,
+      "latest_price": 2491.0,
+      "daily_change_pct": -2.97,
       "signal_bias": "bullish",
-      "reference_level": 156.76,
+      "reference_level": 2472.3,
       "levels": {
-        "failed_breakdown": 156.76,
-        "support": 156.76,
-        "resistance": 181.2
+        "failed_breakdown": 2472.3,
+        "support": 2472.3,
+        "resistance": 2953.8
       },
-      "relative_volume": 10.32,
+      "relative_volume": 1.37,
       "daily_trend": "mixed",
       "weekly_trend": "mixed",
-      "daily_ema20": 163.35,
-      "daily_ema50": 167.68,
-      "weekly_ema20": 169.58,
-      "weekly_ema50": 164.82,
-      "signal_date": "2026-12-10",
+      "daily_ema20": 2581.08,
+      "daily_ema50": 2644.01,
+      "weekly_ema20": 2736.52,
+      "weekly_ema50": 2903.94,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "NBCC",
+      "company_name": "NBCC (INDIA) LIMITED",
+      "yahoo_symbol": "NBCC.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 73.95,
+      "daily_change_pct": -0.07,
+      "signal_bias": "bullish",
+      "reference_level": 72.93,
+      "levels": {
+        "failed_breakdown": 72.93,
+        "support": 72.93,
+        "resistance": 81.67
+      },
+      "relative_volume": 1.51,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 75.39,
+      "daily_ema50": 77.32,
+      "weekly_ema20": 80.65,
+      "weekly_ema50": 88.39,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "NMDC",
+      "company_name": "NMDC LTD.",
+      "yahoo_symbol": "NMDC.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 66.77,
+      "daily_change_pct": 0.09,
+      "signal_bias": "bullish",
+      "reference_level": 66.28,
+      "levels": {
+        "failed_breakdown": 66.28,
+        "support": 66.28,
+        "resistance": 72.36
+      },
+      "relative_volume": 0.4,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 68.09,
+      "daily_ema50": 70.75,
+      "weekly_ema20": 73.86,
+      "weekly_ema50": 77.18,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "NTPC",
+      "company_name": "NTPC LTD",
+      "yahoo_symbol": "NTPC.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 318.2,
+      "daily_change_pct": 1.48,
+      "signal_bias": "bullish",
+      "reference_level": 313.5,
+      "levels": {
+        "failed_breakdown": 313.5,
+        "support": 313.5,
+        "resistance": 335.35
+      },
+      "relative_volume": 1.29,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 321.16,
+      "daily_ema50": 321.88,
+      "weekly_ema20": 326.8,
+      "weekly_ema50": 338.66,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "RELIANCE",
+      "company_name": "RELIANCE INDUSTRIES LTD",
+      "yahoo_symbol": "RELIANCE.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 1284.7,
+      "daily_change_pct": 0.46,
+      "signal_bias": "bullish",
+      "reference_level": 1275.0,
+      "levels": {
+        "failed_breakdown": 1275.0,
+        "support": 1275.0,
+        "resistance": 1401.7
+      },
+      "relative_volume": 0.8,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 1327.34,
+      "daily_ema50": 1303.05,
+      "weekly_ema20": 1293.59,
+      "weekly_ema50": 1318.8,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "company_name": "SHRIRAM FINANCE LIMITED",
+      "yahoo_symbol": "SHRIRAMFIN.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 905.85,
+      "daily_change_pct": 0.65,
+      "signal_bias": "bullish",
+      "reference_level": 888.1,
+      "levels": {
+        "failed_breakdown": 888.1,
+        "support": 888.1,
+        "resistance": 1024.8
+      },
+      "relative_volume": 0.88,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 926.92,
+      "daily_ema50": 944.69,
+      "weekly_ema20": 957.27,
+      "weekly_ema50": 939.44,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "company_name": "SUPREME INDUSTRIES LTD",
+      "yahoo_symbol": "SUPREMEIND.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 3053.0,
+      "daily_change_pct": -0.23,
+      "signal_bias": "bullish",
+      "reference_level": 3044.8,
+      "levels": {
+        "failed_breakdown": 3044.8,
+        "support": 3044.8,
+        "resistance": 3418.8
+      },
+      "relative_volume": 2.08,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 3190.67,
+      "daily_ema50": 3283.54,
+      "weekly_ema20": 3336.21,
+      "weekly_ema50": 3499.56,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "SWIGGY",
+      "company_name": "SWIGGY LIMITED",
+      "yahoo_symbol": "SWIGGY.NS",
+      "setups": [
+        "resistance_breakout"
+      ],
+      "score": 20,
+      "latest_price": 217.23,
+      "daily_change_pct": 12.67,
+      "signal_bias": "bullish",
+      "reference_level": 196.39,
+      "levels": {
+        "resistance_breakout": 196.39,
+        "support": 169.0,
+        "resistance": 196.39
+      },
+      "relative_volume": 8.16,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 188.21,
+      "daily_ema50": 202.97,
+      "weekly_ema20": 222.01,
+      "weekly_ema50": 264.81,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "resistance_breakout; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "UJJIVANSFB",
+      "company_name": "UJJIVAN SMALL FINANC BANK",
+      "yahoo_symbol": "UJJIVANSFB.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 52.4,
+      "daily_change_pct": 0.34,
+      "signal_bias": "bullish",
+      "reference_level": 52.04,
+      "levels": {
+        "failed_breakdown": 52.04,
+        "support": 52.04,
+        "resistance": 62.85
+      },
+      "relative_volume": 1.62,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 56.04,
+      "daily_ema50": 58.83,
+      "weekly_ema20": 59.86,
+      "weekly_ema50": 58.43,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "VBL",
+      "company_name": "VARUN BEVERAGES LIMITED",
+      "yahoo_symbol": "VBL.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 418.0,
+      "daily_change_pct": -0.88,
+      "signal_bias": "bullish",
+      "reference_level": 415.05,
+      "levels": {
+        "failed_breakdown": 415.05,
+        "support": 415.05,
+        "resistance": 447.4
+      },
+      "relative_volume": 0.5,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 428.9,
+      "daily_ema50": 428.43,
+      "weekly_ema20": 432.62,
+      "weekly_ema50": 452.0,
+      "signal_date": "2026-12-11",
+      "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
+    },
+    {
+      "symbol": "VEDL",
+      "company_name": "VEDANTA LIMITED",
+      "yahoo_symbol": "VEDL.NS",
+      "setups": [
+        "failed_breakdown"
+      ],
+      "score": 20,
+      "latest_price": 233.99,
+      "daily_change_pct": -1.38,
+      "signal_bias": "bullish",
+      "reference_level": 230.8,
+      "levels": {
+        "failed_breakdown": 230.8,
+        "support": 230.8,
+        "resistance": 264.47
+      },
+      "relative_volume": 0.87,
+      "daily_trend": "mixed",
+      "weekly_trend": "mixed",
+      "daily_ema20": 242.33,
+      "daily_ema50": 249.16,
+      "weekly_ema20": 269.61,
+      "weekly_ema50": 348.14,
+      "signal_date": "2026-12-11",
       "signal_explanation": "failed_breakdown; daily trend mixed, weekly trend mixed. Score = 20 per setup, +15 for bullish weekly EMA20/50, +10 for bullish daily EMA20/50."
     }
   ],
